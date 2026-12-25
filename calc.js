@@ -1,0 +1,91 @@
+// Canadian self-employed tax estimate. Rates: CRA guide T4127 (122nd to 124th editions).
+// 2026 uses the full-year rates for BC, NL and PE, which changed on July 1, 2026.
+(function (root) {
+  var Y = {
+    2026: {
+      fed: { t: [0, 58523, 117045, 181440, 258482], r: [.14, .205, .26, .29, .33], bpa: [16452, 14829, 181440, 258482], cea: 1501 },
+      cpp: { ympe: 74600, yampe: 85000, base: .0495 }, ei: { rate: .0163, max: 1123.07 },
+      on: { s: 300, v: [5818, 7446] },
+      p: {
+        AB: { t: [0, 61200, 154259, 185111, 246813, 370220], r: [.08, .10, .12, .13, .14, .15], b: 22769 },
+        BC: { t: [0, 50363, 100728, 115648, 140430, 190405, 265545], r: [.056, .077, .105, .1229, .147, .168, .205], b: 13216 },
+        MB: { t: [0, 47000, 100000], r: [.108, .1275, .174], b: 15780 },
+        NB: { t: [0, 52333, 104666, 193861], r: [.094, .14, .16, .195], b: 13664 },
+        NL: { t: [0, 44678, 89354, 159528, 223340, 285319, 570638, 1141275], r: [.087, .145, .158, .178, .198, .208, .213, .218], b: 13094 },
+        NS: { t: [0, 30995, 61991, 97417, 157124], r: [.0879, .1495, .1667, .175, .21], b: 11932 },
+        NT: { t: [0, 53003, 106009, 172346], r: [.059, .086, .122, .1405], b: 18198 },
+        NU: { t: [0, 55801, 111602, 181439], r: [.04, .07, .09, .115], b: 19659 },
+        ON: { t: [0, 53891, 107785, 150000, 220000], r: [.0505, .0915, .1116, .1216, .1316], b: 12989 },
+        PE: { t: [0, 33928, 65820, 106890, 142520, 200000], r: [.095, .1347, .166, .1762, .19, .20], b: 15000 },
+        SK: { t: [0, 54532, 155805], r: [.105, .125, .145], b: 20381 },
+        YT: { t: [0, 58523, 117045, 181440, 500000], r: [.064, .09, .109, .128, .15], b: 0 }
+      }
+    },
+    2027: {
+      fed: { t: [0, 60044, 120088, 186157, 265203], r: [.14, .205, .26, .29, .33], bpa: [16879, 15214, 186157, 265203], cea: 1540 },
+      cpp: { ympe: 76700, yampe: 87400, base: .0475 }, ei: { rate: .0164, max: 1161.12 },
+      on: { s: 306, v: [5940, 7603] },
+      p: {
+        AB: { t: [0, 62424, 157344, 188813, 251750, 377625], r: [.08, .10, .12, .13, .14, .15], b: 23225 },
+        BC: { t: [0, 50363, 100728, 115648, 140430, 190405, 265545], r: [.056, .077, .105, .1229, .147, .168, .205], b: 13216 },
+        MB: { t: [0, 47000, 100000], r: [.108, .1275, .174], b: 15780 },
+        NB: { t: [0, 53693, 107388, 198902], r: [.094, .14, .16, .195], b: 14019 },
+        NL: { t: [0, 46152, 92303, 164792, 230710, 294734, 589469, 1178938], r: [.087, .145, .158, .178, .198, .208, .213, .218], b: 15495 },
+        NS: { t: [0, 32080, 64160, 100827, 162624], r: [.0879, .1495, .1667, .175, .21], b: 12350 },
+        NT: { t: [0, 54381, 108765, 176827], r: [.059, .086, .122, .1405], b: 18672 },
+        NU: { t: [0, 57252, 114503, 186156], r: [.04, .07, .09, .115], b: 20170 },
+        ON: { t: [0, 55023, 110049, 150000, 220000], r: [.0505, .0915, .1116, .1216, .1316], b: 13261 },
+        PE: { t: [0, 33928, 65820, 106890, 142520, 200000], r: [.095, .1347, .166, .1762, .19, .20], b: 15000 },
+        SK: { t: [0, 55950, 159856], r: [.105, .125, .145], b: 21411 },
+        YT: { t: [0, 60044, 120088, 186157, 500000], r: [.064, .09, .109, .128, .15], b: 0 }
+      }
+    }
+  };
+  var EX = 3500, ENH = .01, CPP2 = .04;
+  function pos(x) { return x > 0 ? x : 0; }
+  function brackets(a, t, r) {
+    var s = 0;
+    for (var i = 0; i < t.length; i++) s += r[i] * pos(Math.min(a, i + 1 < t.length ? t[i + 1] : Infinity) - t[i]);
+    return s;
+  }
+  function fade(n, hi, lo, from, to) { return n <= from ? hi : n >= to ? lo : hi - (n - from) * (hi - lo) / (to - from); }
+  function healthPremium(a) {
+    if (a <= 20000) return 0;
+    if (a <= 36000) return Math.min(300, .06 * (a - 20000));
+    if (a <= 48000) return Math.min(450, 300 + .06 * (a - 36000));
+    if (a <= 72000) return Math.min(600, 450 + .25 * (a - 48000));
+    if (a <= 200000) return Math.min(750, 600 + .25 * (a - 72000));
+    return Math.min(900, 750 + .25 * (a - 200000));
+  }
+  // Tax and CPP for one person with business profit `net` and job pay `job`.
+  function total(year, prov, net, job) {
+    var y = Y[year], p = y.p[prov], c = y.cpp, all = net + job;
+    var one = pos(Math.min(job, c.ympe) - EX), two = pos(Math.min(job, c.yampe) - c.ympe);
+    var sOne = pos(Math.min(all, c.ympe) - EX) - one, sTwo = pos(Math.min(all, c.yampe) - c.ympe) - two;
+    var cpp = 2 * (c.base + ENH) * sOne + 2 * CPP2 * sTwo;
+    var deduct = (c.base + 2 * ENH) * sOne + 2 * CPP2 * sTwo + ENH * one + CPP2 * two;
+    var a = pos(all - deduct);
+    var ei = Math.min(job * y.ei.rate, y.ei.max);
+    var paid = c.base * (sOne + one) + ei;
+    var b = y.fed.bpa, bpa = fade(a, b[0], b[1], b[2], b[3]), cea = Math.min(job, y.fed.cea);
+    var fed = pos(brackets(a, y.fed.t, y.fed.r) - y.fed.r[0] * (bpa + paid + cea));
+    var pb = prov === 'YT' ? bpa + cea : prov === 'MB' ? fade(a, p.b, 0, 200000, 400000) : p.b;
+    var pt = pos(brackets(a, p.t, p.r) - p.r[0] * (pb + paid));
+    if (prov === 'ON') {
+      pt += .2 * pos(pt - y.on.v[0]) + .36 * pos(pt - y.on.v[1]);
+      pt -= Math.min(pt, pos(2 * y.on.s - pt));
+      pt += healthPremium(a);
+    }
+    if (prov === 'BC') pt -= Math.min(pt, pos(a <= 25570 ? 690 : 690 - (a - 25570) * .0356));
+    return { fed: fed, prov: pt, cpp: cpp, taxable: a };
+  }
+  // What the business adds on top of the job.
+  function estimate(year, prov, income, expenses, job) {
+    var net = pos(income - expenses), w = total(year, prov, net, job || 0), j = total(year, prov, 0, job || 0);
+    var o = { net: net, fed: w.fed - j.fed, prov: w.prov - j.prov, cpp: w.cpp };
+    o.total = o.fed + o.prov + o.cpp; o.keep = net - o.total; o.rate = net ? o.total / net : 0;
+    return o;
+  }
+  var api = { estimate: estimate, total: total, years: Y };
+  if (typeof module !== 'undefined') module.exports = api; else root.TaxCalc = api;
+})(this);
