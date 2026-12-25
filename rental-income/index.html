@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rental Income Tax Calculator Canada (2026 and 2027)</title>
+<meta name="description" content="Free Canadian rental income tax calculator. See how much tax your rental adds on top of your job in 2026 or 2027, by province, or what a rental loss saves you.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/">
+<meta property="og:title" content="Rental Income Tax Calculator Canada (2026 and 2027)">
+<meta property="og:description" content="Free Canadian rental income tax calculator. See how much tax your rental adds on top of your job in 2026 or 2027, by province, or what a rental loss saves you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental income tax calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/" aria-current="page">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../vehicle-expenses/">Vehicle and mileage</a></nav><h1>Rental income tax calculator for Canada</h1><p>See how much tax your rental adds on top of your other income.</p></div></header>
+<main class="wrap">
+<div class="tool">
+<form id="f" autocomplete="off" onsubmit="return false">
+<fieldset class="f"><legend>Tax year</legend><div class="years"><label><input type="radio" name="y" value="2026" checked><span>2026</span></label><label><input type="radio" name="y" value="2027"><span>2027</span></label></div></fieldset>
+<div class="f"><label for="p">Where you live on December 31</label><select id="p"><option value="AB">Alberta<option value="BC">British Columbia<option value="MB">Manitoba<option value="NB">New Brunswick<option value="NL">Newfoundland and Labrador<option value="NT">Northwest Territories<option value="NS">Nova Scotia<option value="NU">Nunavut<option value="ON" selected>Ontario<option value="PE">Prince Edward Island<option value="SK">Saskatchewan<option value="YT">Yukon</select><p class="hint">Use your home province, even if the rental is in another one. Quebec isn't covered here.</p></div>
+<div class="f"><label for="rent">Rent collected in the year</label><div class="money">$<input id="rent" inputmode="decimal" value="24,000"></div><p class="hint">For the whole property.</p></div>
+<div class="f"><label for="mi">Mortgage interest</label><div class="money">$<input id="mi" inputmode="decimal" value="9,000"></div><p class="hint">Interest only. The part that pays down the loan isn't an expense.</p></div>
+<div class="f"><label for="exp">Other rental expenses</label><div class="money">$<input id="exp" inputmode="decimal" value="6,000"></div><p class="hint">Property tax, insurance, repairs, condo fees, utilities you pay, management.</p></div>
+<div class="f"><label for="own">Your share of the property</label><div class="money"><input id="own" inputmode="decimal" value="100"><span style="padding-right:.75rem">%</span></div><p class="hint">Use 50 if you and your spouse own it equally.</p></div>
+<div class="f" style="margin:0"><label for="job">Your job pay</label><div class="money">$<input id="job" inputmode="decimal" value="70,000"></div><p class="hint">Before deductions. It sets the tax rate on your rental.</p></div>
+</form>
+<section class="out" aria-live="polite">
+<p class="answer" id="ans"></p><p id="sub"></p>
+<div class="split"><svg class="coins" id="coins" viewBox="0 0 240 240" role="img"></svg>
+<table><tbody>
+<tr><th scope="row">Rent, your share</th><td id="r"></td></tr>
+<tr><th scope="row">Expenses, your share</th><td id="e"></td></tr>
+<tr class="sum"><th scope="row">Net rental income</th><td id="net"></td></tr>
+<tr><th scope="row"><i style="background:var(--fed)"></i>Federal tax</th><td id="fed"></td></tr>
+<tr><th scope="row"><i style="background:var(--prov)"></i><span id="pn"></span></th><td id="prov"></td></tr>
+<tr class="sum"><th scope="row">Tax on the rental</th><td id="tot"></td></tr>
+<tr><th scope="row"><i style="background:var(--coin)"></i>Yours to keep</th><td id="keep"></td></tr>
+</tbody></table></div>
+<p class="note" id="due"></p>
+</section>
+</div>
+
+<section class="shop"><div><h2>Track the rental as you go</h2><p>This spreadsheet keeps rent and expenses for up to 6 properties, sorts them by T776 line, and works out each owner's share. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/LUDdC">See the rental property spreadsheet, $14.99</a></p></div>
+<img src="../rental.jpg" width="960" height="720" loading="lazy" alt="Dashboard of the rental property spreadsheet"></section>
+<h2>How it's worked out</h2>
+<p>Net rental income is your share of the rent, minus your share of the expenses. It is added to your job pay and taxed at the same rates. The calculator works out your tax with the rental and without it, and shows the difference.</p>
+<p>You don't pay CPP on ordinary rental income. If you provide services such as cleaning, meals or security, the CRA may treat it as a business instead, and CPP applies. In that case, use the <a href="../">self-employed tax calculator</a>.</p>
+<h2>What you can deduct</h2>
+<ul><li>Mortgage interest, but not the principal</li><li>Property tax, insurance, condo fees and utilities you pay</li><li>Repairs that bring something back to how it was. A new roof or an addition is usually a capital cost, which is claimed over several years.</li><li>Advertising, management, legal and accounting fees</li></ul>
+<p>If you rent out part of your home, only the rented share of the shared costs counts. You report all of this on <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t776.html">form T776</a>.</p>
+<h2>If the rental loses money</h2>
+<p>A rental loss usually comes off your other income, so it lowers your tax. The CRA may refuse the loss if the rent is well below market, for example when you rent to family.</p>
+<h2>What it leaves out</h2>
+<ul><li>Capital cost allowance (CCA), which can lower your tax now but may be added back when you sell. It can't create or increase a rental loss.</li><li>Tax on selling the property</li><li>Short-term rentals that don't follow local rules, which can't deduct their expenses</li><li>RRSP and FHSA contributions, other deductions, and income-tested benefits such as the Canada child benefit</li></ul>
+<p>Rates come from the CRA's <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas.html">payroll deductions formulas</a>, checked in December 2026. This is an estimate, not tax advice.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
+<script src="../calc.js"></script>
+<script src="../ui.js"></script>
+<script>
+(function(){
+var $=UI.$,m=UI.money,num=UI.num;
+function go(){
+ var y=+UI.radio('y'),p=$('p').value,s=Math.min(num($('own')),100)/100,r=num($('rent'))*s,e=(num($('mi'))+num($('exp')))*s,job=num($('job')),o=TaxCalc.rental(y,p,r-e,job);
+ var C=[[o.fed,'#A8322A','federal tax'],[o.prov,'#2A7A9B','provincial or territorial tax'],[o.keep,'#E0B040','to keep']];
+ if(o.net>0){var f=UI.coins(C,o.net);$('ans').textContent='Set aside about '+m(o.total)+', or $'+(100-f[2])+' of every $100 the rental makes.';
+  $('sub').textContent=job?'That is on top of the tax your employer takes off your pay.':'That covers income tax for '+y+'.';
+ }else{UI.coins([],0);
+  $('ans').textContent=o.net<0?(o.total<-.5?'This loss would lower your tax by about '+m(-o.total)+'.':'The rental lost '+m(-o.net)+', so there is no tax on it.'):'No net rental income, so no tax on it.';
+  $('sub').textContent=o.net<0?(o.total<-.5?'It comes off your job pay before tax is worked out.':'With little or no other income to use it against, you can usually carry the loss to another year.'):'';}
+ $('r').textContent=m(r);$('e').textContent=m(e);$('net').textContent=m(o.net);$('fed').textContent=m(o.fed);$('prov').textContent=m(o.prov);$('tot').textContent=m(o.total);$('keep').textContent=m(o.keep);
+ $('pn').textContent=$('p').selectedOptions[0].text.trim()+' tax';
+ $('due').textContent='For '+y+', your return and any payment are due April 30, '+(y+1)+'. '+(o.total>0?'Saving '+m(o.total/12)+' a month would cover it.':'');
+}
+UI.watch(go);
+})();
+</script>
+</body></html>

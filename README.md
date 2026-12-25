@@ -1,10 +1,15 @@
-# Self-employed tax calculator for Canada
+# Tax calculators for Canada
 
-A free page that estimates federal tax, provincial or territorial tax and CPP on self-employed profit, for 2026 and 2027. Quebec isn't covered.
+Free pages for self-employed people and small landlords, for 2026 and 2027. Quebec isn't covered.
 
-https://imtehbst.github.io/canada-self-employed-tax-calculator/
+- [Self-employed tax](https://imtehbst.github.io/canada-self-employed-tax-calculator/): federal tax, provincial or territorial tax and CPP
+- [Rental income tax](https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/)
+- [GST/HST Quick Method](https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/) against the regular method
+- [Vehicle and mileage](https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/)
 
-- `calc.js` holds the rates and the maths. The rates come from CRA guide T4127 and need updating each year.
-- `python3 tests/check.py` compares the answers with a second calculation that uses the constants CRA prints.
+`calc.js` holds the rates and the maths, `ui.js` the shared page helpers and `site.css` the styles. The rates come from CRA guides T4127 and RC4058 and the Department of Finance, and need updating each year.
+
+- `python3 tests/check.py` compares the income tax and CPP with a second calculation that uses the constants CRA prints.
+- `python3 tests/check_pages.py` checks the rental, GST/HST and vehicle maths.
 
 Made with the help of AI (Claude). An estimate, not tax advice. The Overpass font is under the SIL Open Font License (`overpass-LICENSE.txt`).

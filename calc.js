@@ -57,14 +57,14 @@
     if (a <= 200000) return Math.min(750, 600 + .25 * (a - 72000));
     return Math.min(900, 750 + .25 * (a - 200000));
   }
-  // Tax and CPP for one person with business profit `net` and job pay `job`.
-  function total(year, prov, net, job) {
+  // Tax and CPP for one person with business profit `net`, job pay `job` and `other` income that has no CPP, such as net rent.
+  function total(year, prov, net, job, other) {
     var y = Y[year], p = y.p[prov], c = y.cpp, all = net + job;
     var one = pos(Math.min(job, c.ympe) - EX), two = pos(Math.min(job, c.yampe) - c.ympe);
     var sOne = pos(Math.min(all, c.ympe) - EX) - one, sTwo = pos(Math.min(all, c.yampe) - c.ympe) - two;
     var cpp = 2 * (c.base + ENH) * sOne + 2 * CPP2 * sTwo;
     var deduct = (c.base + 2 * ENH) * sOne + 2 * CPP2 * sTwo + ENH * one + CPP2 * two;
-    var a = pos(all - deduct);
+    var a = pos(all + (other || 0) - deduct);
     var ei = Math.min(job * y.ei.rate, y.ei.max);
     var paid = c.base * (sOne + one) + ei;
     var b = y.fed.bpa, bpa = fade(a, b[0], b[1], b[2], b[3]), cea = Math.min(job, y.fed.cea);
@@ -86,6 +86,32 @@
     o.total = o.fed + o.prov + o.cpp; o.keep = net - o.total; o.rate = net ? o.total / net : 0;
     return o;
   }
-  var api = { estimate: estimate, total: total, years: Y };
+  // What net rental income (or a loss) adds on top of the job. No CPP.
+  function rental(year, prov, net, job) {
+    var w = total(year, prov, 0, job, net), j = total(year, prov, 0, job), o = { net: net, fed: w.fed - j.fed, prov: w.prov - j.prov };
+    o.total = o.fed + o.prov; o.keep = net - o.total;
+    return o;
+  }
+  // GST/HST for a year, all customers in the same province. Quick Method rates: CRA guide RC4058.
+  var HST = { ON: 13, NS: 14, NB: 15, NL: 15, PE: 15 }, QM = { 5: [.036, .018], 13: [.088, .044], 14: [.094, .047], 15: [.10, .05] };
+  function quick(prov, goods, sales, costs) {
+    var g = HST[prov] || 5, t = g / 100, o = { rate: QM[g][goods ? 1 : 0], collected: sales * t, itc: costs * t, sales: sales * (1 + t) };
+    o.regular = o.collected - o.itc; o.remit = o.sales * o.rate; o.credit = .01 * Math.min(o.sales, 30000);
+    o.quick = o.remit - o.credit; o.breakeven = pos((o.collected - o.quick) / t);
+    return o;
+  }
+  // Self-employed vehicle claim for a full year. Loan interest limit: $350 a month, $11.66 a day.
+  function vehicle(work, all, costs, interest, parking) {
+    var o = { share: all > 0 ? Math.min(work / all, 1) : 0, interest: 11.66 * 365 };
+    o.costs = costs + Math.min(interest, o.interest); o.claim = o.costs * o.share + parking;
+    return o;
+  }
+  // Tax-free per-kilometre allowance.
+  var KM = { 2026: .73, 2027: .77 };
+  function allowance(year, prov, km) {
+    var hi = KM[year] + (/NT|NU|YT/.test(prov) ? .04 : 0), lo = hi - .06;
+    return { hi: hi, lo: lo, max: Math.min(km, 5000) * hi + pos(km - 5000) * lo };
+  }
+  var api = { estimate: estimate, total: total, rental: rental, quick: quick, vehicle: vehicle, allowance: allowance, years: Y };
   if (typeof module !== 'undefined') module.exports = api; else root.TaxCalc = api;
 })(this);

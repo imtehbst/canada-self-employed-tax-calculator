@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST/HST Quick Method Calculator Canada: Is It Worth It?</title>
+<meta name="description" content="Free GST/HST Quick Method calculator for Canadian small businesses. Compare the Quick Method with the regular method and see which one costs you less.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/">
+<meta property="og:title" content="GST/HST Quick Method Calculator Canada: Is It Worth It?">
+<meta property="og:description" content="Free GST/HST Quick Method calculator for Canadian small businesses. Compare the Quick Method with the regular method and see which one costs you less.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GST/HST Quick Method calculator", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/" aria-current="page">GST/HST Quick Method</a><a href="../vehicle-expenses/">Vehicle and mileage</a></nav><h1>GST/HST Quick Method calculator</h1><p>See whether the Quick Method or the regular method costs your business less.</p></div></header>
+<main class="wrap">
+<div class="tool">
+<form id="f" autocomplete="off" onsubmit="return false">
+<div class="f"><label for="p">Where your business is</label><select id="p"><option value="AB">Alberta<option value="BC">British Columbia<option value="MB">Manitoba<option value="NB">New Brunswick<option value="NL">Newfoundland and Labrador<option value="NT">Northwest Territories<option value="NS">Nova Scotia<option value="NU">Nunavut<option value="ON" selected>Ontario<option value="PE">Prince Edward Island<option value="SK">Saskatchewan<option value="YT">Yukon</select><p class="hint">This assumes your customers are in the same province. Quebec businesses file with Revenu Québec, so they aren't covered.</p></div>
+<fieldset class="f"><legend>What you mostly sell</legend><div class="years"><label><input type="radio" name="k" value="s" checked><span>Services</span></label><label><input type="radio" name="k" value="g"><span>Goods</span></label></div></fieldset>
+<p class="hint" style="margin:-.75rem 0 1.25rem">Pick goods only if the things you buy to resell cost at least 40% of your yearly taxable sales.</p>
+<div class="f"><label for="s">Taxable sales for the year</label><div class="money">$<input id="s" inputmode="decimal" value="80,000"></div><p class="hint">Before GST/HST.</p></div>
+<div class="f" style="margin:0"><label for="c">Costs you paid GST/HST on</label><div class="money">$<input id="c" inputmode="decimal" value="10,000"></div><p class="hint">Before tax. Leave out wages, insurance and interest, which have no GST/HST, and leave out equipment.</p></div>
+</form>
+<section class="out" aria-live="polite">
+<p class="answer" id="ans"></p><p id="sub"></p>
+<div class="bars"><div><b><span style="all:unset">Regular method</span><span style="all:unset" id="b1"></span></b><span><i id="w1" style="background:var(--prov)"></i></span></div><div><b><span style="all:unset">Quick Method</span><span style="all:unset" id="b2"></span></b><span><i id="w2" style="background:var(--coin)"></i></span></div></div>
+<table><tbody>
+<tr><th scope="row">GST/HST you collect</th><td id="tax"></td></tr>
+<tr><th scope="row">Regular: less tax you paid on costs</th><td id="itc"></td></tr>
+<tr class="sum"><th scope="row">Regular method, you send</th><td id="reg"></td></tr>
+<tr><th scope="row" id="ql"></th><td id="q"></td></tr>
+<tr><th scope="row">Quick: less the 1% credit</th><td id="cr"></td></tr>
+<tr class="sum"><th scope="row">Quick Method, you send</th><td id="qk"></td></tr>
+</tbody></table>
+<p class="note" id="be"></p>
+<p class="note" id="lim" hidden></p>
+</section>
+</div>
+
+<section class="shop"><div><h2>Compare them on your real numbers</h2><p>This spreadsheet tracks GST/HST on every sale and purchase, handles customers in different provinces, lines up your return line by line, and compares both methods as you go. It works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/Z6PAR">See the GST/HST tracker, $7.99</a></p></div>
+<img src="../gst.jpg" width="960" height="720" loading="lazy" alt="GST/HST tracker spreadsheet, comparing the regular method with the Quick Method"></section>
+<h2>How the two methods work</h2>
+<p>With the regular method, you send the CRA the GST/HST you collected, minus the GST/HST you paid on business costs.</p>
+<p>With the Quick Method, you still charge customers the full rate. You then send a smaller percentage of your sales, tax included, and keep the rest. In return, you can't claim back the tax on everyday costs. You also get a 1% credit on your first $30,000 of sales each year, tax included.</p>
+<p>So the Quick Method tends to suit businesses with low costs, such as consultants, designers and tradespeople who mostly sell their time.</p>
+<h2>Quick Method rates</h2>
+<p>These are for sales to customers in your own province.</p>
+<div class="wide"><table class="rates"><thead><tr><th>Where your business is</th><td>Services</td><td>Goods</td></tr></thead><tbody>
+<tr><th scope="row">Alberta, BC, Manitoba, Saskatchewan and the territories (5%)</th><td>3.6%</td><td>1.8%</td></tr>
+<tr><th scope="row">Ontario (13%)</th><td>8.8%</td><td>4.4%</td></tr>
+<tr><th scope="row">Nova Scotia (14%)</th><td>9.4%</td><td>4.7%</td></tr>
+<tr><th scope="row">New Brunswick, Newfoundland and Labrador, PEI (15%)</th><td>10.0%</td><td>5.0%</td></tr></tbody></table></div>
+<p style="margin-top:1rem">Other rates apply when a customer is in another province.</p>
+<h2>Who can use it</h2>
+<ul><li>Your yearly taxable sales, tax included, must be $400,000 or less. Sales of your associates count too.</li><li>Accountants, bookkeepers, lawyers, notaries, actuaries, financial consultants and tax preparers can't use it. Neither can some public bodies and listed financial institutions.</li><li>You have to elect it first, with <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst74.html">form GST74</a> or in My Business Account. Once you start, you stay on it for at least a year.</li></ul>
+<h2>What it leaves out</h2>
+<ul><li>Equipment, computers and vehicles. You can still claim the tax back on those under the Quick Method, so they don't change the comparison.</li><li>Customers in other provinces, sales with no GST/HST, and PST</li><li>Income tax. What you keep with the Quick Method counts as business income, and the tax you can't claim back becomes part of your expenses.</li></ul>
+<p>Rates come from the CRA's <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4058.html">Quick Method guide (RC4058)</a>, checked in December 2026. This is an estimate, not tax advice.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
+<script src="../calc.js"></script>
+<script src="../ui.js"></script>
+<script>
+(function(){
+var $=UI.$,m=UI.money,num=UI.num;
+function go(){
+ var name=$('p').selectedOptions[0].text.trim(),o=TaxCalc.quick($('p').value,UI.radio('k')==='g',num($('s')),num($('c'))),d=o.regular-o.quick;
+ if(!o.collected){$('ans').textContent='Type in your sales to compare the two methods.';$('sub').textContent=''}
+ else if(o.sales>4e5){$('ans').textContent='Your sales are over the Quick Method limit.';$('sub').textContent='You would use the regular method. The numbers below are only for comparison.'}
+ else if(Math.abs(d)<1){$('ans').textContent='Both methods cost about the same.';$('sub').textContent='The Quick Method is less work, since you track less.'}
+ else{$('ans').textContent=(d>0?'The Quick Method':'The regular method')+' costs you '+m(Math.abs(d))+' less a year.';$('sub').textContent='Before income tax, for a full year in '+name+'.'}
+ var top=Math.max(o.collected,o.quick,1);
+ [['1',o.regular],['2',o.quick]].forEach(function(b){$('b'+b[0]).textContent=b[1]<0?m(-b[1])+' back':m(b[1]);$('w'+b[0]).style.width=Math.max(0,b[1]/top*100)+'%'});
+ $('tax').textContent=m(o.collected);$('itc').textContent=m(-o.itc);$('reg').textContent=m(o.regular);$('ql').textContent='Quick: '+(o.rate*100).toFixed(1)+'% of '+m(o.sales);$('q').textContent=m(o.remit);$('cr').textContent=m(-o.credit);$('qk').textContent=m(o.quick);
+ $('be').textContent=o.collected?'The Quick Method wins while the costs you pay GST/HST on stay under about '+m(o.breakeven)+' a year.':'';$('be').hidden=!o.collected||o.sales>4e5;
+ $('lim').hidden=o.sales<=4e5&&(num($('s'))>3e4||!o.collected);$('lim').textContent=o.sales>4e5?'Your sales with tax are '+m(o.sales)+', which is over the $400,000 limit for the Quick Method.':'You may not need to register for GST/HST yet. You generally have to once your sales pass $30,000 in one quarter, or over four quarters in a row.';
+}
+UI.watch(go);
+})();
+</script>
+</body></html>

@@ -1,0 +1,27 @@
+// Shared page helpers.
+var UI = (function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var num = function (e) { var v = parseFloat(e.value.replace(/[^0-9.]/g, '')); return isFinite(v) ? Math.min(v, 1e8) : 0; };
+  var money = function (n) { n = Math.round(n) || 0; return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-CA'); };
+  // 100 loonies split by share. parts: [amount, colour, label]. Returns coins per part.
+  function coins(parts, whole) {
+    var svg = $('coins'), pts = [], s = '', i;
+    if (!svg.children.length) {
+      for (i = 0; i < 11; i++) { var a = 2 * Math.PI * i / 11 - Math.PI / 2; pts.push((9.6 * Math.cos(a)).toFixed(2) + ' ' + (9.6 * Math.sin(a)).toFixed(2)); }
+      for (i = 0; i < 100; i++) s += '<path d="M' + pts.join('L') + 'z" transform="translate(' + (12 + 24 * (i % 10)) + ' ' + (12 + 24 * Math.floor(i / 10)) + ')"/>';
+      svg.innerHTML = s;
+    }
+    var r = parts.map(function (p) { return p[0] / whole * 100; }), f = r.map(Math.floor), left = 100 - f.reduce(function (a, b) { return a + b; }, 0), n = 0;
+    r.map(function (_, i) { return i; }).sort(function (a, b) { return (r[b] - f[b]) - (r[a] - f[a]); }).slice(0, left).forEach(function (i) { f[i]++; });
+    parts.forEach(function (p, i) { for (var j = 0; j < f[i]; j++) svg.children[n++].setAttribute('fill', p[1]); });
+    while (n < 100) svg.children[n++].setAttribute('fill', '#D3E1E8');
+    svg.setAttribute('aria-label', parts.length ? 'Of every $100: ' + parts.map(function (p, i) { return '$' + f[i] + ' ' + p[2]; }).join(', ') : 'Nothing to divide up');
+    return f;
+  }
+  function watch(go) {
+    $('f').addEventListener('input', go);
+    $('f').querySelectorAll('input[inputmode]').forEach(function (e) { e.addEventListener('blur', function () { e.value = num(e).toLocaleString('en-CA'); }); });
+    go();
+  }
+  return { $: $, num: num, money: money, coins: coins, watch: watch, radio: function (n) { return document.querySelector('[name=' + n + ']:checked').value; } };
+})();

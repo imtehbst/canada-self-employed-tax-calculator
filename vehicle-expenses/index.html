@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle Expense and Mileage Calculator Canada (2026, 2027)</title>
+<meta name="description" content="Free Canadian vehicle expense calculator. Work out your T2125 claim if you are self-employed, or your tax-free per-kilometre allowance at the 2026 and 2027 CRA rates.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/">
+<meta property="og:title" content="Vehicle Expense and Mileage Calculator Canada (2026, 2027)">
+<meta property="og:description" content="Free Canadian vehicle expense calculator. Work out your T2125 claim if you are self-employed, or your tax-free per-kilometre allowance at the 2026 and 2027 CRA rates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Vehicle and mileage calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../vehicle-expenses/" aria-current="page">Vehicle and mileage</a></nav><h1>Vehicle and mileage calculator for Canada</h1><p>Work out what you can claim if you're self-employed, or what an employer can pay you tax-free.</p></div></header>
+<main class="wrap">
+<div class="tool">
+<form id="f" autocomplete="off" onsubmit="return false">
+<fieldset class="f"><legend>Which are you?</legend><div class="years"><label><input type="radio" name="w" value="s" checked><span>Self-employed</span></label><label><input type="radio" name="w" value="e"><span>Employee</span></label></div></fieldset>
+<fieldset class="f"><legend>Tax year</legend><div class="years"><label><input type="radio" name="y" value="2026" checked><span>2026</span></label><label><input type="radio" name="y" value="2027"><span>2027</span></label></div></fieldset>
+<div class="f"><label for="p">Where you live on December 31</label><select id="p"><option value="AB">Alberta<option value="BC">British Columbia<option value="MB">Manitoba<option value="NB">New Brunswick<option value="NL">Newfoundland and Labrador<option value="NT">Northwest Territories<option value="NS">Nova Scotia<option value="NU">Nunavut<option value="ON" selected>Ontario<option value="PE">Prince Edward Island<option value="SK">Saskatchewan<option value="YT">Yukon</select><p class="hint"><span id="ph"></span></p></div>
+<div class="f"><label for="bk">Kilometres driven for work</label><div class="money"><input id="bk" inputmode="decimal" value="6,000"><span style="padding-right:.75rem">km</span></div><p class="hint">Driving between home and your regular workplace is personal.</p></div>
+<div id="se"><div class="f"><label for="tk">All kilometres driven in the year</label><div class="money"><input id="tk" inputmode="decimal" value="18,000"><span style="padding-right:.75rem">km</span></div></div>
+<div class="f"><label for="fu">Fuel or charging</label><div class="money">$<input id="fu" inputmode="decimal" value="2,400"></div></div>
+<div class="f"><label for="in">Insurance</label><div class="money">$<input id="in" inputmode="decimal" value="1,700"></div></div>
+<div class="f"><label for="re">Repairs, maintenance and licence</label><div class="money">$<input id="re" inputmode="decimal" value="900"></div></div>
+<div class="f"><label for="it">Interest on a vehicle loan</label><div class="money">$<input id="it" inputmode="decimal" value="0"></div></div>
+<div class="f"><label for="le">Lease payments</label><div class="money">$<input id="le" inputmode="decimal" value="0"></div></div>
+<div class="f"><label for="pk">Parking for work trips</label><div class="money">$<input id="pk" inputmode="decimal" value="0"></div><p class="hint">Counts in full.</p></div>
+<div class="f" style="margin:0"><label for="pr">Business profit before vehicle costs</label><div class="money">$<input id="pr" inputmode="decimal" value="50,000"></div><p class="hint">Used to estimate the tax you save.</p></div>
+</div><div id="em" hidden><div class="f"><label for="rt">What your employer pays per kilometre</label><div class="money"><input id="rt" inputmode="decimal" value="65"><span style="padding-right:.75rem">¢</span></div></div>
+</div>
+</form>
+<section class="out" aria-live="polite">
+<p class="answer" id="ans"></p><p id="sub"></p>
+<svg class="road" id="road" viewBox="0 0 600 64" role="img"></svg>
+<table><tbody id="tb"></tbody></table>
+<p class="note" id="n1"></p>
+</section>
+</div>
+
+<section class="shop"><div><h2>Keep the log the CRA asks for</h2><p>The CRA can turn down a vehicle claim that has no trip log. This spreadsheet logs each trip, splits costs for up to 3 vehicles, and gives your T2125 total. It works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jRHfx">See the mileage log spreadsheet, $5.99</a></p></div>
+<img src="../mileage.jpg" width="960" height="720" loading="lazy" alt="Mileage log spreadsheet, showing trips and business share by vehicle"></section>
+<h2>If you're self-employed</h2>
+<p>You claim the business share of what the vehicle really cost you, not a flat rate per kilometre. If a third of your driving was for work, you claim a third of the fuel, insurance, repairs and so on. The total goes on line 9281 of form T2125.</p>
+<p>Interest on a vehicle loan is limited to $350 a month. Lease payments have a limit too. For leases signed in 2026 or 2027 it is generally $1,100 a month before tax, and it can be lower for an expensive vehicle.</p>
+<h2>CRA rates per kilometre</h2>
+<p>These are the most an employer can generally pay you per kilometre without it being taxed. They cover all your costs, including fuel.</p>
+<div class="wide"><table class="rates"><thead><tr><th>Where you drive</th><td>2026</td><td>2027</td></tr></thead><tbody>
+<tr><th scope="row">Provinces, first 5,000 km</th><td>73¢</td><td>77¢</td></tr><tr><th scope="row">Provinces, after that</th><td>67¢</td><td>71¢</td></tr>
+<tr><th scope="row">Territories, first 5,000 km</th><td>77¢</td><td>81¢</td></tr><tr><th scope="row">Territories, after that</th><td>71¢</td><td>75¢</td></tr></tbody></table></div>
+<h2>What to write down for each trip</h2>
+<ul><li>The date, where you went and why</li><li>The kilometres you drove</li><li>Your odometer reading at the start and end of the year</li></ul>
+<p>Keep the receipts as well. After one full year of logging, the CRA lets you keep a <a href="https://www.canada.ca/en/revenue-agency/services/what-s-new/documenting-use-a-vehicle.html">shorter sample log</a> in later years if your driving stays about the same.</p>
+<h2>What it leaves out</h2>
+<ul><li>Capital cost allowance (CCA), the yearly claim for the vehicle itself</li><li>The exact lease limit, and GST/HST you claim back on vehicle costs</li><li>Employees who aren't paid an allowance and claim costs with a signed T2200</li></ul>
+<p>Rates come from the <a href="https://www.canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">Department of Finance</a>, checked in December 2026. This is an estimate, not tax advice.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
+<script src="../calc.js"></script>
+<script src="../ui.js"></script>
+<script>
+(function(){
+var $=UI.$,m=UI.money,num=UI.num,k=function(n){return Math.round(n).toLocaleString('en-CA')+' km'},c=function(n){return Math.round(n*100)+'¢'};
+function road(share,color,label){var s='<rect width="600" height="64" fill="#14303F"/>',n=Math.round(share*50);for(var i=0;i<50;i++)s+='<rect x="'+(5+i*11.9)+'" y="28" width="7" height="8" fill="'+(i<n?color:'#6E8C9B')+'"/>';$('road').innerHTML=s;$('road').setAttribute('aria-label',label)}
+function rows(a){$('tb').innerHTML=a.map(function(r){return '<tr'+(r[2]?' class="sum"':'')+'><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')}
+function go(){
+ var y=+UI.radio('y'),p=$('p').value,self=UI.radio('w')==='s',bk=num($('bk'));$('se').hidden=!self;$('em').hidden=self;
+ $('ph').textContent=self?"Used to estimate the tax you save. Quebec isn't covered here.":'The territories have a higher rate.';
+ if(self){
+  var tk=num($('tk')),o=TaxCalc.vehicle(bk,tk,num($('fu'))+num($('in'))+num($('re'))+num($('le')),num($('it')),num($('pk'))),pr=num($('pr')),save=TaxCalc.estimate(y,p,pr,0,0).total-TaxCalc.estimate(y,p,pr,o.claim,0).total,pc=(o.share*100).toFixed(1).replace('.0','')+'%';
+  if(bk>tk){$('ans').textContent='Check your kilometres.';$('sub').textContent='Work kilometres can\'t be more than all the kilometres you drove.'}
+  else if(!tk){$('ans').textContent='Type in your kilometres to see your claim.';$('sub').textContent=''}
+  else{$('ans').textContent='You can claim about '+m(o.claim)+' for the vehicle.';$('sub').textContent='That lowers your income tax and CPP by about '+m(save)+'.'}
+  road(o.share,'#E0B040',pc+' of your driving was for work');
+  rows([['Work share of your driving',pc],['Vehicle costs that count',m(o.costs)],['Work share of those costs',m(o.costs*o.share)],['Parking for work',m(num($('pk')))],['Your claim, T2125 line 9281',m(o.claim),1]]);
+  var n=[];if(num($('it'))>o.interest+.5)n.push('Loan interest is limited to about '+m(o.interest)+' for a full year, so the rest was left out.');if(num($('le'))>13200)n.push('Your lease is over $1,100 a month, so the CRA limit may lower this claim.');
+  $('n1').hidden=!n.length;$('n1').textContent=n.join(' ');
+ }else{
+  var a=TaxCalc.allowance(y,p,bk),paid=bk*num($('rt'))/100;
+  if(!bk)$('ans').textContent='Type in your work kilometres to see the tax-free amount.';else $('ans').textContent='An employer can generally pay you up to '+m(a.max)+' tax-free.';
+  $('sub').textContent=bk?'That is for '+k(bk)+' of work driving in '+y+'.':'';
+  road(bk?Math.min(bk,5000)/bk:0,'#E0B040',k(Math.min(bk,5000))+' at the higher rate');
+  rows([['First 5,000 km, at '+c(a.hi),m(Math.min(bk,5000)*a.hi)],['After that, at '+c(a.lo),m(Math.max(0,bk-5000)*a.lo)],['Most you can generally get tax-free',m(a.max),1],['What your employer pays',m(paid)]]);
+  $('n1').hidden=!bk;$('n1').textContent=paid>a.max+.5?'Your employer pays '+m(paid-a.max)+' more than this. The CRA may see the allowance as too high, and then all of it can be taxed as pay.':'Your employer pays within the CRA rates, so the allowance is generally not taxed. It has to be based only on kilometres driven for work.';
+ }
+}
+UI.watch(go);
+})();
+</script>
+</body></html>

@@ -13,56 +13,10 @@
 <meta name="theme-color" content="#16425B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Self-Employed Tax Calculator Canada","url":"https://imtehbst.github.io/canada-self-employed-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-CA"}</script>
-<style>
-@font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--lake:#16425B;--ink:#14303F;--soft:#4A6472;--ice:#E6F0F4;--line:#B7CCD6;--coin:#E0B040;--fed:#A8322A;--prov:#2A7A9B;--cpp:#5B4E9C}
-*{box-sizing:border-box}
-body{margin:0;font:400 1.0625rem/1.6 Overpass,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
-h1,h2{line-height:1.15;text-wrap:balance;margin:0}
-h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:800;letter-spacing:-.02em}
-h2{font-size:1.5rem;font-weight:750;margin:3rem 0 .75rem}
-p{margin:0 0 1rem;max-width:66ch}a{color:#1B5F80}
-:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
-.wrap{max-width:1080px;margin:auto;padding:0 1.25rem}
-header{background:var(--lake);color:#fff;padding:2.5rem 0 7rem}
-header p{font-size:1.2rem;margin:.9rem 0 0;color:#D5E5EC}
-.tool{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);margin-top:-4.5rem;border:2px solid var(--lake);background:#fff}
-form{background:var(--ice);padding:1.75rem}
-label,legend{font-weight:650;display:block;padding:0;margin-bottom:.3rem}
-.hint{font-size:.95rem;color:var(--soft);line-height:1.4;margin:.35rem 0 0}
-.f{margin:0 0 1.25rem;border:0;padding:0;min-width:0}
-select,.money{width:100%;height:3rem;border:1.5px solid #6E8C9B;background:#fff;border-radius:4px;font:inherit;color:inherit}
-select{padding:0 .75rem}
-.money{display:flex;align-items:center;padding-left:.75rem}
-.money:focus-within{outline:3px solid var(--coin);outline-offset:2px}
-.money input{border:0;outline:0;font:inherit;width:100%;height:100%;padding:0 .75rem 0 .3rem;background:none;color:inherit;font-variant-numeric:tabular-nums}
-.years{display:flex}.years label{flex:1;margin:0;position:relative}
-.years input{position:absolute;opacity:0}
-.years span{display:block;text-align:center;line-height:2.8rem;border:1.5px solid #6E8C9B;background:#fff}
-.years label:first-child span{border-radius:4px 0 0 4px;border-right:0}.years label:last-child span{border-radius:0 4px 4px 0}
-.years :checked+span{background:var(--lake);color:#fff;border-color:var(--lake)}
-.years :focus-visible+span{outline:3px solid var(--coin);outline-offset:2px}
-.out{padding:1.75rem 2rem 2rem}
-.answer{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.2;font-weight:750;letter-spacing:-.01em;margin-bottom:.4rem}
-.coins{display:block;width:100%;max-width:27rem;margin:1.25rem 0}
-.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.75rem;align-items:center}
-table{border-collapse:collapse;width:100%}
-td,th{padding:.5rem 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
-td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.sum>*{font-weight:750;border-bottom:2px solid var(--ink)}tr:last-child>*{border:0}
-i{display:inline-block;width:.8em;height:.8em;margin-right:.5em;border-radius:50%}
-.note{border-left:4px solid var(--coin);padding:.1rem 0 .1rem 1rem;margin:1.25rem 0 0}
-.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:2.5rem;align-items:center;background:var(--ice);padding:2rem;margin-top:3rem}
-.shop h2{margin-top:0}.shop img{width:100%;height:auto;display:block}
-.btn{display:inline-block;background:var(--lake);color:#fff;font-weight:700;text-decoration:none;padding:.8rem 1.3rem;border-radius:4px}.btn:hover{background:#0E3044}
-ul{padding-left:1.2rem;max-width:66ch}li{margin:.35rem 0}
-footer{margin-top:4rem;border-top:2px solid var(--lake);padding:1.5rem 0 3rem;color:var(--soft);font-size:.98rem}
-[hidden]{display:none!important}
-@media(max-width:820px){.tool,.split,.shop{grid-template-columns:minmax(0,1fr)}.out{padding:1.5rem 1.25rem}form{padding:1.25rem}.coins{max-width:22rem}.shop{padding:1.25rem;gap:1.25rem}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header><div class="wrap"><h1>Self-employed tax calculator for Canada</h1><p>See how much of your profit to set aside for income tax and CPP.</p></div></header>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="./" aria-current="page">Self-employed tax</a><a href="rental-income/">Rental income tax</a><a href="gst-hst-quick-method/">GST/HST Quick Method</a><a href="vehicle-expenses/">Vehicle and mileage</a></nav><h1>Self-employed tax calculator for Canada</h1><p>See how much of your profit to set aside for income tax and CPP.</p></div></header>
 <main class="wrap">
 <div class="tool">
 <form id="f" autocomplete="off" onsubmit="return false">
@@ -88,7 +42,7 @@ footer{margin-top:4rem;border-top:2px solid var(--lake);padding:1.5rem 0 3rem;co
 </section>
 </div>
 
-<section class="shop"><div><h2>Keep the numbers behind this all year</h2><p>This spreadsheet adds up your income and expenses by T2125 line, works out your home office and vehicle shares, and tracks GST/HST by quarter. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p><p>Buy things to resell? See the <a href="https://payhip.com/b/hQ8gc">reseller tracker</a>. Rent out a property? See the <a href="https://payhip.com/b/LUDdC">rental property tracker</a>.</p></div>
+<section class="shop"><div><h2>Keep the numbers behind this all year</h2><p>This spreadsheet adds up your income and expenses by T2125 line, works out your home office and vehicle shares, and tracks GST/HST by quarter. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p><p>Buy things to resell? See the <a href="https://payhip.com/b/hQ8gc">reseller tracker</a>. Rent out a property? See the <a href="https://payhip.com/b/LUDdC">rental property tracker</a>. There is also a <a href="https://payhip.com/b/Z6PAR">GST/HST tracker</a> and a <a href="https://payhip.com/b/jRHfx">mileage log</a>.</p></div>
 <img src="spreadsheet.jpg" width="960" height="720" loading="lazy" alt="Dashboard of the bookkeeping spreadsheet, showing income, expenses and profit by month"></section>
 
 <h2>How it's worked out</h2>
