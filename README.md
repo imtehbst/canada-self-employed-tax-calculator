@@ -18,6 +18,7 @@ When you change `calc.js`, `ui.js` or `site.css`, raise the `?v=` number in ever
 - `python3 tests/check_pages.py` checks the rental, GST/HST, vehicle, home office and reseller maths.
 - `python3 tests/check_tables.py` checks the worked answers printed in the pages against `calc.js`. Add `--write` to update them after a rate change.
 - `python3 tests/check_shop.py` checks spreadsheet prices, links, titles, example numbers, internal links and the sitemap. Add the folder of EXAMPLE workbooks to check the numbers against the files too.
+- `python3 tests/check_inputs.py` checks how typed numbers are read, then odd input in a real browser if Playwright for Node is installed.
 
 `17dc6121c8879d4fcad8782b8d150a1a.txt` is the site's public [IndexNow](https://www.indexnow.org/documentation) key, which lets Bing and others know when a page changes. Leave it where it is.
 

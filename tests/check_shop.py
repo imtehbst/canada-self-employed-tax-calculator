@@ -47,6 +47,7 @@ for p,x in PAGES.items():
 SM=re.findall('<loc>(.*?)</loc>',open('sitemap.xml').read())
 check(sorted(SM)==sorted(SITE+p for p in PAGES),'sitemap',set(SM)^{SITE+p for p in PAGES})
 hub=PAGES['spreadsheets/']
+check('something missing' not in hub and 'nothing is left out' not in hub,'hub: a line with no amount is not flagged in the live v2 workbooks')
 for s,(pid,price,calc) in SHOP.items():
     p=f'spreadsheets/{s}/';x=PAGES[p];url='https://payhip.com/b/'+pid
     ld={j['@type']:j for j in map(json.loads,re.findall(r'(?s)<script type="application/ld\+json">(.*?)</script>',x))}
