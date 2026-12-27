@@ -18,7 +18,7 @@ lo,hi=[[f(E[p,n]['rate'] for _,p in PR) for n in P] for f in(min,max)]
 G['index.html','answer']='<p>On $50,000 of profit in Ontario in 2026, with no other income, set aside about %s. That is %s of the profit: %s income tax and %s CPP.</p>\n<p>Depending on where you live, it is %s to %s of a $30,000 profit, %s to %s of $50,000, and %s to %s of $100,000. The share goes up as you earn more.</p>'%((d(o['total']),pc(o['rate']),d(r(o['total'])-r(o['cpp'])),d(o['cpp']))+tuple(pc(x) for q in zip(lo,hi) for x in q))
 G['index.html','table']=table(['2026 profit']+[d(n) for n in P],[[n]+[d(E[p,x]['total']) for x in P] for n,p in PR])
 s=js('estimate',2026,'ON',20000,0,60000);z=js('estimate',2026,'ON',20000,0,0)
-G['index.html','side']='<p>A full-time job usually uses up your tax-free amount and the lowest tax rates, so side income is taxed at a higher rate. In Ontario, $20,000 of profit on top of a $60,000 job means setting aside about %s for 2026. With no job, the same $20,000 would take about %s.</p>'%(d(s['total']),d(z['total']))
+G['index.html','side']='<p>A full-time job usually uses up your tax-free amount, so side income is taxed from the first dollar, often at a higher rate. In Ontario, $20,000 of profit on top of a $60,000 job means setting aside about %s for 2026. With no job, the same $20,000 would take about %s.</p>'%(d(s['total']),d(z['total']))
 # Rental
 J=[50000,70000,100000];o=js('rental',2026,'ON',10000,70000)
 G['rental-income/index.html','answer']='<p>In Ontario, $10,000 of net rental income on top of a $70,000 job adds about %s of tax for 2026: %s federal and %s provincial. That is %s of what the rental makes after expenses.</p>'%(d(o['total']),d(o['fed']),d(o['prov']),pc(o['total']/1e4))

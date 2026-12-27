@@ -16,4 +16,6 @@ When you change `calc.js`, `ui.js` or `site.css`, raise the `?v=` number in ever
 - `python3 tests/check_pages.py` checks the rental, GST/HST, vehicle and reseller maths.
 - `python3 tests/check_tables.py` checks the worked answers printed in the pages against `calc.js`. Add `--write` to update them after a rate change.
 
+`17dc6121c8879d4fcad8782b8d150a1a.txt` is the site's public [IndexNow](https://www.indexnow.org/documentation) key, which lets Bing and others know when a page changes. Leave it where it is.
+
 Made with the help of AI (Claude). An estimate, not tax advice. The Overpass font is under the SIL Open Font License (`overpass-LICENSE.txt`).
