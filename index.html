@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Self-Employed Tax Calculator Canada (2026 and 2027)</title>
-<meta name="description" content="Free Canadian self-employed tax calculator. See how much to set aside for federal tax, provincial tax and CPP in 2026 or 2027, with or without a job on the side.">
+<meta name="description" content="Free Canadian self-employed tax calculator. See how much to set aside for federal tax, provincial tax and CPP in 2026 or 2027, with or without a job. Includes amounts by province.">
 <link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/">
 <meta property="og:title" content="Self-Employed Tax Calculator Canada (2026 and 2027)">
 <meta property="og:description" content="How much of each $100 should you set aside for tax and CPP?">
 <meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheet.jpg">
-<meta property="og:image:alt" content="Dashboard of the bookkeeping spreadsheet">
+<meta property="og:image:alt" content="Canadian self-employed bookkeeping spreadsheet with monthly income, expenses and profit">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/">
@@ -17,6 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Self-Employed Tax Calculator Canada","url":"https://imtehbst.github.io/canada-self-employed-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-CA"}</script>
 <link rel="stylesheet" href="site.css?v=2">
+<style>@media(max-width:480px){.rates{font-size:.95rem}.rates td,.rates th{padding-right:.6rem}.rates tr>:last-child{padding-right:0}}</style>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Calculators"><a href="./" aria-current="page">Self-employed tax</a><a href="rental-income/">Rental income tax</a><a href="gst-hst-quick-method/">GST/HST Quick Method</a><a href="vehicle-expenses/">Vehicle and mileage</a><a href="reseller-profit/">Reseller profit</a></nav><h1>Self-employed tax calculator for Canada</h1><p>See how much of your profit to set aside for income tax and CPP.</p></div></header>
@@ -42,11 +43,39 @@
 </tbody></table></div>
 <p class="note" id="due"></p>
 <p class="note" id="gst" hidden>Your business income is over $30,000. You generally have to register for GST/HST once your sales pass $30,000 in one quarter, or over four quarters in a row. The GST/HST you collect isn't your money, so set it aside as well.</p>
+<p style="margin:1.25rem 0 0">To keep the income and expense totals for this up to date, you can use our <a href="https://payhip.com/b/jgWbQ">T2125 bookkeeping spreadsheet</a>.</p>
 </section>
 </div>
 
 <section class="shop"><div><h2>Keep the numbers behind this all year</h2><p>This spreadsheet adds up your income and expenses by T2125 line, works out your home office and vehicle shares, and tracks GST/HST by quarter. Use it for 2026 or 2027. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p><p>Buy things to resell? Try the <a href="reseller-profit/">reseller profit calculator</a> or see the <a href="https://payhip.com/b/hQ8gc">reseller tracker</a>. Rent out a property? See the <a href="https://payhip.com/b/LUDdC">rental property tracker</a>. There is also a <a href="https://payhip.com/b/Z6PAR">GST/HST tracker</a> and a <a href="https://payhip.com/b/jRHfx">mileage log</a>.</p></div>
-<img src="spreadsheet.jpg" width="960" height="720" loading="lazy" alt="Dashboard of the bookkeeping spreadsheet, showing income, expenses and profit by month"></section>
+<img src="spreadsheet.jpg" width="960" height="720" loading="lazy" alt="Canadian self-employed bookkeeping spreadsheet: income, expenses and profit by month, expenses by type, and a check on the $30,000 GST/HST limit"></section>
+
+<h2>How much should you set aside for taxes?</h2>
+<!-- calc:answer -->
+<p>On $50,000 of profit in Ontario in 2026, with no other income, set aside about $11,495. That is 23% of the profit: $5,961 income tax and $5,534 CPP.</p>
+<p>Depending on where you live, it is 16% to 20% of a $30,000 profit, 21% to 27% of $50,000, and 26% to 33% of $100,000. The share goes up as you earn more.</p>
+<!-- /calc -->
+<h2>Self-employed tax and CPP by province, 2026</h2>
+<p>These amounts cover federal tax, provincial or territorial tax and CPP, if the business is your only income.</p>
+<!-- calc:table -->
+<div class="wide"><table class="rates"><thead><tr><th>2026 profit</th><td>$30,000</td><td>$50,000</td><td>$100,000</td></tr></thead><tbody>
+<tr><th scope="row">Alberta</th><td>$4,935</td><td>$11,191</td><td>$28,105</td></tr>
+<tr><th scope="row">British Columbia</th><td>$4,774</td><td>$11,206</td><td>$27,270</td></tr>
+<tr><th scope="row">Manitoba</th><td>$5,804</td><td>$12,554</td><td>$31,022</td></tr>
+<tr><th scope="row">New Brunswick</th><td>$5,848</td><td>$12,351</td><td>$31,178</td></tr>
+<tr><th scope="row">Newfoundland and Labrador</th><td>$5,805</td><td>$12,306</td><td>$31,699</td></tr>
+<tr><th scope="row">Northwest Territories</th><td>$5,119</td><td>$11,005</td><td>$27,400</td></tr>
+<tr><th scope="row">Nova Scotia</th><td>$5,920</td><td>$13,287</td><td>$33,383</td></tr>
+<tr><th scope="row">Nunavut</th><td>$4,896</td><td>$10,448</td><td>$26,004</td></tr>
+<tr><th scope="row">Ontario</th><td>$5,609</td><td>$11,495</td><td>$28,338</td></tr>
+<tr><th scope="row">Prince Edward Island</th><td>$5,734</td><td>$12,765</td><td>$32,484</td></tr>
+<tr><th scope="row">Saskatchewan</th><td>$5,288</td><td>$11,985</td><td>$30,187</td></tr>
+<tr><th scope="row">Yukon</th><td>$5,274</td><td>$11,248</td><td>$27,690</td></tr></tbody></table></div>
+<!-- /calc -->
+<h2>If you also have a job</h2>
+<!-- calc:side -->
+<p>A full-time job usually uses up your tax-free amount and the lowest tax rates, so side income is taxed at a higher rate. In Ontario, $20,000 of profit on top of a $60,000 job means setting aside about $7,683 for 2026. With no job, the same $20,000 would take about $2,185.</p>
+<!-- /calc -->
 
 <h2>How it's worked out</h2>
 <p>Your profit is income minus expenses. That profit is added to any job pay, and the total goes through the federal tax brackets and your province's or territory's.</p>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vehicle Expense and Mileage Calculator Canada (2026, 2027)</title>
-<meta name="description" content="Free Canadian vehicle expense calculator. Work out your T2125 claim if you are self-employed, or your tax-free per-kilometre allowance at the 2026 and 2027 CRA rates.">
+<title>CRA Mileage Rate 2026 and 2027: Vehicle Expense Calculator</title>
+<meta name="description" content="CRA mileage rates per kilometre for 2026 and 2027, with a free calculator for your tax-free allowance, or for your T2125 vehicle claim if you're self-employed.">
 <link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/">
-<meta property="og:title" content="Vehicle Expense and Mileage Calculator Canada (2026, 2027)">
-<meta property="og:description" content="Free Canadian vehicle expense calculator. Work out your T2125 claim if you are self-employed, or your tax-free per-kilometre allowance at the 2026 and 2027 CRA rates.">
+<meta property="og:title" content="CRA Mileage Rate 2026 and 2027: Vehicle Expense Calculator">
+<meta property="og:description" content="CRA mileage rates per kilometre for 2026 and 2027, with a free calculator for your tax-free allowance, or for your T2125 vehicle claim if you're self-employed.">
 <meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/mileage.jpg">
-<meta property="og:image:alt" content="The mileage log spreadsheet">
+<meta property="og:image:alt" content="Mileage log spreadsheet with business share, vehicle costs and the T2125 claim">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../site.css?v=2">
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../vehicle-expenses/" aria-current="page">Vehicle and mileage</a><a href="../reseller-profit/">Reseller profit</a></nav><h1>Vehicle and mileage calculator for Canada</h1><p>Work out what you can claim if you're self-employed, or what an employer can pay you tax-free.</p></div></header>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../vehicle-expenses/" aria-current="page">Vehicle and mileage</a><a href="../reseller-profit/">Reseller profit</a></nav><h1>CRA mileage rate and vehicle expense calculator</h1><p>Work out what you can claim if you're self-employed, or what an employer can pay you tax-free.</p></div></header>
 <main class="wrap">
 <div class="tool">
 <form id="f" autocomplete="off" onsubmit="return false">
@@ -43,25 +43,42 @@
 <svg class="road" id="road" viewBox="0 0 600 64" role="img"></svg>
 <table><tbody id="tb"></tbody></table>
 <p class="note" id="n1"></p>
+<p style="margin:1.25rem 0 0">To get your work kilometres for this, you can use our <a href="https://payhip.com/b/jRHfx">mileage log spreadsheet</a>.</p>
 </section>
 </div>
 
 <section class="shop"><div><h2>Keep the log the CRA asks for</h2><p>The CRA can turn down a vehicle claim that has no trip log. This spreadsheet logs each trip, splits costs for up to 3 vehicles, and gives your T2125 total. Use it for 2026 or 2027. It works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jRHfx">See the mileage log spreadsheet, $5.99</a></p></div>
-<img src="../mileage.jpg" width="960" height="720" loading="lazy" alt="Mileage log spreadsheet, showing trips and business share by vehicle"></section>
-<h2>If you're self-employed</h2>
-<p>You claim the business share of what the vehicle really cost you, not a flat rate per kilometre. If a third of your driving was for work, you claim a third of the fuel, insurance, repairs and so on. The total goes on line 9281 of form T2125.</p>
-<p>Interest on a vehicle loan is limited to $350 a month. Lease payments have a limit too. For leases signed in 2026 or 2027 it is generally $1,100 a month before tax, and it can be lower for an expensive vehicle.</p>
-<h2>CRA rates per kilometre</h2>
+<img src="../mileage.jpg" width="960" height="720" loading="lazy" alt="Mileage log spreadsheet: business share, costs and T2125 claim for each vehicle, and work kilometres by month"></section>
+<h2>CRA mileage rates for 2026 and 2027</h2>
 <p>These are the most an employer can generally pay you per kilometre without it being taxed. They cover all your costs, including fuel.</p>
+<!-- calc:rates -->
 <div class="wide"><table class="rates"><thead><tr><th>Where you drive</th><td>2026</td><td>2027</td></tr></thead><tbody>
-<tr><th scope="row">Provinces, first 5,000 km</th><td>73¢</td><td>77¢</td></tr><tr><th scope="row">Provinces, after that</th><td>67¢</td><td>71¢</td></tr>
-<tr><th scope="row">Territories, first 5,000 km</th><td>77¢</td><td>81¢</td></tr><tr><th scope="row">Territories, after that</th><td>71¢</td><td>75¢</td></tr></tbody></table></div>
+<tr><th scope="row">Provinces, first 5,000 km</th><td>73¢</td><td>77¢</td></tr>
+<tr><th scope="row">Provinces, after that</th><td>67¢</td><td>71¢</td></tr>
+<tr><th scope="row">Territories, first 5,000 km</th><td>77¢</td><td>81¢</td></tr>
+<tr><th scope="row">Territories, after that</th><td>71¢</td><td>75¢</td></tr></tbody></table></div>
+<!-- /calc -->
+<h2>How much is that for the year?</h2>
+<p>The most an employer can generally pay you tax-free:</p>
+<!-- calc:table -->
+<div class="wide"><table class="rates"><thead><tr><th>Work driving, in a province</th><td>2026</td><td>2027</td></tr></thead><tbody>
+<tr><th scope="row">1,000 km</th><td>$730</td><td>$770</td></tr>
+<tr><th scope="row">5,000 km</th><td>$3,650</td><td>$3,850</td></tr>
+<tr><th scope="row">10,000 km</th><td>$7,000</td><td>$7,400</td></tr>
+<tr><th scope="row">20,000 km</th><td>$13,700</td><td>$14,500</td></tr></tbody></table></div>
+<!-- /calc -->
+<h2>Can you use the CRA rate if you're self-employed?</h2>
+<p>Generally not. The per-kilometre rates are for allowances that employers pay. If you're self-employed, you claim the <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/business-expenses/motor-vehicle-expenses.html">business share of what the vehicle really cost you</a>, on line 9281 of form T2125.</p>
+<!-- calc:answer -->
+<p>Say you drove 18,000 km in the year, 6,000 of them for work, and spent $5,000 on fuel, insurance and repairs. You claim a third of the costs, or about $1,667. If your profit before that claim is $50,000 and you live in Ontario, it saves about $478 of income tax and CPP for 2026.</p>
+<!-- /calc -->
+<p>Interest on a vehicle loan is limited to $350 a month. Lease payments have a limit too. For leases signed in 2026 or 2027 it is generally $1,100 a month before tax, and it can be lower for an expensive vehicle.</p>
 <h2>What to write down for each trip</h2>
 <ul><li>The date, where you went and why</li><li>The kilometres you drove</li><li>Your odometer reading at the start and end of the year</li></ul>
 <p>Keep the receipts as well. After one full year of logging, the CRA lets you keep a <a href="https://www.canada.ca/en/revenue-agency/services/what-s-new/documenting-use-a-vehicle.html">shorter sample log</a> in later years if your driving stays about the same.</p>
 <h2>What it leaves out</h2>
 <ul><li>Capital cost allowance (CCA), the yearly claim for the vehicle itself</li><li>The exact lease limit, and GST/HST you claim back on vehicle costs</li><li>Employees who aren't paid an allowance and claim costs with a signed T2200</li></ul>
-<p>Rates come from the <a href="https://www.canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">Department of Finance</a>, checked in December 2026. This is an estimate, not tax advice.</p>
+<p>Rates come from the Department of Finance, for <a href="https://www.canada.ca/en/department-finance/news/2026/01/government-announces-the-2026-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">2026</a> and <a href="https://www.canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">2027</a>, checked in December 2026. This is an estimate, not tax advice.</p>
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=3"></script>
