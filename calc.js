@@ -106,6 +106,14 @@
     o.costs = costs + Math.min(interest, o.interest); o.claim = o.costs * o.share + parking;
     return o;
   }
+  // Business use of home, T2125 line 9945. The claim can't be more than the net income before it; the rest carries forward.
+  // CRA Income Tax Folio S4-F2-C2, 2.18 to 2.20 (share) and 2.37 to 2.42 (limit). Use hours 24 and days 365 for a space used only for work.
+  function homeOffice(space, home, hours, days, costs, net, carried) {
+    var o = { space: home > 0 ? Math.min(space / home, 1) : 0, time: Math.min(hours / 24, 1) * Math.min(days / 365, 1) };
+    o.share = o.space * o.time; o.now = costs * o.share; o.ready = o.now + carried;
+    o.claim = Math.min(o.ready, pos(net)); o.next = o.ready - o.claim;
+    return o;
+  }
   // Tax-free per-kilometre allowance.
   var KM = { 2026: .73, 2027: .77 };
   function allowance(year, prov, km) {
@@ -152,6 +160,6 @@
     }
     return null;
   }
-  var api = { estimate: estimate, total: total, rental: rental, quick: quick, vehicle: vehicle, allowance: allowance, resale: resale, priceFor: priceFor, places: PLACES, years: Y };
+  var api = { estimate: estimate, total: total, rental: rental, quick: quick, vehicle: vehicle, homeOffice: homeOffice, allowance: allowance, resale: resale, priceFor: priceFor, places: PLACES, years: Y };
   if (typeof module !== 'undefined') module.exports = api; else root.TaxCalc = api;
 })(this);

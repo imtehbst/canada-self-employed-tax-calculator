@@ -1,4 +1,4 @@
-# Checks the rental, GST/HST, vehicle and reseller maths against separately written versions, and the CRA figures behind them.
+# Checks the rental, GST/HST, vehicle, home office and reseller maths against separately written versions, and the CRA figures behind them.
 import json,subprocess,random
 def js(expr,cases):
     s="const c=require('./calc.js');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(x=>%s)))"%expr
@@ -26,6 +26,17 @@ for got,want in zip(js('c.allowance(...x).max',A),[2920,3650+670,3850+710,3850+4
 V=[[5000,20000,4000,6000,50],[0,0,1000,0,20],[100,100,900,100,0]]
 for got,want in zip(js('c.vehicle(...x).claim',V),[(4000+4255.9)/4+50,20,1000]):
     if abs(got-want)>.01:bad+=1;print('VEH',got,want)
+# Home office: the CRA's daycare example ($604.16, 5 days in 7), then exact fractions with the rule split into its cases.
+from fractions import Fraction as F
+H=[[35,100,10,365*5/7,5800,20000,0]]+[[random.choice([0,80,120,200]),random.choice([0,120,900,1500]),random.choice([0,7.5,8,24,30]),random.choice([0,130,260,365,400]),random.choice([0,3000,22300,40000]),random.choice([-4000,0,900,2500,60000]),random.choice([0,0,450,3000])] for _ in range(300)]
+hr=js('c.homeOffice(...x)',H)
+if abs(hr[0]['claim']-604.16)>.01:bad+=1;print('HOME CRA',hr[0])
+for (a,h,hh,dd,c,n,cf),o in zip(H,hr):
+    a,h,hh,dd,c,n,cf=map(F,(a,h,hh,dd,c,n,cf));part=F(0) if h==0 else F(1) if a>=h else a/h
+    if hh<24:part*=hh/24
+    if dd<365:part*=dd/365
+    have=c*part+cf;claim=F(0) if n<=0 else n if have>n else have
+    if abs(o['share']-part)>1e-9 or abs(o['claim']-claim)>.001 or abs(o['next']-(have-claim))>.001 or (n>=0 and n-F(o['claim'])<-.001):bad+=1;print('HOME',a,h,hh,dd,c,n,cf,o)
 # Reseller: fees written out by hand for each place in whole cents, then the lowest price found by trying every cent.
 from decimal import Decimal as D,ROUND_HALF_UP
 def c2(x):return x.quantize(D('.01'),ROUND_HALF_UP)
@@ -57,4 +68,4 @@ for (pl,v,ch,t),got in zip(S,js('c.priceFor(x[0],x[1],x[3],x[2])',[case(p,v,ch)+
 E=js('c.resale(...x)',[case('ebay',[400,0,0,0,0,13,0],{}),case('ebay',[100,0,0,0,0,0,0],{'fvf':100})])
 if abs(E[0]['fee']-61.87)>.001:bad+=1;print('EBAY',E[0])
 if js('c.priceFor(x[0],x[1],20,x[2])',[case('ebay',[100,0,0,0,0,0,0],{'fvf':100})])!=[None]:bad+=1;print('NO PRICE')
-print(len(C)+len(Q)+len(A)+len(V)+len(R)+len(S)+2,'cases, wrong:',bad)
+print(len(C)+len(Q)+len(A)+len(V)+len(H)+len(R)+len(S)+2,'cases, wrong:',bad)

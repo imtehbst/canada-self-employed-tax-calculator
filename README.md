@@ -6,6 +6,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 - [Rental income tax](https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/)
 - [GST/HST Quick Method](https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/) against the regular method
 - [Vehicle and mileage](https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/)
+- [Home office](https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/): the business-use-of-home claim, T2125 line 9945
 - [Reseller profit](https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/) after eBay.ca, Poshmark, Etsy or your own fees
 
 `calc.js` holds the rates and the maths, `ui.js` the shared page helpers and `site.css` the styles. The rates come from CRA guides T4127 and RC4058 and the Department of Finance, and need updating each year. The selling fees come from each platform's own pages, listed in a comment in `reseller-profit/index.html`, and can change at any time.
@@ -13,7 +14,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 When you change `calc.js`, `ui.js` or `site.css`, raise the `?v=` number in every page so browsers fetch the new copy.
 
 - `python3 tests/check.py` compares the income tax and CPP with a second calculation that uses the constants CRA prints.
-- `python3 tests/check_pages.py` checks the rental, GST/HST, vehicle and reseller maths.
+- `python3 tests/check_pages.py` checks the rental, GST/HST, vehicle, home office and reseller maths.
 - `python3 tests/check_tables.py` checks the worked answers printed in the pages against `calc.js`. Add `--write` to update them after a rate change.
 
 `17dc6121c8879d4fcad8782b8d150a1a.txt` is the site's public [IndexNow](https://www.indexnow.org/documentation) key, which lets Bing and others know when a page changes. Leave it where it is.
