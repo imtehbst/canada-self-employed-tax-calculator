@@ -1,7 +1,8 @@
 // Shared page helpers.
 var UI = (function () {
   var $ = function (i) { return document.getElementById(i); };
-  var num = function (e) { var v = parseFloat(e.value.replace(/[^0-9.]/g, '')); return isFinite(v) ? Math.min(v, 1e8) : 0; };
+  // The first number typed, so "95 m2" is 95. A comma before the last one or two digits is a decimal: "12,50" is 12.50.
+  var num = function (e) { var t = (e.value.replace(/\s/g, '').match(/\d[\d,]*(\.\d*)?|\.\d+/) || ['0'])[0]; return Math.min(parseFloat(/^\d+,\d{1,2}$/.test(t) ? t.replace(',', '.') : t.replace(/,/g, '')), 1e8); };
   var money = function (n) { n = Math.round(n) || 0; return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-CA'); };
   // 100 loonies split by share. parts: [amount, colour, label]. Returns coins per part.
   function coins(parts, whole) {

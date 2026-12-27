@@ -90,7 +90,7 @@
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=4"></script>
-<script src="../ui.js?v=2"></script>
+<script src="../ui.js?v=3"></script>
 <script>
 (function(){
 var $=UI.$,m=UI.money,num=UI.num,pc=function(x){return (x*100).toFixed(1).replace('.0','')+'%'};
@@ -102,9 +102,9 @@ function go(){
  $('sh').hidden=!shared;$('ow').hidden=!own;$('rn').hidden=own;
  var costs=(own?num($('mi'))+num($('pt')):num($('rt')))+num($('ut'))+num($('in'))+num($('ma'))+num($('ot'));
  var o=TaxCalc.homeOffice(ws,hs,shared?hr:24,shared?dy:365,costs,ni,cf),save=TaxCalc.estimate(y,p,ni,0,jb).total-TaxCalc.estimate(y,p,ni,o.claim,jb).total;
- var wrong=!hs||!ws?'Type in both sizes to see your claim.':ws>hs?'Check your sizes.':shared&&(hr>24||dy>365)?'Check your hours and days.':'';
+ var wrong=!hs||!ws?'Type in both sizes to see your claim.':ws>hs?'Check your sizes.':shared&&(!hr||!dy)?'Type in your hours and days to see your claim.':shared&&(hr>24||dy>365)?'Check your hours and days.':'';
  $('bars').hidden=!!wrong;$('tb').parentNode.hidden=!!wrong;
- if(wrong){$('ans').textContent=wrong;$('sub').textContent=!hs||!ws?'':ws>hs?"The workspace can't be bigger than the whole home.":'A day has 24 hours, and this page uses 365 days a year.';$('n1').hidden=true;return}
+ if(wrong){$('ans').textContent=wrong;$('sub').textContent=/^Type/.test(wrong)?'':ws>hs?"The workspace can't be bigger than the whole home.":'A day has 24 hours, and this page uses 365 days a year.';$('n1').hidden=true;return}
  $('ans').textContent='You can claim about '+m(o.claim)+' this year.';
  $('sub').textContent=o.claim>0?save>=.5?'That lowers your income tax and CPP by about '+m(save)+'.':"At this income, it doesn't change your income tax or CPP.":ni?'Add your home costs to see a claim.':'You need net income from the business to use this claim.';
  $('b1').textContent=m(o.ready);$('b2').textContent=m(o.claim);$('i1').style.width=o.ready?'100%':'0';$('i2').style.width=o.ready?o.claim/o.ready*100+'%':'0';

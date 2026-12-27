@@ -96,7 +96,7 @@
 (function(){
 var $=function(i){return document.getElementById(i)},C={fed:'#A8322A',prov:'#2A7A9B',cpp:'#5B4E9C',keep:'#E0B040'};
 var m=function(n){return '$'+Math.round(n).toLocaleString('en-CA')};
-var num=function(e){var v=parseFloat(e.value.replace(/[^0-9.]/g,''));return isFinite(v)?Math.min(v,1e8):0};
+var num=function(e){var t=(e.value.replace(/\s/g,'').match(/\d[\d,]*(\.\d*)?|\.\d+/)||['0'])[0];return Math.min(parseFloat(/^\d+,\d{1,2}$/.test(t)?t.replace(',','.'):t.replace(/,/g,'')),1e8)}; // same as ui.js
 var pts=[];for(var i=0;i<11;i++){var a=2*Math.PI*i/11-Math.PI/2;pts.push((9.6*Math.cos(a)).toFixed(2)+' '+(9.6*Math.sin(a)).toFixed(2))}
 var d='M'+pts.join('L')+'z',s='';for(i=0;i<100;i++)s+='<path d="'+d+'" transform="translate('+(12+24*(i%10))+' '+(12+24*Math.floor(i/10))+')"/>';
 $('coins').innerHTML=s;var coins=$('coins').children;

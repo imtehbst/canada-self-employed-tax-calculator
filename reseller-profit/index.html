@@ -102,7 +102,7 @@ Facebook Marketplace: no official page could be read, so no fee is stated. Kijij
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=4"></script>
-<script src="../ui.js?v=2"></script>
+<script src="../ui.js?v=3"></script>
 <script>
 (function(){
 var $=UI.$,num=UI.num,mine={},shown;
@@ -111,7 +111,7 @@ var HINT={ebay:'Fees are for most categories, without a store.',poshmark:'The bu
 var LAB={fvf:['Final value fee','Of price, postage and sales tax.'],order:['Order fee over $10',''],order10:['Order fee at $10 or less',''],ad:['Ad fee','Only if the item sold through an ad.'],fee:['Fee at $20 or more','Of the listing price.'],fee20:['Fee under $20',''],trans:['Transaction fee','Of price and postage.'],pay:['Payment processing','Of price, postage and sales tax.'],payflat:['Payment processing, flat part',''],reg:['Regulatory operating fee','Of price and postage.'],list:['Listing fee',''],own:['Flat fee',''],ownpct:['Fee','Of price and postage.']};
 function cash(n){n=Math.round(n*100)/100||0;return (n<0?'-$':'$')+Math.abs(n).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function pc(x){return (x*100).toLocaleString('en-CA',{maximumFractionDigits:1})+'%'}
-function val(v,flat){return flat&&v%1?v.toFixed(2):v.toLocaleString('en-CA',{maximumFractionDigits:3})}
+function val(v,flat){return v.toLocaleString('en-CA',flat&&v%1?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:3})}
 function build(p){
  $('fees').innerHTML=TaxCalc.places[p].fees.map(function(f){var l=LAB[f.id],v=mine[p]&&mine[p][f.id]!=null?mine[p][f.id]:f.of?f.pct:f.flat,h=l[1]&&'<p class="hint" id="h-'+f.id+'">'+l[1]+'</p>';
   return '<div class="f"><label for="x-'+f.id+'">'+l[0]+'</label><div class="money">'+(f.of?'':'$')+'<input id="x-'+f.id+'" data-fee="'+f.id+'" inputmode="decimal" value="'+val(v,!f.of)+'"'+(h?' aria-describedby="h-'+f.id+'"':'')+'>'+(f.of?'<span style="padding-right:.75rem">%</span>':'')+'</div>'+h+'</div>'}).join('');
@@ -126,7 +126,7 @@ function go(e){
  var parts=[[o.fees,'#A8322A','fees and tax on them'],[o.cost,'#2A7A9B','item cost'],[rest,'#5B4E9C','postage, packing and other costs'],[o.profit,'#E0B040','profit']];
  UI.coins(s.price&&o.profit>=0?parts:[],o.sale);
  if(s.price&&o.profit<0)$('coins').setAttribute('aria-label','Your costs are more than the sale brings in');
- $('sl').textContent=ship?'Price and postage':'Sale price';$('sale').textContent=cash(o.sale);$('fee').textContent=cash(o.fee);$('fx').textContent=cash(o.feeTax);$('ic').textContent=cash(o.cost);$('po').textContent=cash(rest);$('pro').textContent=cash(o.profit);
+ $('sl').textContent=ship?'Price and postage':'Sale price';$('sale').textContent=cash(o.sale);$('fee').textContent=cash(o.fee);$('fx').textContent=cash(o.feeTax);$('ic').textContent=cash(o.cost);$('po').textContent=cash(rest);$('pro').textContent=s.price?cash(o.profit):'-';
  $('mar').textContent=s.price?pc(o.margin):'-';$('roi').textContent=s.price&&o.roi!=null?pc(o.roi):'-';$('be').textContent=be==null?'None':cash(be);$('tl').textContent='Price to make '+cash(want);$('tp').textContent=tp==null?'None':cash(tp);
  var big=p==='ebay'&&o.sale*(1+s.buyerTax/100)>7500;$('n1').hidden=!big;$('n1').textContent=big?'eBay charges a lower rate on the part of a sale over $7,500. That isn\'t included, so your fee may be lower than this.':'';
  $('cmp').innerHTML=Object.keys(NAMES).filter(function(k){return k!=='other'||k===p||mine.other}).map(function(k){var c=TaxCalc.resale(k,s,mine[k]),b=TaxCalc.priceFor(k,s,0,mine[k]);return '<tr'+(k===p?' style="font-weight:700"':'')+'><th scope="row" style="font-weight:inherit">'+NAMES[k]+'</th><td>'+cash(c.fees)+'</td><td>'+(s.price?cash(c.profit):'-')+'</td><td>'+(b==null?'None':cash(b))+'</td></tr>'}).join('');
