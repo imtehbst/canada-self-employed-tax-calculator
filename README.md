@@ -13,5 +13,6 @@ When you change `calc.js`, `ui.js` or `site.css`, raise the `?v=` number in ever
 
 - `python3 tests/check.py` compares the income tax and CPP with a second calculation that uses the constants CRA prints.
 - `python3 tests/check_pages.py` checks the rental, GST/HST and vehicle maths.
+- `python3 tests/check_tables.py` checks the worked answers printed in the pages against `calc.js`. Add `--write` to update them after a rate change.
 
 Made with the help of AI (Claude). An estimate, not tax advice. The Overpass font is under the SIL Open Font License (`overpass-LICENSE.txt`).
