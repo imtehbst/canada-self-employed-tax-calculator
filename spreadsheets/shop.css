@@ -1,0 +1,17 @@
+h3{font-size:1.15rem;line-height:1.3;margin:1.5rem 0 .3rem}
+header.flat{padding-bottom:2.5rem}
+header .crumb{font-size:1rem;margin:0 0 .6rem}.crumb a{color:inherit}
+.buy{background:var(--ice);padding:1.75rem}.buy .btn{display:block;text-align:center}.buy ul{margin:0 0 1rem}
+.price{font-size:2.1rem;font-weight:800;line-height:1.1}.price small{font-size:1rem;font-weight:400}
+.shot{align-self:center}.shot img,figure img,.cards img{display:block;width:100%;height:auto}
+figure{margin:1.75rem 0;max-width:52rem}figure img{border:1px solid var(--line)}figcaption{font-size:.95rem;color:var(--soft);margin-top:.4rem}
+.tabs{margin:0;max-width:52rem}.tabs div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.25rem 1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}.tabs div:last-child{border:0}
+dt{font-weight:700}dd{margin:0}
+.lines td:nth-child(2),.which td{text-align:left;white-space:normal}.lines td:last-child,.cmp td:last-child,.which td:last-child{padding-right:0}
+.lines thead th:last-child,.cmp thead th+th{text-align:right}.cmp{max-width:34rem}
+.which{max-width:none}.which th,.which td{vertical-align:top}.which tbody th{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:2rem}.cards h3{margin-top:.75rem}.cards p{margin-bottom:.4rem}
+.shop.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:820px){.buy{padding:1.25rem}.shot{order:-1}}
+@media(max-width:480px){.tabs div{grid-template-columns:minmax(0,1fr)}.rates td,.rates th{padding-right:.6rem}
+.which thead{display:none}.which tr{display:block;padding:.75rem 0;border-bottom:1px solid var(--line)}.which th,.which td{display:block;border:0;padding:.1rem 0}}
