@@ -112,6 +112,46 @@
     var hi = KM[year] + (/NT|NU|YT/.test(prov) ? .04 : 0), lo = hi - .06;
     return { hi: hi, lo: lo, max: Math.min(km, 5000) * hi + pos(km - 5000) * lo };
   }
-  var api = { estimate: estimate, total: total, rental: rental, quick: quick, vehicle: vehicle, allowance: allowance, years: Y };
+  // One resale. Each place is a list of fees: pct of the price, the sale (price and postage) or the total (with the buyer's sales tax),
+  // or a flat amount. `low` and `high` are the order sizes a fee applies to, and `tax` means GST/HST is added on top.
+  // Fees checked December 27, 2026. Sources are listed in reseller-profit/index.html.
+  var PLACES = {
+    ebay: { ship: true, small: [10, 'total'], fees: [
+      { id: 'fvf', pct: 13.6, of: 'total', tax: true }, { id: 'order', flat: .40, high: true, tax: true }, { id: 'order10', flat: .30, low: true, tax: true }, { id: 'ad', pct: 0, of: 'total', tax: true }] },
+    poshmark: { ship: false, small: [19.99, 'price'], fees: [{ id: 'fee', pct: 20, of: 'price', high: true }, { id: 'fee20', flat: 3.95, low: true }] },
+    etsy: { ship: true, fees: [
+      { id: 'trans', pct: 6.5, of: 'sale' }, { id: 'pay', pct: 3, of: 'total' }, { id: 'payflat', flat: .25 }, { id: 'reg', pct: .5, of: 'sale', tax: true }, { id: 'list', flat: .28, tax: true }, { id: 'ad', pct: 0, of: 'total', tax: true }] },
+    local: { ship: false, fees: [{ id: 'own', flat: 0 }] },
+    other: { ship: true, fees: [{ id: 'ownpct', pct: 0, of: 'sale' }, { id: 'own', flat: 0 }] }
+  };
+  function cents(x) { return Math.round((x + 1e-9) * 100) / 100; }
+  // s: price, postIn, cost, postOut, other, buyerTax and feeTax in %. fees: changed fees by id.
+  function resale(place, s, fees) {
+    var p = PLACES[place], inn = p.ship ? s.postIn : 0, sale = s.price + inn, base = { price: s.price, sale: sale, total: sale + cents(sale * s.buyerTax / 100) };
+    var small = p.small && base[p.small[1]] <= p.small[0] + 1e-9, fee = 0, taxed = 0;
+    if (s.price > 0) p.fees.forEach(function (f) {
+      if (f.low && !small || f.high && small) return;
+      var v = fees && fees[f.id] != null ? fees[f.id] : f.of ? f.pct : f.flat, a = cents(f.of ? base[f.of] * v / 100 : v);
+      fee += a; if (f.tax) taxed += a;
+    });
+    var o = { sale: sale, fee: cents(fee), feeTax: cents(taxed * s.feeTax / 100), postOut: p.ship ? s.postOut : 0, cost: s.cost, other: s.other };
+    o.fees = cents(o.fee + o.feeTax); o.profit = cents(sale - o.fees - o.postOut - s.cost - s.other);
+    o.margin = sale ? o.profit / sale : 0; o.roi = s.cost ? o.profit / s.cost : null;
+    return o;
+  }
+  // Lowest price, to the cent, that leaves at least `target`. Null if no price does.
+  function priceFor(place, s, target, fees) {
+    var p = PLACES[place], cut = p.small ? pos(p.small[1] === 'total' ? p.small[0] / (1 + s.buyerTax / 100) - s.postIn : p.small[0]) : 0;
+    function at(x) { var c = {}; for (var k in s) c[k] = s[k]; c.price = x; return resale(place, c, fees).profit; }
+    var parts = cut > .02 ? [[.01, cut], [cut + .01, 1e7]] : [[.01, 1e7]];
+    for (var i = 0; i < parts.length; i++) {
+      var lo = Math.ceil(parts[i][0] * 100 - 1e-6) / 100, hi = parts[i][1], a = lo, b = hi;
+      if (at(hi) < target - 1e-9) continue;
+      while (b - a > .005) { var m = (a + b) / 2; if (at(m) < target - 1e-9) a = m; else b = m; }
+      for (var n = Math.max(Math.round(lo * 100), Math.floor(b * 100) - 12); n / 100 <= hi + .02; n++) if (at(n / 100) >= target - 1e-9) return n / 100;
+    }
+    return null;
+  }
+  var api = { estimate: estimate, total: total, rental: rental, quick: quick, vehicle: vehicle, allowance: allowance, resale: resale, priceFor: priceFor, places: PLACES, years: Y };
   if (typeof module !== 'undefined') module.exports = api; else root.TaxCalc = api;
 })(this);

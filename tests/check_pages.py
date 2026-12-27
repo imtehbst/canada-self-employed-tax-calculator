@@ -1,4 +1,4 @@
-# Checks the rental, GST/HST and vehicle maths against separately written versions, and the CRA figures behind them.
+# Checks the rental, GST/HST, vehicle and reseller maths against separately written versions, and the CRA figures behind them.
 import json,subprocess,random
 def js(expr,cases):
     s="const c=require('./calc.js');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(x=>%s)))"%expr
@@ -26,4 +26,35 @@ for got,want in zip(js('c.allowance(...x).max',A),[2920,3650+670,3850+710,3850+4
 V=[[5000,20000,4000,6000,50],[0,0,1000,0,20],[100,100,900,100,0]]
 for got,want in zip(js('c.vehicle(...x).claim',V),[(4000+4255.9)/4+50,20,1000]):
     if abs(got-want)>.01:bad+=1;print('VEH',got,want)
-print(len(C)+len(Q)+len(A)+len(V),'cases, wrong:',bad)
+# Reseller: fees written out by hand for each place in whole cents, then the lowest price found by trying every cent.
+from decimal import Decimal as D,ROUND_HALF_UP
+def c2(x):return x.quantize(D('.01'),ROUND_HALF_UP)
+def profit(pl,price,inn,cost,out,other,bt,ft,ch={}):
+    price,inn,cost,out,other,bt,ft=[D(str(x)) for x in(price,inn,cost,out,other,bt,ft)];g=lambda k,d:D(str(ch.get(k,d)))/100
+    if pl in('poshmark','local'):inn=out=D(0)
+    sale=price+inn;total=sale+c2(sale*bt/100);plain=taxed=D(0)
+    if pl=='ebay':taxed=c2(total*g('fvf','13.6'))+(D('.4') if total>10 else D('.3'))+c2(total*g('ad',0))
+    if pl=='poshmark':plain=c2(price*g('fee',20)) if price>=20 else D('3.95')
+    if pl=='etsy':plain=c2(sale*g('trans','6.5'))+c2(total*g('pay',3))+D('.25');taxed=c2(sale*g('reg','.5'))+D('.28')+c2(total*g('ad',0))
+    if pl=='other':plain=c2(sale*g('ownpct',0))+g('own',0)*100
+    if pl=='local':plain=g('own',0)*100
+    return sale-plain-taxed-c2(taxed*ft/100)-out-cost-other
+KEYS='price postIn cost postOut other buyerTax feeTax'.split();L=['ebay','poshmark','etsy','local','other']
+def case(pl,v,ch):return [pl,dict(zip(KEYS,v)),ch]
+R=[]
+for pl in L:
+    for _ in range(120):
+        v=[random.choice([5,8.5,9.99,10,19.99,20,45,random.randint(100,90000)/100]),random.choice([0,0,12,17.35]),random.randint(0,4000)/100,random.choice([0,9.8,14]),random.choice([0,1,2.25]),random.choice([0,5,13,15]),random.choice([5,13,15])]
+        R.append((pl,v,random.choice([{},{'ad':5,'fvf':15.3,'fee':18,'pay':4,'ownpct':12,'own':1.5}])))
+for (pl,v,ch),o in zip(R,js('c.resale(...x)',[case(*r) for r in R])):
+    w=float(profit(pl,*v,ch))
+    if abs(o['profit']-w)>.001 or abs(o['sale']-o['fees']-o['postOut']-o['cost']-o['other']-o['profit'])>.001:bad+=1;print('RESALE',pl,v,ch,o,w)
+S=[(pl,v,ch,t) for pl,v,ch in R[::4] for t in(0,20)]
+for (pl,v,ch,t),got in zip(S,js('c.priceFor(x[0],x[1],x[3],x[2])',[case(p,v,ch)+[t] for p,v,ch,t in S])):
+    want=next(n/100 for n in range(1,20000) if profit(pl,n/100,*v[1:],ch)>=t)
+    if got is None or abs(got-want)>.001:bad+=1;print('PRICE',pl,v,ch,t,got,want)
+# eBay.ca's own example total: $452 with 13% HST. 13.6% of $452 is $61.47, plus the $0.40 order fee.
+E=js('c.resale(...x)',[case('ebay',[400,0,0,0,0,13,0],{}),case('ebay',[100,0,0,0,0,0,0],{'fvf':100})])
+if abs(E[0]['fee']-61.87)>.001:bad+=1;print('EBAY',E[0])
+if js('c.priceFor(x[0],x[1],20,x[2])',[case('ebay',[100,0,0,0,0,0,0],{'fvf':100})])!=[None]:bad+=1;print('NO PRICE')
+print(len(C)+len(Q)+len(A)+len(V)+len(R)+len(S)+2,'cases, wrong:',bad)
