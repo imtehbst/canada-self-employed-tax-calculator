@@ -9,7 +9,7 @@
 <meta property="og:title" content="Rental Income Tax Calculator Canada (2026 and 2027)">
 <meta property="og:description" content="Free Canadian rental income tax calculator. See how much tax your rental adds on top of your job in 2026 or 2027, by province, or what a rental loss saves you.">
 <meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/rental.jpg">
-<meta property="og:image:alt" content="Dashboard of the rental property spreadsheet">
+<meta property="og:image:alt" content="Canadian rental property spreadsheet with rent, expenses and cash left for each property">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/">
@@ -17,9 +17,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental income tax calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="stylesheet" href="../site.css?v=2">
+<style>@media(max-width:480px){.rates{font-size:.95rem}.rates td,.rates th{padding-right:.6rem}.rates tr>:last-child{padding-right:0}}</style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/" aria-current="page">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../vehicle-expenses/">Vehicle and mileage</a></nav><h1>Rental income tax calculator for Canada</h1><p>See how much tax your rental adds on top of your other income.</p></div></header>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/" aria-current="page">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../reseller-profit/">Reseller profit</a></nav><h1>Rental income tax calculator for Canada</h1><p>See how much tax your rental adds on top of your other income.</p></div></header>
 <main class="wrap">
 <div class="tool">
 <form id="f" autocomplete="off" onsubmit="return false">
@@ -44,15 +45,38 @@
 <tr><th scope="row"><i style="background:var(--coin)"></i>Yours to keep</th><td id="keep"></td></tr>
 </tbody></table></div>
 <p class="note" id="due"></p>
+<p style="margin:1.25rem 0 0">To keep the rent and expense totals for this up to date, you can use our <a href="https://payhip.com/b/LUDdC">T776 rental spreadsheet</a>.</p>
 </section>
 </div>
 
 <section class="shop"><div><h2>Track the rental as you go</h2><p>This spreadsheet keeps rent and expenses for up to 6 properties, sorts them by T776 line, and works out each owner's share. Use it for 2026 or 2027. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/LUDdC">See the rental property spreadsheet, $14.99</a></p></div>
-<img src="../rental.jpg" width="960" height="720" loading="lazy" alt="Dashboard of the rental property spreadsheet"></section>
-<h2>How it's worked out</h2>
+<img src="../rental.jpg" width="960" height="720" loading="lazy" alt="Canadian rental property spreadsheet: rent, expenses and cash left for each property and each month"></section>
+<h2>How much tax do you pay on rental income?</h2>
+<!-- calc:answer -->
+<p>In Ontario, $10,000 of net rental income on top of a $70,000 job adds about $3,115 of tax for 2026: $2,050 federal and $1,065 provincial. That is 31% of what the rental makes after expenses.</p>
+<!-- /calc -->
+<h2>Tax on $10,000 of net rental income by province, 2026</h2>
+<p>Net means after expenses. Find your job pay across the top.</p>
+<!-- calc:table -->
+<div class="wide"><table class="rates"><thead><tr><th>Job pay</th><td>$50,000</td><td>$70,000</td><td>$100,000</td></tr></thead><tbody>
+<tr><th scope="row">Alberta</th><td>$2,266</td><td>$3,050</td><td>$3,050</td></tr>
+<tr><th scope="row">British Columbia</th><td>$2,218</td><td>$2,820</td><td>$3,048</td></tr>
+<tr><th scope="row">Manitoba</th><td>$2,741</td><td>$3,325</td><td>$3,738</td></tr>
+<tr><th scope="row">New Brunswick</th><td>$2,737</td><td>$3,450</td><td>$3,534</td></tr>
+<tr><th scope="row">Newfoundland and Labrador</th><td>$2,916</td><td>$3,500</td><td>$3,630</td></tr>
+<tr><th scope="row">Northwest Territories</th><td>$2,232</td><td>$2,910</td><td>$3,013</td></tr>
+<tr><th scope="row">Nova Scotia</th><td>$2,961</td><td>$3,717</td><td>$3,800</td></tr>
+<tr><th scope="row">Nunavut</th><td>$1,978</td><td>$2,750</td><td>$2,750</td></tr>
+<tr><th scope="row">Ontario</th><td>$2,202</td><td>$3,115</td><td>$3,174</td></tr>
+<tr><th scope="row">Prince Edward Island</th><td>$2,813</td><td>$3,710</td><td>$3,730</td></tr>
+<tr><th scope="row">Saskatchewan</th><td>$2,616</td><td>$3,300</td><td>$3,300</td></tr>
+<tr><th scope="row">Yukon</th><td>$2,132</td><td>$2,950</td><td>$2,950</td></tr></tbody></table></div>
+<!-- /calc -->
+
+<h2>How rental income is taxed in Canada</h2>
 <p>Net rental income is your share of the rent, minus your share of the expenses. It is added to your job pay and taxed at the same rates. The calculator works out your tax with the rental and without it, and shows the difference.</p>
 <p>You don't pay CPP on ordinary rental income. If you provide services such as cleaning, meals or security, the CRA may treat it as a business instead, and CPP applies. In that case, use the <a href="../">self-employed tax calculator</a>.</p>
-<h2>What you can deduct</h2>
+<h2>What you can deduct from rental income</h2>
 <ul><li>Mortgage interest, but not the principal</li><li>Property tax, insurance, condo fees and utilities you pay</li><li>Repairs that bring something back to how it was. A new roof or an addition is usually a capital cost, which is claimed over several years.</li><li>Advertising, management, legal and accounting fees</li></ul>
 <p>If you rent out part of your home, only the rented share of the shared costs counts. You report all of this on <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t776.html">form T776</a>.</p>
 <h2>If the rental loses money</h2>
@@ -62,7 +86,7 @@
 <p>Rates come from the CRA's <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas.html">payroll deductions formulas</a>, checked in December 2026. This is an estimate, not tax advice.</p>
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
-<script src="../calc.js?v=2"></script>
+<script src="../calc.js?v=3"></script>
 <script src="../ui.js?v=2"></script>
 <script>
 (function(){

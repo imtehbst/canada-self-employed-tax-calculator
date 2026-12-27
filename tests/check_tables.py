@@ -1,0 +1,48 @@
+# The worked answers printed in the pages come from calc.js. This rebuilds each one and compares it with the page.
+# After a rate change, run it with --write to put the new figures in, then read the sentences around them again.
+import json,re,subprocess,sys
+PR=[('Alberta','AB'),('British Columbia','BC'),('Manitoba','MB'),('New Brunswick','NB'),('Newfoundland and Labrador','NL'),('Northwest Territories','NT'),('Nova Scotia','NS'),('Nunavut','NU'),('Ontario','ON'),('Prince Edward Island','PE'),('Saskatchewan','SK'),('Yukon','YT')]
+def js(fn,*a):
+    s="const c=require('./calc.js');console.log(JSON.stringify(c[process.argv[1]](...JSON.parse(process.argv[2]))))"
+    return json.loads(subprocess.run(['node','-e',s,fn,json.dumps(a)],capture_output=True,text=True,check=True).stdout)
+def r(n): return int(n+.5) if n>=0 else -int(-n+.5)
+def d(n): return ('-' if r(n)<0 else '')+'${:,}'.format(abs(r(n)))
+def pc(x): return '%d%%'%r(x*100)
+def table(head,rows):
+    row=lambda t,c:'<tr>%s%s</tr>'%(t,''.join('<td>%s</td>'%x for x in c))
+    return '<div class="wide"><table class="rates"><thead>'+row('<th>%s</th>'%head[0],head[1:])+'</thead><tbody>\n'+'\n'.join(row('<th scope="row">%s</th>'%x[0],x[1:]) for x in rows)+'</tbody></table></div>'
+G={}
+# Self-employed tax
+P=[30000,50000,100000];E={(p,n):js('estimate',2026,p,n,0,0) for _,p in PR for n in P};o=E['ON',50000]
+lo,hi=[[f(E[p,n]['rate'] for _,p in PR) for n in P] for f in(min,max)]
+G['index.html','answer']='<p>On $50,000 of profit in Ontario in 2026, with no other income, set aside about %s. That is %s of the profit: %s income tax and %s CPP.</p>\n<p>Depending on where you live, it is %s to %s of a $30,000 profit, %s to %s of $50,000, and %s to %s of $100,000. The share goes up as you earn more.</p>'%((d(o['total']),pc(o['rate']),d(r(o['total'])-r(o['cpp'])),d(o['cpp']))+tuple(pc(x) for q in zip(lo,hi) for x in q))
+G['index.html','table']=table(['2026 profit']+[d(n) for n in P],[[n]+[d(E[p,x]['total']) for x in P] for n,p in PR])
+s=js('estimate',2026,'ON',20000,0,60000);z=js('estimate',2026,'ON',20000,0,0)
+G['index.html','side']='<p>A full-time job usually uses up your tax-free amount, so side income is taxed from the first dollar, often at a higher rate. In Ontario, $20,000 of profit on top of a $60,000 job means setting aside about %s for 2026. With no job, the same $20,000 would take about %s.</p>'%(d(s['total']),d(z['total']))
+# Rental
+J=[50000,70000,100000];o=js('rental',2026,'ON',10000,70000)
+G['rental-income/index.html','answer']='<p>In Ontario, $10,000 of net rental income on top of a $70,000 job adds about %s of tax for 2026: %s federal and %s provincial. That is %s of what the rental makes after expenses.</p>'%(d(o['total']),d(o['fed']),d(o['prov']),pc(o['total']/1e4))
+G['rental-income/index.html','table']=table(['Job pay']+[d(n) for n in J],[[n]+[d(js('rental',2026,p,10000,x)['total']) for x in J] for n,p in PR])
+# Quick Method
+g=[('Alberta, BC, Manitoba, Saskatchewan and the territories (5%)','AB'),('Ontario (13%)','ON'),('Nova Scotia (14%)','NS'),('New Brunswick, Newfoundland and Labrador, PEI (15%)','NB')]
+o=js('quick','ON',False,80000,10000)
+G['gst-hst-quick-method/index.html','rates']=table(['Where your business is','Services','Goods'],[[n]+['%.1f%%'%(js('quick',p,k,1,0)['rate']*100) for k in(False,True)] for n,p in g])
+G['gst-hst-quick-method/index.html','answer']='<p>Take a service business in Ontario with $80,000 of sales and $10,000 of costs, both before tax. It collects %s of HST. With the regular method, it takes off the %s it paid on costs and sends %s.</p>\n<p>With the Quick Method, it sends %.1f%% of %s, less a %s credit. That comes to %s, so the Quick Method costs %s less before income tax.</p>'%(d(o['collected']),d(o['itc']),d(o['regular']),o['rate']*100,d(o['sales']),d(o['credit']),d(o['quick']),d(o['regular']-o['quick']))
+q=[(n,js('quick',p,False,80000,10000)) for n,p in g]
+G['gst-hst-quick-method/index.html','table']=table(['The same business in','Regular','Quick'],[[n,d(x['regular']),d(x['quick'])] for n,x in q])
+# Vehicle
+A={(y,p,k):js('allowance',y,p,k) for y in(2026,2027) for p in('ON','YT') for k in(1000,5000,10000,20000)}
+c=lambda x:'%d¢'%r(x*100)
+G['vehicle-expenses/index.html','rates']=table(['Where you drive','2026','2027'],[[w+t]+[c(A[y,p,1000][h]) for y in(2026,2027)] for w,p in(('Provinces, ','ON'),('Territories, ','YT')) for t,h in(('first 5,000 km','hi'),('after that','lo'))])
+G['vehicle-expenses/index.html','table']=table(['Work driving, in a province','2026','2027'],[['{:,} km'.format(k)]+[d(A[y,'ON',k]['max']) for y in(2026,2027)] for k in(1000,5000,10000,20000)])
+v=js('vehicle',6000,18000,5000,0,0);t=js('estimate',2026,'ON',50000,0,0)['total']-js('estimate',2026,'ON',50000,v['claim'],0)['total']
+G['vehicle-expenses/index.html','answer']='<p>Say you drove 18,000 km in the year, 6,000 of them for work, and spent $5,000 on fuel, insurance and repairs. You claim a third of the costs, or about %s. If your profit before that claim is $50,000 and you live in Ontario, it saves about %s of income tax and CPP for 2026.</p>'%(d(v['claim']),d(t))
+bad=0
+for (f,k),want in G.items():
+    text=open(f,encoding='utf-8').read();a,b='<!-- calc:%s -->\n'%k,'\n<!-- /calc -->'
+    m=re.search(re.escape(a)+'(.*?)'+re.escape(b),text,re.S)
+    if not m: bad+=1;print('MISSING',f,k);continue
+    if m[1]!=want:
+        if '--write' in sys.argv: open(f,'w',encoding='utf-8').write(text[:m.start(1)]+want+text[m.end(1):]);print('wrote',f,k)
+        else: bad+=1;print('OUT OF DATE',f,k)
+print(len(G),'worked answers, wrong:',bad);sys.exit(bool(bad))
