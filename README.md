@@ -6,6 +6,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 - [Rental income tax](https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/)
 - [GST/HST Quick Method](https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/) against the regular method
 - [Vehicle and mileage](https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/)
+- [Home office](https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/): the business-use-of-home claim, T2125 line 9945
 - [Reseller profit](https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/) after eBay.ca, Poshmark, Etsy or your own fees
 - [Spreadsheets](https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheets/): what is in each Tidy Loonie workbook, with a page for each one. Styles are in `spreadsheets/shop.css`.
 
@@ -14,7 +15,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 When you change `calc.js`, `ui.js` or `site.css`, raise the `?v=` number in every page so browsers fetch the new copy.
 
 - `python3 tests/check.py` compares the income tax and CPP with a second calculation that uses the constants CRA prints.
-- `python3 tests/check_pages.py` checks the rental, GST/HST, vehicle and reseller maths.
+- `python3 tests/check_pages.py` checks the rental, GST/HST, vehicle, home office and reseller maths.
 - `python3 tests/check_tables.py` checks the worked answers printed in the pages against `calc.js`. Add `--write` to update them after a rate change.
 - `python3 tests/check_shop.py` checks spreadsheet prices, links, titles, example numbers, internal links and the sitemap. Add the folder of EXAMPLE workbooks to check the numbers against the files too.
 

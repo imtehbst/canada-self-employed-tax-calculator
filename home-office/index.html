@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Office Expenses Calculator Canada: Self-Employed T2125</title>
+<meta name="description" content="Free home office calculator for self-employed Canadians. Work out your business-use-of-home claim for T2125 line 9945, the limit and what carries forward.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/">
+<meta property="og:title" content="Home Office Expenses Calculator Canada: Self-Employed T2125">
+<meta property="og:description" content="Free home office calculator for self-employed Canadians. Work out your business-use-of-home claim for T2125 line 9945, the limit and what carries forward.">
+<meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheet.jpg">
+<meta property="og:image:alt" content="Canadian self-employed bookkeeping spreadsheet with monthly income, expenses and profit">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Business-use-of-home calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
+<link rel="stylesheet" href="../site.css?v=2">
+<style>#tb td{padding-left:.6rem}form h2{font-size:1.2rem;margin:1.75rem 0 .75rem}</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/" aria-current="page">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Business-use-of-home calculator</h1><p>Work out your home office claim for T2125 line 9945 if you're self-employed.</p></div></header>
+<main class="wrap">
+<div class="tool">
+<form id="f" autocomplete="off" onsubmit="return false">
+<div class="f"><label for="ws">Size of your workspace</label><div class="money"><input id="ws" inputmode="decimal" value="120"></div></div>
+<div class="f"><label for="hs">Size of your whole home</label><div class="money"><input id="hs" inputmode="decimal" value="1,000" aria-describedby="hsh"></div><p class="hint" id="hsh">Total finished area. Use square feet or square metres for both.</p></div>
+<fieldset class="f"><legend>How you use the workspace</legend><div class="years"><label><input type="radio" name="u" value="w" checked><span>Only for work</span></label><label><input type="radio" name="u" value="s"><span>Shared</span></label></div></fieldset>
+<div id="sh" hidden><div class="f"><label for="hr">Hours a day you use it for work</label><div class="money"><input id="hr" inputmode="decimal" value="8"><span style="padding-right:.75rem">hours</span></div></div>
+<div class="f"><label for="dy">Days a year you use it for work</label><div class="money"><input id="dy" inputmode="decimal" value="260"><span style="padding-right:.75rem">days</span></div></div>
+</div>
+<h2>Home costs for the year</h2>
+<p class="hint" style="margin:0 0 1rem">Enter the cost for the whole home, not only the workspace.</p>
+<fieldset class="f"><legend>Do you rent or own?</legend><div class="years"><label><input type="radio" name="o" value="r" checked><span>Rent</span></label><label><input type="radio" name="o" value="o"><span>Own</span></label></div></fieldset>
+<div id="rn"><div class="f"><label for="rt">Rent</label><div class="money">$<input id="rt" inputmode="decimal" value="19,800"></div></div>
+</div><div id="ow" hidden><div class="f"><label for="mi">Mortgage interest</label><div class="money">$<input id="mi" inputmode="decimal" value="12,000" aria-describedby="mih"></div><p class="hint" id="mih">Leave out the principal. It can't be deducted.</p></div>
+<div class="f"><label for="pt">Property tax</label><div class="money">$<input id="pt" inputmode="decimal" value="3,600"></div></div>
+</div>
+<div class="f"><label for="ut">Heat, power and water</label><div class="money">$<input id="ut" inputmode="decimal" value="1,800"></div></div>
+<div class="f"><label for="in">Home insurance</label><div class="money">$<input id="in" inputmode="decimal" value="400"></div></div>
+<div class="f"><label for="ma">Maintenance and cleaning supplies</label><div class="money">$<input id="ma" inputmode="decimal" value="300"></div></div>
+<div class="f"><label for="ot">Other home costs</label><div class="money">$<input id="ot" inputmode="decimal" value="0" aria-describedby="oth"></div><p class="hint" id="oth">Leave out phone and internet. Their business share goes with your other business expenses.</p></div>
+<h2>Your business</h2>
+<div class="f"><label for="ni">Net income before this claim</label><div class="money">$<input id="ni" inputmode="decimal" value="40,000" aria-describedby="nih"></div><p class="hint" id="nih">After all your other business expenses. If you had a loss, enter 0.</p></div>
+<div class="f"><label for="cf">Amount carried forward from last year</label><div class="money">$<input id="cf" inputmode="decimal" value="0" aria-describedby="cfh"></div><p class="hint" id="cfh">Unused home office costs from the same business.</p></div>
+<div class="f"><label for="jb">Pay from a job, if any</label><div class="money">$<input id="jb" inputmode="decimal" value="0" aria-describedby="jbh"></div><p class="hint" id="jbh">Used only to estimate the tax you save.</p></div>
+<fieldset class="f"><legend>Tax year</legend><div class="years"><label><input type="radio" name="y" value="2026" checked><span>2026</span></label><label><input type="radio" name="y" value="2027"><span>2027</span></label></div></fieldset>
+<div class="f" style="margin:0"><label for="p">Where you live on December 31</label><select id="p" aria-describedby="ph"><option value="AB">Alberta<option value="BC">British Columbia<option value="MB">Manitoba<option value="NB">New Brunswick<option value="NL">Newfoundland and Labrador<option value="NT">Northwest Territories<option value="NS">Nova Scotia<option value="NU">Nunavut<option value="ON" selected>Ontario<option value="PE">Prince Edward Island<option value="SK">Saskatchewan<option value="YT">Yukon</select><p class="hint" id="ph">Used only to estimate the tax you save. Quebec isn't covered here.</p></div>
+</form>
+<section class="out" aria-live="polite">
+<p class="answer" id="ans"></p><p id="sub"></p>
+<div class="bars" id="bars"><div><b><span style="all:unset">Home office costs you have</span><span style="all:unset" id="b1"></span></b><span><i id="i1" style="background:#2A7A9B"></i></span></div><div><b><span style="all:unset">You can claim this year</span><span style="all:unset" id="b2"></span></b><span><i id="i2" style="background:#E0B040"></i></span></div></div>
+<table><tbody id="tb"></tbody></table>
+<p class="note" id="n1"></p>
+<p style="margin:1.25rem 0 0">To add up these costs through the year, you can use our <a href="https://payhip.com/b/jgWbQ">T2125 bookkeeping spreadsheet</a>.</p>
+</section>
+</div>
+
+<section class="shop"><div><h2>Keep the numbers behind this claim</h2><p>This spreadsheet adds up your income and expenses by T2125 line. It works out your home office share and claim the same way as this page, with the amount to carry forward. Use it for 2026 or 2027. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p></div>
+<img src="../spreadsheet.jpg" width="960" height="720" loading="lazy" alt="Canadian self-employed bookkeeping spreadsheet: income, expenses and profit by month, expenses by type, and a check on the $30,000 GST/HST limit"></section>
+<h2>How much can you claim for a home office?</h2>
+<!-- calc:answer -->
+<p>Say you rent a 1,000 sq ft home and use a 120 sq ft room only for work. Your workspace is 12% of the home. If rent, heat, power, insurance and maintenance come to $22,300 for the year, you can claim about $2,676. With a net income of $40,000 before the claim and no other income, that saves about $855 of income tax and CPP in Ontario for 2026.</p>
+<!-- /calc -->
+<p>If your net income is lower than the claim, or you share the space, you can claim less this year:</p>
+<!-- calc:table -->
+<div class="wide"><table class="rates"><thead><tr><th>The same room and costs</th><td>Claim now</td><td>Next year</td></tr></thead><tbody>
+<tr><th scope="row">Used only for work, $40,000 net income</th><td>$2,676</td><td>$0</td></tr>
+<tr><th scope="row">Used only for work, $1,500 net income</th><td>$1,500</td><td>$1,176</td></tr>
+<tr><th scope="row">Used only for work, a loss for the year</th><td>$0</td><td>$2,676</td></tr>
+<tr><th scope="row">Shared, 8 hours a day for 260 days, $40,000 net income</th><td>$635</td><td>$0</td></tr></tbody></table></div>
+<!-- /calc -->
+<h2>Who can claim home office expenses</h2>
+<p>If you're self-employed, the CRA lets you <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/business-expenses/running-a-business-your-home.html">claim a workspace in your home</a> when one of these is true:</p>
+<ul><li>It is your main place of business.</li><li>You use it only to earn business income, and you meet clients, customers or patients there on a regular and ongoing basis.</li></ul>
+<p>Employees follow different rules. They <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22900-other-employment-expenses/work-space-home-expenses/how-claim.html">use form T777</a>, with a form T2200 signed by their employer, and claim on line 22900. This calculator isn't for that claim.</p>
+<h2>How to work out your share</h2>
+<p>Divide the size of the workspace by the finished area of the whole home. The CRA calls this a reasonable method, and others may be accepted too.</p>
+<p>If you also use the space for personal things, multiply by the hours a day you use it for work, divided by 24. If you work there for only part of the week or year, the claim goes down again. This page uses days out of 365. The CRA's <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/daycare-your-home/deducting-your-business-expenses/business-use-home-expenses.html">daycare example</a> does the same with days out of 7.</p>
+<h2>What you can include</h2>
+<ul><li>Heat, power, home insurance, maintenance and cleaning supplies</li><li>Rent, if you rent. If you own, you can't claim what the space would rent for.</li><li>Mortgage interest and property tax, if you own. Mortgage principal can't be deducted.</li></ul>
+<h2>The limit, and what carries forward</h2>
+<p>The claim <a href="https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-4-businesses/series-4-businesses-folio-2-deducting-business-expenses/income-tax-folio-s4-f2-c2-business-use-home-expenses.html">can't create or increase a business loss</a>. The most you can claim is your net income from the business before home office costs. The part you can't use carries forward to next year, and only counts against income from the same business.</p>
+<h2>Be careful with CCA on your home</h2>
+<p>Capital cost allowance (CCA) is a yearly claim for the building itself. If you own your home and claim CCA on the workspace, the CRA can treat that part as <a href="https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c2-principal-residence.html">changed from home to business use</a>. That can affect your principal residence exemption, and you may owe tax when you sell. This calculator leaves CCA out.</p>
+<h2>What it leaves out</h2>
+<ul><li>CCA on the home, and on furniture and computers, which are generally claimed over several years</li><li>GST/HST you claim back on home costs</li><li>Repairs to the workspace alone, which may count for more than the home share</li><li>A work-only space you had for part of the year, which lowers the claim</li><li>More than one business, or a partnership</li><li>Other deductions and income-tested benefits, in the tax you save</li></ul>
+<p>The rules come from the CRA's <a href="https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-4-businesses/series-4-businesses-folio-2-deducting-business-expenses/income-tax-folio-s4-f2-c2-business-use-home-expenses.html">Income Tax Folio S4-F2-C2</a>, and the line number from <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-5.html">guide T4002</a>, checked in December 2026. This is an estimate, not tax advice.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
+<script src="../calc.js?v=4"></script>
+<script src="../ui.js?v=2"></script>
+<script>
+(function(){
+var $=UI.$,m=UI.money,num=UI.num,pc=function(x){return (x*100).toFixed(1).replace('.0','')+'%'};
+// A loss typed with a minus sign counts as no income.
+function net(){return /^\s*[-\u2212(]/.test($('ni').value)?0:num($('ni'))}
+$('ni').addEventListener('blur',function(){$('ni').value=net()});
+function go(){
+ var y=+UI.radio('y'),p=$('p').value,shared=UI.radio('u')==='s',own=UI.radio('o')==='o',ws=num($('ws')),hs=num($('hs')),hr=num($('hr')),dy=num($('dy')),ni=net(),cf=num($('cf')),jb=num($('jb'));
+ $('sh').hidden=!shared;$('ow').hidden=!own;$('rn').hidden=own;
+ var costs=(own?num($('mi'))+num($('pt')):num($('rt')))+num($('ut'))+num($('in'))+num($('ma'))+num($('ot'));
+ var o=TaxCalc.homeOffice(ws,hs,shared?hr:24,shared?dy:365,costs,ni,cf),save=TaxCalc.estimate(y,p,ni,0,jb).total-TaxCalc.estimate(y,p,ni,o.claim,jb).total;
+ var wrong=!hs||!ws?'Type in both sizes to see your claim.':ws>hs?'Check your sizes.':shared&&(hr>24||dy>365)?'Check your hours and days.':'';
+ $('bars').hidden=!!wrong;$('tb').parentNode.hidden=!!wrong;
+ if(wrong){$('ans').textContent=wrong;$('sub').textContent=!hs||!ws?'':ws>hs?"The workspace can't be bigger than the whole home.":'A day has 24 hours, and this page uses 365 days a year.';$('n1').hidden=true;return}
+ $('ans').textContent='You can claim about '+m(o.claim)+' this year.';
+ $('sub').textContent=o.claim>0?save>=.5?'That lowers your income tax and CPP by about '+m(save)+'.':"At this income, it doesn't change your income tax or CPP.":ni?'Add your home costs to see a claim.':'You need net income from the business to use this claim.';
+ $('b1').textContent=m(o.ready);$('b2').textContent=m(o.claim);$('i1').style.width=o.ready?'100%':'0';$('i2').style.width=o.ready?o.claim/o.ready*100+'%':'0';
+ var r=[['Workspace share of your home',pc(o.space)]];
+ if(shared)r.push(['Share of the time used for work',pc(o.time)],['Your business share',pc(o.share)]);
+ r.push(['Home costs for the year',m(costs)],['Business share of those costs',m(o.now)],['Carried forward from last year',m(cf)],['Your claim, T2125 line 9945',m(o.claim),1],['Carry forward to next year',m(o.next)]);
+ $('tb').innerHTML=r.map(function(x){return '<tr'+(x[2]?' class="sum"':'')+'><th scope="row">'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join('');
+ var n=[];if(o.next>=.5)n.push("You've reached the limit. The claim can't be more than your net income of "+m(ni)+', so '+m(o.next)+' carries forward to next year.');
+ if(shared)n.push('A shared space only counts if it is your main place of business.');
+ $('n1').hidden=!n.length;$('n1').textContent=n.join(' ');
+}
+UI.watch(go);
+})();
+</script>
+</body></html>

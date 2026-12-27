@@ -37,6 +37,11 @@ G['vehicle-expenses/index.html','rates']=table(['Where you drive','2026','2027']
 G['vehicle-expenses/index.html','table']=table(['Work driving, in a province','2026','2027'],[['{:,} km'.format(k)]+[d(A[y,'ON',k]['max']) for y in(2026,2027)] for k in(1000,5000,10000,20000)])
 v=js('vehicle',6000,18000,5000,0,0);t=js('estimate',2026,'ON',50000,0,0)['total']-js('estimate',2026,'ON',50000,v['claim'],0)['total']
 G['vehicle-expenses/index.html','answer']='<p>Say you drove 18,000 km in the year, 6,000 of them for work, and spent $5,000 on fuel, insurance and repairs. You claim a third of the costs, or about %s. If your profit before that claim is $50,000 and you live in Ontario, it saves about %s of income tax and CPP for 2026.</p>'%(d(v['claim']),d(t))
+# Home office
+h=js('homeOffice',120,1000,24,365,22300,40000,0);t=js('estimate',2026,'ON',40000,0,0)['total']-js('estimate',2026,'ON',40000,h['claim'],0)['total']
+G['home-office/index.html','answer']='<p>Say you rent a 1,000 sq ft home and use a 120 sq ft room only for work. Your workspace is %s of the home. If rent, heat, power, insurance and maintenance come to $22,300 for the year, you can claim about %s. With a net income of $40,000 before the claim and no other income, that saves about %s of income tax and CPP in Ontario for 2026.</p>'%(pc(h['share']),d(h['claim']),d(t))
+W=[('Used only for work, $40,000 net income',24,365,40000),('Used only for work, $1,500 net income',24,365,1500),('Used only for work, a loss for the year',24,365,-2000),('Shared, 8 hours a day for 260 days, $40,000 net income',8,260,40000)]
+G['home-office/index.html','table']=table(['The same room and costs','Claim now','Next year'],[[n]+[d(x[k]) for k in('claim','next')] for n,a,b,i in W for x in [js('homeOffice',120,1000,a,b,22300,i,0)]])
 bad=0
 for (f,k),want in G.items():
     text=open(f,encoding='utf-8').read();a,b='<!-- calc:%s -->\n'%k,'\n<!-- /calc -->'
