@@ -100,6 +100,20 @@
     o.quick = o.remit - o.credit; o.breakeven = pos((o.collected - o.quick) / t);
     return o;
   }
+  // When GST/HST registration starts, from taxable sales in four calendar quarters in a row, oldest first. `last` is the last one, such as [2026, 4].
+  // CRA GST/HST Memorandum 2-2: over $30,000 in one quarter counts from that sale. Over four quarters, it counts from the end of the month after the quarter.
+  function gstStart(sales, last) {
+    var o = { how: '', sum: 0 }, i, n = last[0] * 4 + last[1] - 1;
+    for (i = 0; i < 4 && !o.how; i++) {
+      o.sum += sales[i];
+      if (sales[i] > 30000) o.how = 'one'; else if (o.sum > 30000) o.how = 'four';
+      if (o.how) { o.at = i; o.q = [Math.floor((n - 3 + i) / 4), (n - 3 + i) % 4 + 1]; }
+    }
+    // The first day of the second month after the quarter. Months count from 0, as in Date.
+    if (o.how === 'four') { var m = o.q[1] * 3 + 1; o.from = [o.q[0] + Math.floor(m / 12), m % 12, 1]; }
+    o.room = pos(30000 - sales[1] - sales[2] - sales[3]);
+    return o;
+  }
   // Self-employed vehicle claim for a full year. Loan interest limit: $350 a month, $11.66 a day.
   function vehicle(work, all, costs, interest, parking) {
     var o = { share: all > 0 ? Math.min(work / all, 1) : 0, interest: 11.66 * 365 };
@@ -160,6 +174,6 @@
     }
     return null;
   }
-  var api = { estimate: estimate, total: total, rental: rental, quick: quick, vehicle: vehicle, homeOffice: homeOffice, allowance: allowance, resale: resale, priceFor: priceFor, places: PLACES, years: Y };
+  var api = { estimate: estimate, total: total, rental: rental, quick: quick, gstStart: gstStart, vehicle: vehicle, homeOffice: homeOffice, allowance: allowance, resale: resale, priceFor: priceFor, places: PLACES, years: Y };
   if (typeof module !== 'undefined') module.exports = api; else root.TaxCalc = api;
 })(this);

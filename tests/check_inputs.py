@@ -14,13 +14,16 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(targ
 # Page, what is typed or picked, element, what it should show
 B=[('home-office/',{'#ws':'11.5 m2','#hs':'95 m2'},'#tb tr:first-child td','12.1%'),('home-office/',{'u':'s','#hr':'0'},'#ans','Type in your hours and days to see your claim.'),('home-office/',{'u':'s','#hr':'25'},'#ans','Check your hours and days.'),
  ('home-office/',{'#ws':'1200'},'#sub',"The workspace can't be bigger than the whole home."),('home-office/',{'#ni':'-5000'},'#ans','You can claim about $0 this year.'),('home-office/',{'#rt':'1234,50'},'#tb tr:nth-child(2) td','$3,735'),
- ('reseller-profit/',{'#price':''},'#pro','-'),('reseller-profit/',{'#price':'1234,50'},'#price','1,234.50'),('reseller-profit/',{'#price':'45,00'},'#pro','$19.65'),('',{'#inc':'95 000 $'},'#inc','95,000')]
+ ('reseller-profit/',{'#price':''},'#pro','-'),('reseller-profit/',{'#price':'1234,50'},'#price','1,234.50'),('reseller-profit/',{'#price':'45,00'},'#pro','$19.65'),('',{'#inc':'95 000 $'},'#inc','95,000'),
+ ('',{'#inc':'10000','#exp':'20000','#job':'70000'},'#ans','This loss could lower the tax on your job by about $2,965.'),('',{'#inc':'10000','#exp':'20000'},'#ans','The business lost $10,000, so there is no tax on it.'),('',{'#inc':'10000','#exp':'20000'},'#net','-$10,000'),
+ ('gst-hst-registration/',{'#l':'8107'},'#from','February 1, 2027'),('gst-hst-registration/',{'#l':'8107'},'#n','If your first sale is that day, register by March 2, 2027. If you sell more than $30,000 in the next quarter before February 1, 2027, it starts on the sale that takes you over.'),
+ ('gst-hst-registration/',{'#s3':'30000','#s2':'0','#s1':'0','#s0':'0'},'#ans',"Not yet. You're under the limit."),('gst-hst-registration/',{'#s3':'30001'},'#sub','You sold more than $30,000 in one quarter.'),('gst-hst-registration/',{'k':'t'},'#ans','Yes, from your first ride.')]
 JS='''const {chromium}=require('playwright');const [url,cases,edits]=JSON.parse(require('fs').readFileSync(0));(async()=>{const b=await chromium.launch(),p=await b.newPage(),out=[];p.on('pageerror',e=>out.push('ERROR '+e));
-for(const [page,put,el] of cases){await p.goto(url+page);for(const k in put)k[0]==='#'?await p.fill(k,put[k]):await p.check(`[name="${k}"][value="${put[k]}"]`,{force:true});await p.evaluate(()=>document.activeElement.blur());out.push(await p.$eval(el,e=>e.value??e.textContent))}
+for(const [page,put,el] of cases){await p.goto(url+page);for(const k in put)k[0]==='#'?await (k==='#l'?p.selectOption(k,put[k]):p.fill(k,put[k])):await p.check(`[name="${k}"][value="${put[k]}"]`,{force:true});await p.evaluate(()=>document.activeElement.blur());out.push(await p.$eval(el,e=>e.value??e.textContent))}
 for(const [page,el,start,keys] of edits){await p.goto(url+page);await p.fill(el,start);for(const k of keys)await p.press(el,k);await p.press(el,'Tab');out.push(await p.inputValue(el))}
 console.log(JSON.stringify(out));await b.close()})()'''
 # Editing a number that already has a thousands comma: page, field, start, keys, what it should become
-E=[(p,f,'60,000',k,w) for p,f in(('','#inc'),('rental-income/','#rent'),('gst-hst-quick-method/','#s'),('vehicle-expenses/','#fu'),('home-office/','#rt'),('reseller-profit/','#price'))
+E=[(p,f,'60,000',k,w) for p,f in(('','#inc'),('rental-income/','#rent'),('gst-hst-quick-method/','#s'),('gst-hst-registration/','#s3'),('vehicle-expenses/','#fu'),('home-office/','#rt'),('reseller-profit/','#price'))
    for k,w in((['End','Backspace'],'6,000'),(['End','Backspace','Backspace','5'],'6,005'),(['Home','ArrowRight','Delete'],'6,000'),(['End','Shift+ArrowLeft','Shift+ArrowLeft','Shift+ArrowLeft','5'],'605'),(['Control+A','1','2',',','5'],'12.5'))]
 root=subprocess.run(['npm','root','-g'],capture_output=True,text=True).stdout.strip()
 env={**os.environ,'NODE_PATH':root}
