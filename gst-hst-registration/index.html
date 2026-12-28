@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST/HST $30,000 Limit Calculator: When to Register</title>
+<meta name="description" content="Free Canadian calculator. Type your sales by quarter to see if you passed the $30,000 GST/HST limit, the day to start charging, and when to register by.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-registration/">
+<meta property="og:title" content="GST/HST $30,000 Limit Calculator: When to Register">
+<meta property="og:description" content="Free Canadian calculator. Type your sales by quarter to see if you passed the $30,000 GST/HST limit, the day to start charging, and when to register by.">
+<meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheet.jpg">
+<meta property="og:image:alt" content="Canadian bookkeeping spreadsheet with a check on the $30,000 GST/HST limit">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-registration/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GST/HST $30,000 limit calculator", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-registration/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
+<link rel="stylesheet" href="../site.css?v=2">
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/" aria-current="page">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Do I have to register for GST/HST?</h1><p>See if your sales passed the $30,000 limit, and the day you have to start charging.</p></div></header>
+<main class="wrap">
+<div class="tool">
+<form id="f" autocomplete="off" onsubmit="return false">
+<fieldset class="f"><legend>What you do</legend><div class="years"><label><input type="radio" name="k" value="b" checked><span>Most work</span></label><label><input type="radio" name="k" value="t"><span>Taxi, Uber</span></label></div><p class="hint">Pick the second one if you drive passengers, with Lyft too. Food delivery alone is most work.</p></fieldset>
+<div class="f"><label for="l">Latest quarter to count</label><select id="l"></select></div>
+<div class="f"><label for="s3" id="l3"></label><div class="money">$<input id="s3" inputmode="decimal" value="12,000"></div><p class="hint">Sales before expenses and before GST/HST.</p></div>
+<div class="f"><label for="s2" id="l2"></label><div class="money">$<input id="s2" inputmode="decimal" value="9,000"></div></div>
+<div class="f"><label for="s1" id="l1"></label><div class="money">$<input id="s1" inputmode="decimal" value="7,000"></div></div>
+<div class="f" style="margin:0"><label for="s0" id="l0"></label><div class="money">$<input id="s0" inputmode="decimal" value="5,000"></div><p class="hint">Type 0 for any quarter before you started. If you were selling before these four, check your earlier quarters too. You may have passed the limit sooner.</p></div>
+</form>
+<section class="out" aria-live="polite">
+<p class="answer" id="ans"></p><p id="sub"></p>
+<div class="bars"><div><b><span style="all:unset">Biggest quarter</span><span style="all:unset" id="b1"></span></b><span><i id="w1" style="background:var(--prov)"></i></span></div><div><b><span style="all:unset">All four quarters</span><span style="all:unset" id="b2"></span></b><span><i id="w2" style="background:var(--coin)"></i></span></div></div>
+<p class="hint">A full bar means you passed $30,000.</p>
+<table><tbody>
+<tr><th scope="row">Passed in</th><td id="q"></td></tr>
+<tr><th scope="row">Charge from</th><td id="from" style="white-space:normal"></td></tr>
+<tr class="sum"><th scope="row">Register by</th><td id="by" style="white-space:normal"></td></tr>
+</tbody></table>
+<p class="note" id="n"></p>
+<p style="margin:1.25rem 0 0">Our <a href="../spreadsheets/t2125-self-employed/">T2125 bookkeeping spreadsheet</a> watches this limit for you as you add your sales.</p>
+</section>
+</div>
+
+<section class="shop"><div><h2>Know before you pass it</h2><p>This spreadsheet adds up your sales by quarter and warns you when you get close to $30,000. It also sorts your income and expenses by T2125 line for tax time. Use it for 2026 or 2027. It works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p><p><a href="../spreadsheets/t2125-self-employed/">What's in it</a></p><p>Already registered? The <a href="../spreadsheets/gst-hst-tracker/">GST/HST tracker</a> lines up your return.</p></div>
+<img src="../spreadsheet.jpg" width="960" height="720" loading="lazy" alt="Canadian self-employed bookkeeping spreadsheet: income, expenses and profit by month, expenses by type, and a check on the $30,000 GST/HST limit"></section>
+<h2>How the $30,000 limit works</h2>
+<p>While you're under the limit, the CRA calls you a small supplier and you don't have to register. You can pass it in two ways, and they start on different days.</p>
+<ul><li><strong>More than $30,000 in one calendar quarter.</strong> You charge GST/HST on the sale that takes you over, and on every sale after it.</li><li><strong>More than $30,000 over four quarters in a row, but not in one.</strong> You stay a small supplier until the end of the month after that quarter. You charge GST/HST from your first sale after that.</li></ul>
+<p>Either way, you have 29 days from the day of that first taxable sale to register. Exactly $30,000 is still under the limit.</p>
+<h2>An example</h2>
+<p>Say you sold $5,000, $7,000, $9,000 and $12,000 in the four quarters of 2026. No quarter is over $30,000, but together they come to $33,000. You passed the limit in October to December, so you're a small supplier until January 31, 2027. Your first sale on or after February 1, 2027 needs GST/HST. If that sale is on February 1, register by March 2, 2027.</p>
+<h2>What to count</h2>
+<ul><li>Count all your taxable sales before expenses, including sales outside Canada and zero-rated sales, such as exports.</li><li>If you control another business, its sales may count too. The CRA calls these associates.</li><li>Leave out the GST/HST itself, exempt sales such as long-term home rent, financial services, and money from selling equipment, property or the business's goodwill.</li><li>Use calendar quarters: January to March, April to June, July to September and October to December.</li></ul>
+<h2>Taxi, Uber and Lyft drivers</h2>
+<p>There is no $30,000 limit for driving passengers. You have to register and charge GST/HST from your first ride, however little you make. Other work, such as food delivery, follows the usual limit, with your rides counted in the total. The CRA covers rides in its <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-196/gst-hst-commercial-ride-sharing-services.html">guide for ride-sharing drivers</a>, and other work in <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/2-2/small-suppliers.html">Memorandum 2-2</a>.</p>
+<h2>Registering early</h2>
+<p>You can choose to register before you have to. You would then charge GST/HST on your sales, and you could claim back the tax you pay on business costs. Once you're registered, the <a href="../gst-hst-quick-method/">Quick Method calculator</a> shows which way of working out your GST/HST costs less.</p>
+<h2>What it leaves out</h2>
+<ul><li>Charities, public service bodies and businesses based outside Canada, which have other rules</li><li>Quebec, where you register with Revenu Québec</li><li>PST, which has its own rules in each province</li></ul>
+<p>The rules come from the CRA's page on <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html">when to register for and start charging the GST/HST</a> and <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/2-2/small-suppliers.html">Memorandum 2-2, Small Suppliers</a>, checked in December 2026. This is a guide, not tax advice.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
+<script src="../calc.js?v=5"></script>
+<script src="../ui.js?v=3"></script>
+<script>
+(function(){
+var $=UI.$,m=UI.money,num=UI.num,N=['January to March','April to June','July to September','October to December'];
+function quarter(n){return N[n%4]+' '+Math.floor(n/4)}
+function day(a){return new Date(Date.UTC(a[0],a[1],a[2])).toLocaleDateString('en-CA',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}
+var t=new Date(),now=Math.max(t.getFullYear()*4+Math.floor(t.getMonth()/3),8107),o='';
+for(var n=now;n>now-8;n--)o+='<option value="'+n+'">'+quarter(n);
+$('l').innerHTML=o;
+function go(){
+ var last=+$('l').value,s=[0,1,2,3].map(function(i){$('l'+i).textContent=quarter(last-3+i);return num($('s'+i))}),taxi=UI.radio('k')==='t';
+ var r=TaxCalc.gstStart(s,[Math.floor(last/4),last%4+1]),sum=s[0]+s[1]+s[2]+s[3],top=Math.max.apply(0,s),q=r.how?N[r.q[1]-1]+' '+r.q[0]:'';
+ $('b1').textContent=m(top);$('b2').textContent=m(sum);
+ $('w1').style.width=Math.min(top/300,100)+'%';$('w2').style.width=Math.min(sum/300,100)+'%';
+ $('q').textContent=q||'Not passed';$('from').textContent=$('by').textContent='Not yet';$('n').textContent='';
+ if(taxi){$('ans').textContent='Yes, from your first ride.';$('sub').textContent='The $30,000 limit isn\'t for taxi, Uber or Lyft drivers.';
+  $('q').textContent='No limit for you';$('from').textContent='From your first ride';$('by').textContent='29 days after your first ride at the latest';
+  $('n').textContent='If you also do other work, such as food delivery, you only charge GST/HST on that once all your sales together pass $30,000. To see when, pick Most work and count your rides too.';
+ }else if(r.how==='one'){$('ans').textContent='Yes. Charge GST/HST from the sale that took you over $30,000.';$('sub').textContent='You sold more than $30,000 in one quarter.';
+  $('from').textContent='The sale that took you over';$('by').textContent='29 days after that sale';
+  $('n').textContent='Look for the sale in '+q+' that took that quarter past $30,000. You charge GST/HST on that whole sale, and on every sale after it.';
+ }else if(r.how==='four'){var f=r.from;$('ans').textContent='Yes. Charge GST/HST from your first sale on or after '+day(f)+'.';$('sub').textContent='You passed $30,000 over four quarters, though not in one.';
+  $('from').textContent=day(f);$('by').textContent='29 days after that sale';
+  $('n').textContent='If your first sale is that day, register by '+day([f[0],f[1],f[2]+29])+'. If you sell more than $30,000 in the next quarter before '+day(f)+', it starts on the sale that takes you over.';
+ }else{$('ans').textContent=sum?'Not yet. You\'re under the limit.':'Type in your sales to check the limit.';$('sub').textContent=sum?(sum<30000?'You have '+m(30000-sum)+' left over these four quarters.':'You\'re right at $30,000. One more dollar passes it.'):'';
+  $('n').textContent=sum?'In '+quarter(last+1)+', you can sell up to '+m(r.room)+' and stay under the limit.':'';}
+ $('n').hidden=!$('n').textContent;
+}
+UI.watch(go);
+})();
+</script>
+</body></html>

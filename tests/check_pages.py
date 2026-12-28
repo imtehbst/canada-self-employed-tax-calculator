@@ -1,5 +1,5 @@
 # Checks the rental, GST/HST, vehicle, home office and reseller maths against separately written versions, and the CRA figures behind them.
-import json,subprocess,random
+import datetime,json,subprocess,random
 def js(expr,cases):
     s="const c=require('./calc.js');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(x=>%s)))"%expr
     return json.loads(subprocess.run(['node','-e',s],input=json.dumps(cases),capture_output=True,text=True,check=True).stdout)
@@ -68,4 +68,15 @@ for (pl,v,ch,t),got in zip(S,js('c.priceFor(x[0],x[1],x[3],x[2])',[case(p,v,ch)+
 E=js('c.resale(...x)',[case('ebay',[400,0,0,0,0,13,0],{}),case('ebay',[100,0,0,0,0,0,0],{'fvf':100})])
 if abs(E[0]['fee']-61.87)>.001:bad+=1;print('EBAY',E[0])
 if js('c.priceFor(x[0],x[1],20,x[2])',[case('ebay',[100,0,0,0,0,0,0],{'fvf':100})])!=[None]:bad+=1;print('NO PRICE')
-print(len(C)+len(Q)+len(A)+len(V)+len(H)+len(R)+len(S)+2,'cases, wrong:',bad)
+# The $30,000 limit, worked out another way: walk the quarters with real dates.
+def start(s,y,q):
+    qs=[((y*4+q-1-3+i)//4,(y*4+q-1-3+i)%4+1) for i in range(4)]
+    for i,(a,b) in enumerate(qs):
+        if s[i]>30000:return ['one',[a,b],None]
+        if sum(s[:i+1])>30000:
+            end=datetime.date(a+(b==4),b*3%12+1,1);nxt=(end+datetime.timedelta(32)).replace(day=1);return ['four',[a,b],[nxt.year,nxt.month-1,1]]
+    return ['',None,None]
+W=[([5000,7000,9000,12000],2026,4),([0,0,0,30000],2026,4),([0,0,0,30000.01],2026,4),([7500]*4,2027,1),([10000,10000,10000,.01],2027,2),([30001,0,0,0],2027,3),([20000,20000,31000,0],2026,3)]+[([random.choice([0,2500,7500,10000,29999,30000,random.randint(0,40000)]) for _ in range(4)],random.choice([2025,2026,2027]),random.randint(1,4)) for _ in range(300)]
+for (s,y,q),o in zip(W,js('c.gstStart(x[0],x[1])',[[s,[y,q]] for s,y,q in W])):
+    if [o['how'],o.get('q'),o.get('from')]!=start(s,y,q) or abs(o['room']-max(0,30000-sum(s[1:])))>.001:bad+=1;print('LIMIT',s,y,q,o,start(s,y,q))
+print(len(C)+len(Q)+len(W)+len(A)+len(V)+len(H)+len(R)+len(S)+2,'cases, wrong:',bad)

@@ -5,6 +5,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 - [Self-employed tax](https://imtehbst.github.io/canada-self-employed-tax-calculator/): federal tax, provincial or territorial tax and CPP
 - [Rental income tax](https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/)
 - [GST/HST Quick Method](https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/) against the regular method
+- [GST/HST $30,000 limit](https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-registration/): whether you have to register, and from what day
 - [Vehicle and mileage](https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/)
 - [Home office](https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/): the business-use-of-home claim, T2125 line 9945
 - [Reseller profit](https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/) after eBay.ca, Poshmark, Etsy or your own fees
@@ -15,7 +16,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 When you change `calc.js`, `ui.js` or `site.css`, raise the `?v=` number in every page so browsers fetch the new copy.
 
 - `python3 tests/check.py` compares the income tax and CPP with a second calculation that uses the constants CRA prints.
-- `python3 tests/check_pages.py` checks the rental, GST/HST, vehicle, home office and reseller maths.
+- `python3 tests/check_pages.py` checks the rental, GST/HST, $30,000 limit, vehicle, home office and reseller maths.
 - `python3 tests/check_tables.py` checks the worked answers printed in the pages against `calc.js`. Add `--write` to update them after a rate change.
 - `python3 tests/check_shop.py` checks spreadsheet prices, links, titles, example numbers, internal links and the sitemap. Add the folder of EXAMPLE workbooks to check the numbers against the files too.
 - `python3 tests/check_inputs.py` checks how typed numbers are read, then odd input in a real browser if Playwright for Node is installed.
