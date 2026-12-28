@@ -59,8 +59,7 @@ for s,(pid,price,calc) in SHOP.items():
     c=PAGES[calc];check(re.search(rf'class="btn" href="{url}">[^<]*\${re.escape(price)}</a>',c) and f'spreadsheets/{s}/">What\'s in it</a>' in c,calc or 'index','shop section')
     for w in('not tax advice','help of AI (Claude)','2026','Quebec','CCA') if s!='gst-hst-tracker' else('not tax advice','help of AI (Claude)','2026','Quebec'):check(w in text(x),p,'should say',w)
     body=text(x)
-    check('14-day refund' in body and 'within 14 days of buying' in body,p,'refund promise')
-    check(o['hasMerchantReturnPolicy']['merchantReturnLink']==SITE+p+'#refund' and 'id="refund"' in x and o['shippingDetails']['shippingRate']['value']==0,p,'Google offer details')
+    check('refund' not in x.lower() and 'ReturnPolicy' not in x,p,'no refund promise (owner, Dec 28, 2026)');check(o['shippingDetails']['shippingRate']['value']==0,p,'delivery details')
     for tab,cell,v,shown in EXAMPLE[s][1]:check(shown in body,p,tab,cell,'should show',shown)
 for q in glob.glob('spreadsheets/**/*.jpg',recursive=True):check(os.path.getsize(q)<120000,q,'is too big')
 if len(sys.argv)>1:
