@@ -106,19 +106,19 @@ $('coins').innerHTML=s;var coins=$('coins').children;
 function share(o){var k=['fed','prov','cpp','keep'],r=k.map(function(x){return o[x]/o.net*100}),f=r.map(Math.floor),left=100-f.reduce(function(a,b){return a+b},0);
  k.map(function(_,i){return i}).sort(function(a,b){return (r[b]-f[b])-(r[a]-f[a])}).slice(0,left).forEach(function(i){f[i]++});return f}
 function go(){
- var y=+document.querySelector('[name=y]:checked').value,p=$('p').value,inc=num($('inc')),exp=num($('exp')),job=num($('job')),o=TaxCalc.estimate(y,p,inc,exp,job),c=TaxCalc.years[y].cpp;
+ var y=+document.querySelector('[name=y]:checked').value,p=$('p').value,inc=num($('inc')),exp=num($('exp')),job=num($('job')),loss=exp>inc&&$('inc').value.trim()!=='',o=TaxCalc.estimate(y,p,inc,exp,job),c=TaxCalc.years[y].cpp;
  var name=$('p').selectedOptions[0].text.trim();
  if(o.net>0){var f=share(o),x=100-f[3],n=0;
   $('ans').textContent='Set aside about '+m(o.total)+', or $'+x+' of every $100 in profit.';
   $('sub').textContent=job?'That is on top of what your employer takes off your pay.':'That covers income tax and CPP for '+y+'.';
   ['fed','prov','cpp','keep'].forEach(function(k,i){for(var j=0;j<f[i];j++)coins[n++].setAttribute('fill',C[k])});
   $('coins').setAttribute('aria-label','Of every $100 in profit: $'+f[0]+' federal tax, $'+f[1]+' provincial or territorial tax, $'+f[2]+' CPP, $'+f[3]+' to keep');
- }else if(inc&&exp>inc){var less=-TaxCalc.rental(y,p,inc-exp,job).total;
+ }else if(loss){var less=-TaxCalc.rental(y,p,inc-exp,job).total;
   $('ans').textContent=less>.5?'This loss could lower the tax on your job by about '+m(less)+'.':'The business lost '+m(exp-inc)+', so there is no tax on it.';
-  $('sub').textContent=(less>.5?'It comes off your job pay before tax is worked out.':'With little or no other income to use it against, you can usually carry a loss to another year.')+' Home office costs can\'t make a loss or add to one.';
+  $('sub').textContent=(job?'It comes off your job pay before tax is worked out.':'It comes off any other income you have this year first.')+(exp-inc>job?' You can usually carry what\'s left to another year.':'')+' Home office costs can\'t make a loss or add to one.';
  }else{$('ans').textContent=inc?'No profit, so no tax on the business.':'Type in your business income to see what to set aside.';$('sub').textContent='';}
  if(!o.net){for(var j=0;j<100;j++)coins[j].setAttribute('fill','#D3E1E8');$('coins').setAttribute('aria-label','No profit to divide up')}
- ['net','fed','prov','cpp','keep'].forEach(function(k){$(k).textContent=m(o[k])});$('tot').textContent=m(o.total);if(inc&&exp>inc)$('net').textContent=m(inc-exp);
+ ['net','fed','prov','cpp','keep'].forEach(function(k){$(k).textContent=m(o[k])});$('tot').textContent=m(o.total);if(loss)$('net').textContent=m(inc-exp);
  $('pn').textContent=name+' tax';$('gst').hidden=inc<=30000;
  $('due').textContent='Payment for '+y+' is due April 30, '+(y+1)+'. '+(o.total>0?'Saving '+m(o.total/12)+' a month would cover it.':'');
  $('cy').textContent=y;$('cr').textContent=((c.base+.01)*200).toFixed(1);$('c1').textContent=$('c2').textContent=m(c.ympe);$('c3').textContent=m(c.yampe);
