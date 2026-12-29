@@ -7,6 +7,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 - [GST/HST Quick Method](https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/) against the regular method
 - [GST/HST $30,000 limit](https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-registration/): whether you have to register, and from what day
 - [Vehicle and mileage](https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/)
+- [CRA mileage rate](https://imtehbst.github.io/canada-self-employed-tax-calculator/cra-mileage-rate/) for 2026 and 2027, and by year since 2015
 - [Home office](https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/): the business-use-of-home claim, T2125 line 9945
 - [Reseller profit](https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/) after eBay.ca, Poshmark, Etsy or your own fees
 - [Spreadsheets](https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheets/): what is in each Tidy Loonie workbook, with a page for each one. Styles are in `spreadsheets/shop.css`.

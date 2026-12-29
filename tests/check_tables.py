@@ -37,6 +37,12 @@ G['vehicle-expenses/index.html','rates']=table(['Where you drive','2026','2027']
 G['vehicle-expenses/index.html','table']=table(['Work driving, in a province','2026','2027'],[['{:,} km'.format(k)]+[d(A[y,'ON',k]['max']) for y in(2026,2027)] for k in(1000,5000,10000,20000)])
 v=js('vehicle',6000,18000,5000,0,0);t=js('estimate',2026,'ON',50000,0,0)['total']-js('estimate',2026,'ON',50000,v['claim'],0)['total']
 G['vehicle-expenses/index.html','answer']='<p>Say you drove 18,000 km in the year, 6,000 of them for work, and spent $5,000 on fuel, insurance and repairs. You claim a third of the costs, or about %s. If your profit before that claim is $50,000 and you live in Ontario, it saves about %s of income tax and CPP for 2026.</p>'%(d(v['claim']),d(t))
+# CRA mileage rate page. Years before 2026 are as printed at canada.ca/automotor-allowances.
+G['cra-mileage-rate/index.html','rates']=table(['Where you drive','2027','2026'],[[w+t]+[c(A[y,p,1000][h]) for y in(2027,2026)] for w,p in(('Provinces, ','ON'),('Territories, ','YT')) for t,h in(('first 5,000 km','hi'),('after that','lo'))])
+O=[(2025,72),(2024,70),(2023,68),(2022,61),(2021,59),(2020,59),(2019,58),(2018,55),(2017,54),(2016,54),(2015,55)]
+G['cra-mileage-rate/index.html','history']=table(['Provinces','First 5,000 km','After that'],[[str(y),c(A[y,'ON',1000]['hi']),c(A[y,'ON',1000]['lo'])] for y in(2027,2026)]+[[str(y),'%d¢'%n,'%d¢'%(n-6)] for y,n in O])
+t=js('allowance',2027,'ON',5300)['max']-js('allowance',2027,'ON',4800)['max'];e=js('allowance',2027,'ON',500)['max']
+G['cra-mileage-rate/index.html','answer']='<p>You drive 500 km for work in Ontario in 2027. If it is your first claim of the year, the CRA rate pays %s.</p>\n<p>If you had already claimed 4,800 km that year, 200 km count at 77¢ and the other 300 km at 71¢, for %s.</p>'%(d(e),d(t))
 # Home office
 h=js('homeOffice',120,1000,24,365,22300,40000,0);t=js('estimate',2026,'ON',40000,0,0)['total']-js('estimate',2026,'ON',40000,h['claim'],0)['total']
 G['home-office/index.html','answer']='<p>Say you rent a 1,000 sq ft home and use a 120 sq ft room only for work. Your workspace is %s of the home. If rent, heat, power, insurance and maintenance come to $22,300 for the year, you can claim about %s. With a net income of $40,000 before the claim and no other income, that saves about %s of income tax and CPP in Ontario for 2026.</p>'%(pc(h['share']),d(h['claim']),d(t))
