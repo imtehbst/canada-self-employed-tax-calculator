@@ -100,7 +100,7 @@ function go(){
  var r=[['Up to 5,000 km: '+k(hi)+' at '+c(a.hi),m(hi*a.hi)],['After 5,000 km: '+k(lo)+' at '+c(a.lo),m(lo*a.lo)],['Total at the CRA rate',m(pay),1]];
  if(rt)r.push(['What your employer pays, at '+c(rt/100),m(paid)]);
  $('tb').innerHTML=r.map(function(x){return '<tr'+(x[2]?' class="sum"':'')+'><th scope="row">'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join('');
- $('n1').hidden=!km||!rt;$('n1').textContent=paid>pay+.005?'Your employer pays '+m(paid-pay)+' more than the CRA rate. If the CRA sees the rate as too high, the allowance can be taxed as pay.':paid<pay-.005?'Your employer pays '+m(pay-paid)+' less than the CRA rate. That is allowed.':'Your employer pays the CRA rate.';
+ $('n1').hidden=!km||!rt;$('n1').textContent=paid>pay+.005?'Your employer pays '+m(paid-pay)+' more than the CRA rate. If the CRA sees the rate as too high, the allowance can be taxed as pay.':paid<pay-.005?'Your employer pays '+m(pay-paid)+' less than the CRA rate. That is allowed, but if the CRA sees the rate as too low, the allowance can be taxed as pay.':'Your employer pays the CRA rate.';
 }
 UI.watch(go);
 })();
