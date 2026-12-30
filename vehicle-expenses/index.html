@@ -86,7 +86,7 @@
 <script src="../ui.js?v=3"></script>
 <script>
 (function(){
-var $=UI.$,m=UI.money,num=UI.num,k=function(n){return Math.round(n).toLocaleString('en-CA')+' km'},c=function(n){return Math.round(n*100)+'¢'};
+var $=UI.$,m=UI.money,num=UI.num,k=function(n){return Math.round(n).toLocaleString('en-CA')+' km'},c=function(n){return Math.round(n*1000)/10+'¢'};
 function road(share,color,label){var s='<rect width="600" height="64" fill="#14303F"/>',n=Math.round(share*50);for(var i=0;i<50;i++)s+='<rect x="'+(5+i*11.9)+'" y="28" width="7" height="8" fill="'+(i<n?color:'#6E8C9B')+'"/>';$('road').innerHTML=s;$('road').setAttribute('aria-label',label)}
 function rows(a){$('tb').innerHTML=a.map(function(r){return '<tr'+(r[2]?' class="sum"':'')+'><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')}
 function go(){
