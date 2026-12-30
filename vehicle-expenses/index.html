@@ -102,12 +102,12 @@ function go(){
   var n=[];if(num($('it'))>o.interest+.5)n.push('Loan interest is limited to about '+m(o.interest)+' for a full year, so the rest was left out.');if(num($('le'))>13200)n.push('Your lease is over $1,100 a month, so the CRA limit may lower this claim.');
   $('n1').hidden=!n.length;$('n1').textContent=n.join(' ');
  }else{
-  var a=TaxCalc.allowance(y,p,bk),paid=bk*num($('rt'))/100;
+  var a=TaxCalc.allowance(y,p,bk),rt=num($('rt'));if(rt<=2)rt*=100;var paid=bk*rt/100; // 0.77 means dollars
   if(!bk)$('ans').textContent='Type in your work kilometres to see the tax-free amount.';else $('ans').textContent='An employer can generally pay you up to '+m(a.max)+' tax-free.';
   $('sub').textContent=bk?'That is for '+k(bk)+' of work driving in '+y+'.':'';
   road(bk?Math.min(bk,5000)/bk:0,'#E0B040',k(Math.min(bk,5000))+' at the higher rate');
-  rows([['First 5,000 km, at '+c(a.hi),m(Math.min(bk,5000)*a.hi)],['After that, at '+c(a.lo),m(Math.max(0,bk-5000)*a.lo)],['Most you can generally get tax-free',m(a.max),1],['What your employer pays',m(paid)]]);
-  $('n1').hidden=!bk;$('n1').textContent=paid>a.max+.5?'Your employer pays '+m(paid-a.max)+' more than this. The CRA may see the allowance as too high, and then all of it can be taxed as pay.':'Your employer pays within the CRA rates, so the allowance is generally not taxed. It has to be based only on kilometres driven for work.';
+  var r=[['First 5,000 km, at '+c(a.hi),m(Math.min(bk,5000)*a.hi)],['After that, at '+c(a.lo),m(Math.max(0,bk-5000)*a.lo)],['Most you can generally get tax-free',m(a.max),1]];if(rt)r.push(['What your employer pays, at '+c(rt/100),m(paid)]);rows(r);
+  $('n1').hidden=!bk||!rt;$('n1').textContent=paid>a.max+.5?'Your employer pays '+m(paid-a.max)+' more than this. The CRA may see the allowance as too high, and then all of it can be taxed as pay.':'Your employer pays no more than the CRA rates, so the allowance is generally not taxed. It has to be based only on kilometres driven for work. If the CRA sees the rate as too low, the allowance can be taxed as pay.';
  }
 }
 UI.watch(go);
