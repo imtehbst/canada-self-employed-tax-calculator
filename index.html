@@ -16,7 +16,8 @@
 <meta name="theme-color" content="#16425B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Self-Employed Tax Calculator Canada","url":"https://imtehbst.github.io/canada-self-employed-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-CA"}</script>
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="preload" href="overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=3">
 <style>@media(max-width:480px){.rates{font-size:.95rem}.rates td,.rates th{padding-right:.6rem}.rates tr>:last-child{padding-right:0}}</style>
 </head>
 <body>
@@ -47,13 +48,25 @@
 </section>
 </div>
 
-<section class="shop"><div><h2>Keep the numbers behind this all year</h2><p>This spreadsheet adds up your income and expenses by T2125 line, works out your home office and vehicle shares, and tracks GST/HST by quarter. Use it for 2026 or 2027. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p><p><a href="spreadsheets/t2125-self-employed/">What's in it</a></p><p>Buy things to resell? Try the <a href="reseller-profit/">reseller profit calculator</a> or see the <a href="spreadsheets/reseller-tracker/">reseller tracker</a>. Rent out a property? See the <a href="spreadsheets/t776-rental/">rental property tracker</a>. There is also a <a href="spreadsheets/gst-hst-tracker/">GST/HST tracker</a> and a <a href="spreadsheets/mileage-log/">mileage log</a>.</p></div>
+<section class="shop"><div><h2>Keep the numbers behind this all year</h2><p>This spreadsheet adds up your income and expenses by T2125 line, works out your home office and vehicle shares, and tracks GST/HST by quarter. Use it for 2026 or 2027. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p><p><a href="spreadsheets/t2125-self-employed/">What's in it</a></p><p>Buy things to resell? Try the <a href="reseller-profit/">reseller profit calculator</a> or see the <a href="spreadsheets/reseller-tracker/">reseller tracker</a>. Rent out a property? Try the <a href="rental-income/">rental income tax calculator</a> or see the <a href="spreadsheets/t776-rental/">rental property tracker</a>. There is also a <a href="spreadsheets/gst-hst-tracker/">GST/HST tracker</a> and a <a href="spreadsheets/mileage-log/">mileage log</a>.</p></div>
 <img src="spreadsheet.jpg" width="960" height="720" loading="lazy" alt="Canadian self-employed bookkeeping spreadsheet: income, expenses and profit by month, expenses by type, and a check on the $30,000 GST/HST limit"></section>
 
 <h2>How much should you set aside for taxes?</h2>
 <!-- calc:answer -->
 <p>On $50,000 of profit in Ontario in 2026, with no other income, set aside about $11,495. That is 23% of the profit: $5,961 income tax and $5,534 CPP.</p>
 <p>Depending on where you live, it is 16% to 20% of a $30,000 profit, 21% to 27% of $50,000, and 26% to 33% of $100,000. The share goes up as you earn more.</p>
+<!-- /calc -->
+<h2>How much tax do you pay on self-employed income?</h2>
+<p>This is for Ontario in 2026, if the business is your only income. Profit is what's left after expenses. Income tax here is federal and Ontario tax, including the Ontario Health Premium. GST/HST you collect is extra.</p>
+<!-- calc:income -->
+<div class="wide"><table class="rates"><thead><tr><th>2026 profit</th><td>Income tax</td><td>CPP</td><td>Set aside</td></tr></thead><tbody>
+<tr><th scope="row">$20,000</th><td>$221</td><td>$1,964</td><td>$2,185</td></tr>
+<tr><th scope="row">$40,000</th><td>$4,221</td><td>$4,344</td><td>$8,565</td></tr>
+<tr><th scope="row">$60,000</th><td>$7,879</td><td>$6,724</td><td>$14,603</td></tr>
+<tr><th scope="row">$80,000</th><td>$13,233</td><td>$8,893</td><td>$22,126</td></tr>
+<tr><th scope="row">$100,000</th><td>$19,045</td><td>$9,293</td><td>$28,338</td></tr>
+<tr><th scope="row">$150,000</th><td>$38,349</td><td>$9,293</td><td>$47,642</td></tr></tbody></table></div>
+<p style="margin-top:1rem">CPP is the same in every province and territory covered here. For 2026 it stops going up at $85,000 of profit, where it is $9,293.</p>
 <!-- /calc -->
 <h2>Self-employed tax and CPP by province, 2026</h2>
 <p>These amounts cover federal tax, provincial or territorial tax and CPP, if the business is your only income. Quebec isn't included. At lower profits, some provinces' low-income reductions could make the tax less.</p>
@@ -78,7 +91,7 @@
 <!-- /calc -->
 
 <h2>How it's worked out</h2>
-<p>Your profit is income minus expenses. That profit is added to any job pay, and the total goes through the federal tax brackets and your province's or territory's.</p>
+<p>Your profit is income minus expenses. Two expenses take some working out: the business share of <a href="home-office/">your home</a> and of <a href="vehicle-expenses/">your vehicle</a>. Your profit is added to any job pay, and the total goes through the federal tax brackets and your province's or territory's.</p>
 <p>An employee pays half of their CPP and the employer pays the rest. When you work for yourself, you pay both halves. For <span id="cy"></span> that is <span id="cr"></span>% of profit between $3,500 and <span id="c1"></span>, plus 8% between <span id="c2"></span> and <span id="c3"></span>. Part of it is then deducted from your income and part earns a tax credit. The calculator includes both.</p>
 <p>If you enter job pay, the result is only the extra tax and CPP that your business adds. It assumes your employer already takes the right amount off each cheque.</p>
 
