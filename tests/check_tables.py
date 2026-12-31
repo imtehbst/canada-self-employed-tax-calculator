@@ -17,6 +17,9 @@ P=[30000,50000,100000];E={(p,n):js('estimate',2026,p,n,0,0) for _,p in PR for n 
 lo,hi=[[f(E[p,n]['rate'] for _,p in PR) for n in P] for f in(min,max)]
 G['index.html','answer']='<p>On $50,000 of profit in Ontario in 2026, with no other income, set aside about %s. That is %s of the profit: %s income tax and %s CPP.</p>\n<p>Depending on where you live, it is %s to %s of a $30,000 profit, %s to %s of $50,000, and %s to %s of $100,000. The share goes up as you earn more.</p>'%((d(o['total']),pc(o['rate']),d(r(o['total'])-r(o['cpp'])),d(o['cpp']))+tuple(pc(x) for q in zip(lo,hi) for x in q))
 G['index.html','table']=table(['2026 profit']+[d(n) for n in P],[[n]+[d(E[p,x]['total']) for x in P] for n,p in PR])
+N=[20000,40000,60000,80000,100000,150000];I=[js('estimate',2026,'ON',n,0,0) for n in N];k=[js('estimate',2026,'ON',n,0,0)['cpp'] for n in(84000,85000,150000)]
+assert k[0]<k[1]==k[2]
+G['index.html','income']=table(['2026 profit','Income tax','CPP','Set aside'],[[d(n),d(r(x['total'])-r(x['cpp'])),d(x['cpp']),d(x['total'])] for n,x in zip(N,I)])+'\n<p style="margin-top:1rem">CPP is the same in every province and territory covered here. For 2026 it stops going up at $85,000 of profit, where it is %s.</p>'%d(k[1])
 s=js('estimate',2026,'ON',20000,0,60000);z=js('estimate',2026,'ON',20000,0,0)
 G['index.html','side']='<p>A full-time job usually uses up your tax-free amount, so side income is taxed from the first dollar, often at a higher rate. In Ontario, $20,000 of profit on top of a $60,000 job means setting aside about %s for 2026. With no job, the same $20,000 would take about %s.</p>'%(d(s['total']),d(z['total']))
 # Rental

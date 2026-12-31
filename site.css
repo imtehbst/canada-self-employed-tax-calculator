@@ -1,4 +1,4 @@
-@font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:optional}
 :root{--lake:#16425B;--ink:#14303F;--soft:#4A6472;--ice:#E6F0F4;--line:#B7CCD6;--coin:#E0B040;--fed:#A8322A;--prov:#2A7A9B;--cpp:#5B4E9C}
 *{box-sizing:border-box}
 body{margin:0;font:400 1.0625rem/1.6 Overpass,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
