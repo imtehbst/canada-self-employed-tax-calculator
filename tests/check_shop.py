@@ -3,7 +3,7 @@
 import glob,html,json,os,re,sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 SITE='https://imtehbst.github.io/canada-self-employed-tax-calculator/'
-SHOP={'t2125-self-employed':('jgWbQ','12.99',''),'t776-rental':('LUDdC','14.99','rental-income/'),'gst-hst-tracker':('Z6PAR','7.99','gst-hst-quick-method/'),'mileage-log':('jRHfx','5.99','vehicle-expenses/'),'reseller-tracker':('hQ8gc','9.99','reseller-profit/')}
+SHOP={'t2125-self-employed':('jgWbQ','12.99',''),'t776-rental':('LUDdC','14.99','rental-income/'),'gst-hst-tracker':('Z6PAR','7.99','gst-hst-quick-method/'),'mileage-log':('jRHfx','1.00','vehicle-expenses/'),'reseller-tracker':('hQ8gc','9.99','reseller-profit/')}
 # Page: workbook, then (tab, cell, value in the workbook, how the page prints it)
 T='Tax time';D='Dashboard'
 EXAMPLE={
