@@ -129,7 +129,7 @@
     return o;
   }
   // Tax-free per-kilometre allowance.
-  var KM = { 2026: .73, 2027: .77 };
+  var KM = { 2025: .72, 2026: .73, 2027: .77 }; // 2025 is only for the mileage rate page
   function allowance(year, prov, km) {
     var hi = KM[year] + (/NT|NU|YT/.test(prov) ? .04 : 0), lo = hi - .06;
     return { hi: hi, lo: lo, max: Math.min(km, 5000) * hi + pos(km - 5000) * lo };

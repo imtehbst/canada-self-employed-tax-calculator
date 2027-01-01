@@ -20,8 +20,8 @@ for (p,g,s,c),o in zip(Q,js('c.quick(...x)',Q)):
         be=js('c.quick(...x)',[[p,g,s,o['breakeven']]])[0]
         if abs(be['regular']-be['quick'])>.01:bad+=1;print('BREAKEVEN',p,g,s,o)
 # Allowance and vehicle
-A=[[2026,'ON',4000],[2026,'ON',6000],[2026,'NU',6000],[2027,'BC',12000],[2027,'YT',5000]]
-for got,want in zip(js('c.allowance(...x).max',A),[2920,3650+670,3850+710,3850+4970,4050]):
+A=[[2025,'ON',6000],[2025,'YT',6000],[2026,'ON',4000],[2026,'ON',6000],[2026,'NU',6000],[2027,'BC',12000],[2027,'YT',5000]]
+for got,want in zip(js('c.allowance(...x).max',A),[3600+660,3800+700,2920,3650+670,3850+710,3850+4970,4050]):
     if abs(got-want)>.01:bad+=1;print('KM',got,want)
 V=[[5000,20000,4000,6000,50],[0,0,1000,0,20],[100,100,900,100,0]]
 for got,want in zip(js('c.vehicle(...x).claim',V),[(4000+4255.9)/4+50,20,1000]):
