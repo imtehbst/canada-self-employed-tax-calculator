@@ -55,7 +55,7 @@ G['home-office/index.html','table']=table(['The same room and costs','Claim now'
 # Reseller profit. The same numbers as the calculator's sample, one item on eBay.ca
 e=js('resale','ebay',dict(price=45,postIn=12,cost=12,postOut=14,other=1,buyerTax=13,feeTax=13));be=js('priceFor','ebay',dict(price=45,postIn=12,cost=12,postOut=14,other=1,buyerTax=13,feeTax=13),0)
 c2=lambda n:'${:,.2f}'.format(n)
-G['reseller-profit/index.html','answer']='<p>Say you and your buyer are both in Ontario. You buy a jacket at a thrift store for $12 and sell it on eBay.ca for $45. The buyer also pays you $12 for postage, so %s comes in. eBay takes %s, plus %s of HST on its fees. You spend $14 on postage and $1 on packing.</p>\n<p>After the $12 you paid for the jacket, you keep %s. To break even, you could go as low as %s.</p>'%(c2(e['sale']),c2(e['fee']),c2(e['feeTax']),c2(e['profit']),c2(be))
+G['reseller-profit/index.html','answer']='<p>Say you and your buyer are both in Ontario. You buy a jacket at a thrift store for $12 and sell it on eBay.ca for $45. The buyer also pays you $12 for postage, so %s comes in. eBay takes %s, plus %s of HST on its fees. You spend $14 on postage and $1 on packing.</p>\n<p>After the $12 you paid for the jacket, you keep %s. To break even, you could sell it for as little as %s, with the same $12 postage.</p>'%(c2(e['sale']),c2(e['fee']),c2(e['feeTax']),c2(e['profit']),c2(be))
 bad=0
 for (f,k),want in G.items():
     text=open(f,encoding='utf-8').read();a,b='<!-- calc:%s -->\n'%k,'\n<!-- /calc -->'

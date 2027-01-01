@@ -102,7 +102,7 @@ function go(){
   $('sub').textContent=o.net<0?(o.total<-.5?'It comes off your job pay before tax is worked out.':'With little or no other income to use it against, you can usually carry the loss to another year.'):'';}
  $('r').textContent=m(r);$('e').textContent=m(e);$('net').textContent=m(o.net);$('fed').textContent=m(o.fed);$('prov').textContent=m(o.prov);$('tot').textContent=m(o.total);$('keep').textContent=m(o.keep);
  $('pn').textContent=$('p').selectedOptions[0].text.trim()+' tax';
- $('due').textContent='For '+y+', your return and any payment are due April 30, '+(y+1)+'. '+(o.total>0?'Spread over 12 months, that is '+m(o.total/12)+' a month.':'');
+ $('due').textContent=(y<2027?'For 2026, your return and any payment are due April 30, 2027. ':'The 2026 federal budget proposed moving the 2027 due date to May 15, 2028. Until that is law, your return and any payment are due April 30, 2028. ')+(o.total>0?'Spread over 12 months, that is '+m(o.total/12)+' a month.':'');
 }
 UI.watch(go);
 })();

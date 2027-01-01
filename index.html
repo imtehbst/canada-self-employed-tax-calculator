@@ -99,7 +99,7 @@
 
 <h2>When you have to pay</h2>
 <p>For 2026, any balance is due April 30, 2027. Self-employed people have until June 15, 2027 to file the return, but interest on an unpaid balance starts after April 30.</p>
-<p>You may have to <a href="https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments.html">pay by instalments</a> during the year if your net tax owing is more than $3,000 this year, and was also more than $3,000 in either of the two years before. The CRA sends reminders.</p>
+<p>You may have to <a href="https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments.html">pay by instalments</a> during the year if your net tax owing is more than $3,000 this year, and was also more than $3,000 in either of the two years before. Net tax owing is roughly your income tax for the year, minus any tax already taken off your pay. The CRA sends reminders.</p>
 <p>See <a href="tax-deadlines-2027/">all the 2027 due dates</a> for income tax and GST/HST.</p>
 
 <h2>What it leaves out</h2>
@@ -136,7 +136,7 @@ function go(){
  if(!o.net){for(var j=0;j<100;j++)coins[j].setAttribute('fill','#D3E1E8');$('coins').setAttribute('aria-label','No profit to divide up')}
  ['net','fed','prov','cpp','keep'].forEach(function(k){$(k).textContent=m(o[k])});$('tot').textContent=m(o.total);if(loss)$('net').textContent=m(inc-exp);
  $('pn').textContent=name+' tax';$('gst').hidden=inc<=30000;
- $('due').textContent='Payment for '+y+' is due April 30, '+(y+1)+'. File by June 15, '+(y+1)+'. '+(o.total>0?'Spread over 12 months, that is '+m(o.total/12)+' a month.':'');
+ $('due').textContent=(y<2027?'Payment for 2026 is due April 30, 2027. File by June 15, 2027. ':'The 2026 federal budget proposed May 15, 2028 as the date to both pay and file for 2027. Until that is law, the dates are April 30 to pay and June 15 to file. ')+(o.total>0?'Spread over 12 months, that is '+m(o.total/12)+' a month.':'');
  $('cy').textContent=y;$('cr').textContent=((c.base+.01)*200).toFixed(1);$('c1').textContent=$('c2').textContent=m(c.ympe);$('c3').textContent=m(c.yampe);
 }
 $('f').addEventListener('input',go);
