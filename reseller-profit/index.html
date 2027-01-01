@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Reseller profit calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 <!-- Where the fees come from. Looked up December 27, 2026. Some pages were read from a saved copy, dated in brackets. For sellers without a store.
 eBay.ca, most categories: 13.6% of the total with postage and sales tax, plus $0.40 an order, or $0.30 at $10 or less [Dec 27]: https://www.ebay.ca/help/selling/fees-credits-invoices/selling-fees-managed-payments-sellers?id=4822
 eBay.ca adds GST/HST to its fees [Dec 26]: https://www.ebay.ca/help/policies/selling-policies/tax-policy?id=4348
@@ -104,7 +104,7 @@ Facebook Marketplace: no official page could be read, so no fee is stated. Kijij
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=5"></script>
-<script src="../ui.js?v=3"></script>
+<script src="../ui.js?v=4"></script>
 <script>
 (function(){
 var $=UI.$,num=UI.num,mine={},shown;
@@ -134,8 +134,10 @@ function go(e){
  $('cmp').innerHTML=Object.keys(NAMES).filter(function(k){return k!=='other'||k===p||mine.other}).map(function(k){var c=TaxCalc.resale(k,s,mine[k]),b=TaxCalc.priceFor(k,s,0,mine[k]);return '<tr'+(k===p?' style="font-weight:700"':'')+'><th scope="row" style="font-weight:inherit">'+NAMES[k]+'</th><td>'+cash(c.fees)+'</td><td>'+(s.price?cash(c.profit):'-')+'</td><td>'+(b==null?'None':cash(b))+'</td></tr>'}).join('');
 }
 $('f').addEventListener('input',go);
-$('f').addEventListener('focusout',function(e){if(e.target.inputMode==='decimal')e.target.value=val(num(e.target),e.target.previousSibling&&e.target.previousSibling.nodeType===3)});
+$('f').addEventListener('focusout',function(e){if(e.target.inputMode==='decimal'&&e.target.value.trim())e.target.value=val(num(e.target),e.target.previousSibling&&e.target.previousSibling.nodeType===3)});
+UI.more={get:function(){return mine},set:function(v){mine=v;shown=''}}; // fees typed over, for phone.js
 go();
 })();
 </script>
+<script src="../phone.js?v=1"></script>
 </body></html>

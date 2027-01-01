@@ -17,11 +17,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CRA mileage rate calculator", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/cra-mileage-rate/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 <style>#tb td{padding-left:.6rem}</style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>CRA mileage rate for 2027 and 2026</h1><p>For 2027 it is 77¢ a kilometre for the first 5,000 km, then 71¢. For 2026 it is 73¢, then 67¢. The territories get 4¢ more.</p></div></header>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/" aria-current="true">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>CRA mileage rate for 2027 and 2026</h1><p>For 2027 it is 77¢ a kilometre for the first 5,000 km, then 71¢. For 2026 it is 73¢, then 67¢. The territories get 4¢ more.</p></div></header>
 <main class="wrap">
 <div class="tool">
 <form id="f" autocomplete="off" onsubmit="return false">
@@ -87,7 +87,7 @@
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=5"></script>
-<script src="../ui.js?v=3"></script>
+<script src="../ui.js?v=4"></script>
 <script>
 (function(){
 var $=UI.$,num=UI.num,k=function(n){return n.toLocaleString('en-CA',{maximumFractionDigits:1})+' km'},c=function(n){return Math.round(n*1000)/10+'¢'};
@@ -106,4 +106,5 @@ function go(){
 UI.watch(go);
 })();
 </script>
+<script src="../phone.js?v=1"></script>
 </body></html>

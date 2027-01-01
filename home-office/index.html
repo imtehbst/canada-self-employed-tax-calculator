@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Business-use-of-home calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 <style>#tb td{padding-left:.6rem}form h2{font-size:1.2rem;margin:1.75rem 0 .75rem}</style>
 </head>
 <body>
@@ -92,13 +92,13 @@
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=5"></script>
-<script src="../ui.js?v=3"></script>
+<script src="../ui.js?v=4"></script>
 <script>
 (function(){
 var $=UI.$,m=UI.money,num=UI.num,pc=function(x){return (x*100).toFixed(1).replace('.0','')+'%'};
 // A loss typed with a minus sign counts as no income.
 function net(){return /^\s*[-\u2212(]/.test($('ni').value)?0:num($('ni'))}
-$('ni').addEventListener('blur',function(){$('ni').value=net()});
+$('ni').addEventListener('blur',function(){if($('ni').value.trim())$('ni').value=net()});
 function go(){
  var y=+UI.radio('y'),p=$('p').value,shared=UI.radio('u')==='s',own=UI.radio('o')==='o',ws=num($('ws')),hs=num($('hs')),hr=num($('hr')),dy=num($('dy')),ni=net(),cf=num($('cf')),jb=num($('jb'));
  $('sh').hidden=!shared;$('ow').hidden=!own;$('rn').hidden=own;
@@ -121,4 +121,5 @@ function go(){
 UI.watch(go);
 })();
 </script>
+<script src="../phone.js?v=1"></script>
 </body></html>

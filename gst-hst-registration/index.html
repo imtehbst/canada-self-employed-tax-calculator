@@ -17,14 +17,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GST/HST $30,000 limit calculator", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-registration/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/" aria-current="page">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Do I have to register for GST/HST?</h1><p>See if your sales passed the $30,000 limit, and the day you have to start charging.</p></div></header>
 <main class="wrap">
 <div class="tool">
 <form id="f" autocomplete="off" onsubmit="return false">
-<fieldset class="f"><legend>What you do</legend><div class="years"><label><input type="radio" name="k" value="b" checked><span>Most work</span></label><label><input type="radio" name="k" value="t"><span>Taxi, Uber</span></label></div><p class="hint">Pick the second one if you drive passengers, with Lyft too. Food delivery alone is most work.</p></fieldset>
+<fieldset class="f"><legend>What you do</legend><div class="years"><label><input type="radio" name="k" value="b" checked><span>Most sales</span></label><label><input type="radio" name="k" value="t"><span>Taxi, Uber</span></label></div><p class="hint">Pick Taxi, Uber if you drive passengers, with Lyft too. If you only deliver food, pick Most sales.</p></fieldset>
 <div class="f"><label for="l">Latest quarter to count</label><select id="l"></select></div>
 <div class="f"><label for="s3" id="l3"></label><div class="money">$<input id="s3" inputmode="decimal" value="12,000"></div><p class="hint">Sales before expenses and before GST/HST.</p></div>
 <div class="f"><label for="s2" id="l2"></label><div class="money">$<input id="s2" inputmode="decimal" value="9,000"></div></div>
@@ -65,14 +65,14 @@
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=5"></script>
-<script src="../ui.js?v=3"></script>
+<script src="../ui.js?v=4"></script>
 <script>
 (function(){
 var $=UI.$,m=UI.money,num=UI.num,N=['January to March','April to June','July to September','October to December'];
 function quarter(n){return N[n%4]+' '+Math.floor(n/4)}
 function day(a){return new Date(Date.UTC(a[0],a[1],a[2])).toLocaleDateString('en-CA',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}
 var t=new Date(),now=Math.max(t.getFullYear()*4+Math.floor(t.getMonth()/3),8107),o='';
-for(var n=now;n>now-8;n--)o+='<option value="'+n+'">'+quarter(n);
+for(var n=now;n>now-8;n--)o+='<option value="'+n+'"'+(n===Math.max(now-1,8107)?' selected':'')+'>'+quarter(n); // starts on the last finished quarter
 $('l').innerHTML=o;
 function go(){
  var last=+$('l').value,s=[0,1,2,3].map(function(i){$('l'+i).textContent=quarter(last-3+i);return num($('s'+i))}),taxi=UI.radio('k')==='t';
@@ -82,7 +82,7 @@ function go(){
  $('q').textContent=q||'Not passed';$('from').textContent=$('by').textContent='Not yet';$('n').textContent='';
  if(taxi){$('ans').textContent='Yes, from your first ride.';$('sub').textContent='The $30,000 limit isn\'t for taxi, Uber or Lyft drivers.';
   $('q').textContent='No limit for you';$('from').textContent='From your first ride';$('by').textContent='29 days after your first ride at the latest';
-  $('n').textContent='If you also do other work, such as food delivery, you only charge GST/HST on that once all your sales together pass $30,000. To see when, pick Most work and count your rides too.';
+  $('n').textContent='If you also do other work, such as food delivery, you only charge GST/HST on that once all your sales together pass $30,000. To see when, pick Most sales and count your rides too.';
  }else if(r.how==='one'){$('ans').textContent='Yes. Charge GST/HST from the sale that took you over $30,000.';$('sub').textContent='You sold more than $30,000 in one quarter.';
   $('from').textContent='The sale that took you over';$('by').textContent='29 days after that sale';
   $('n').textContent='Look for the sale in '+q+' that took that quarter past $30,000. You charge GST/HST on that whole sale, and on every sale after it.';
@@ -96,4 +96,5 @@ function go(){
 UI.watch(go);
 })();
 </script>
+<script src="../phone.js?v=1"></script>
 </body></html>

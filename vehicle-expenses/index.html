@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Vehicle expense calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/vehicle-expenses/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 <style>#tb td{padding-left:.6rem}</style>
 </head>
 <body>
@@ -33,10 +33,10 @@
 <div class="f"><label for="fu">Fuel or charging</label><div class="money">$<input id="fu" inputmode="decimal" value="2,400"></div></div>
 <div class="f"><label for="in">Insurance</label><div class="money">$<input id="in" inputmode="decimal" value="1,700"></div></div>
 <div class="f"><label for="re">Repairs, maintenance and licence</label><div class="money">$<input id="re" inputmode="decimal" value="900"></div></div>
-<div class="f"><label for="it">Interest on a vehicle loan</label><div class="money">$<input id="it" inputmode="decimal" value="0"></div></div>
+<div class="f"><label for="it">Interest on a vehicle loan</label><div class="money">$<input id="it" inputmode="decimal" value="0" aria-describedby="ith"></div><p class="hint" id="ith">If you bought it before 2024, enter no more than $3,650.</p></div>
 <div class="f"><label for="le">Lease payments</label><div class="money">$<input id="le" inputmode="decimal" value="0"></div></div>
 <div class="f"><label for="pk">Parking for work trips</label><div class="money">$<input id="pk" inputmode="decimal" value="0"></div><p class="hint">Counts in full.</p></div>
-<div class="f" style="margin:0"><label for="pr">Business profit before vehicle costs</label><div class="money">$<input id="pr" inputmode="decimal" value="50,000"></div><p class="hint">Used to estimate the tax you save.</p></div>
+<div class="f" style="margin:0"><label for="pr">Business profit before vehicle costs</label><div class="money">$<input id="pr" inputmode="decimal" value="50,000"></div><p class="hint">Used to estimate the tax you save, if this is your only income.</p></div>
 </div><div id="em" hidden><div class="f"><label for="rt">What your employer pays per kilometre</label><div class="money"><input id="rt" inputmode="decimal" value="65"><span style="padding-right:.75rem">¢</span></div></div>
 </div>
 </form>
@@ -75,7 +75,7 @@
 <p>Say you drove 18,000 km in the year, 6,000 of them for work, and spent $5,000 on fuel, insurance and repairs. You claim a third of the costs, or about $1,667. If your profit before that claim is $50,000 and you live in Ontario, it saves about $478 of income tax and CPP for 2026.</p>
 <!-- /calc -->
 <p>To see your tax on the whole business, add this claim to your expenses in the <a href="../">self-employed tax calculator</a>. If you work from home, the <a href="../home-office/">home office calculator</a> works out that claim.</p>
-<p>Interest on a vehicle loan is limited to $350 a month. Lease payments have a limit too. For leases signed in 2026 or 2027 it is generally $1,100 a month before tax, and it can be lower for an expensive vehicle.</p>
+<p>Interest on a vehicle loan is limited to $350 a month. That is for vehicles bought after 2023. For ones bought from 2001 to 2023 it is $300, so enter no more than $3,650 for the year. Lease payments have a limit too. For leases signed in 2026 or 2027 it is generally $1,100 a month before tax, and it can be lower for an expensive vehicle.</p>
 <h2>What to write down for each trip</h2>
 <ul><li>The date, where you went and why</li><li>The kilometres you drove</li><li>Your odometer reading at the start and end of the year</li></ul>
 <p>Keep the receipts as well. After one full year of logging, the CRA lets you keep a <a href="https://www.canada.ca/en/revenue-agency/services/what-s-new/documenting-use-a-vehicle.html">shorter sample log</a> in later years if your driving stays about the same.</p>
@@ -85,23 +85,23 @@
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=5"></script>
-<script src="../ui.js?v=3"></script>
+<script src="../ui.js?v=4"></script>
 <script>
 (function(){
 var $=UI.$,m=UI.money,num=UI.num,k=function(n){return Math.round(n).toLocaleString('en-CA')+' km'},c=function(n){return Math.round(n*1000)/10+'¢'};
 function road(share,color,label){var s='<rect width="600" height="64" fill="#14303F"/>',n=Math.round(share*50);for(var i=0;i<50;i++)s+='<rect x="'+(5+i*11.9)+'" y="28" width="7" height="8" fill="'+(i<n?color:'#6E8C9B')+'"/>';$('road').innerHTML=s;$('road').setAttribute('aria-label',label)}
 function rows(a){$('tb').innerHTML=a.map(function(r){return '<tr'+(r[2]?' class="sum"':'')+'><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')}
 function go(){
- var y=+UI.radio('y'),p=$('p').value,self=UI.radio('w')==='s',bk=num($('bk'));$('se').hidden=!self;$('em').hidden=self;
+ var y=+UI.radio('y'),p=$('p').value,self=UI.radio('w')==='s',bk=num($('bk'));$('se').hidden=!self;$('em').hidden=self;$('tb').parentNode.hidden=self&&(!num($('tk'))||bk>num($('tk')));$('road').style.display=$('tb').parentNode.hidden?'none':'';
  $('ph').textContent=self?"Used to estimate the tax you save. Quebec isn't covered here.":'The territories have a higher rate.';
  if(self){
   var tk=num($('tk')),o=TaxCalc.vehicle(bk,tk,num($('fu'))+num($('in'))+num($('re'))+num($('le')),num($('it')),num($('pk'))),pr=num($('pr')),save=TaxCalc.estimate(y,p,pr,0,0).total-TaxCalc.estimate(y,p,pr,o.claim,0).total,pc=(o.share*100).toFixed(1).replace('.0','')+'%';
-  if(bk>tk){$('ans').textContent='Check your kilometres.';$('sub').textContent='Work kilometres can\'t be more than all the kilometres you drove.'}
+  if(tk&&bk>tk){$('ans').textContent='Check your kilometres.';$('sub').textContent='Work kilometres can\'t be more than all the kilometres you drove.'}
   else if(!tk){$('ans').textContent='Type in your kilometres to see your claim.';$('sub').textContent=''}
-  else{$('ans').textContent='You can claim about '+m(o.claim)+' for the vehicle.';$('sub').textContent='That lowers your income tax and CPP by about '+m(save)+'.'}
+  else{$('ans').textContent='You can claim about '+m(o.claim)+' for the vehicle.';$('sub').textContent=!o.claim?'Add your kilometres and costs to see a claim.':save>=.5?'That lowers your income tax and CPP by about '+m(save)+'.':"At this profit, it doesn't change your income tax or CPP."}
   road(o.share,'#E0B040',pc+' of your driving was for work');
   rows([['Work share of your driving',pc],['Vehicle costs that count',m(o.costs)],['Work share of those costs',m(o.costs*o.share)],['Parking for work',m(num($('pk')))],['Your claim, T2125 line 9281',m(o.claim),1]]);
-  var n=[];if(num($('it'))>o.interest+.5)n.push('Loan interest is limited to about '+m(o.interest)+' for a full year, so the rest was left out.');if(num($('le'))>13200)n.push('Your lease is over $1,100 a month, so the CRA limit may lower this claim.');
+  var n=[];if(num($('it'))>o.interest+.5)n.push('Loan interest is limited to about '+m(o.interest)+' for a full year, for a vehicle bought after 2023, so the rest was left out.');if(num($('le'))>13200)n.push('Your lease is over $1,100 a month, so the CRA limit may lower this claim.');
   $('n1').hidden=!n.length;$('n1').textContent=n.join(' ');
  }else{
   var a=TaxCalc.allowance(y,p,bk),rt=num($('rt'));if(rt<=2)rt*=100;var paid=bk*rt/100; // 0.77 means dollars
@@ -115,4 +115,5 @@ function go(){
 UI.watch(go);
 })();
 </script>
+<script src="../phone.js?v=1"></script>
 </body></html>
