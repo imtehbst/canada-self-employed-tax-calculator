@@ -41,7 +41,9 @@
 <tr class="sum"><th scope="row">Register by</th><td id="by" style="white-space:normal"></td></tr>
 </tbody></table>
 <p class="note" id="n"></p>
-<p style="margin:1.25rem 0 0">Our <a href="../spreadsheets/t2125-self-employed/">T2125 bookkeeping spreadsheet</a> watches this limit for you as you add your sales.</p>
+<div id="yes" hidden><p style="margin:1.25rem 0 0">Next, see <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/how-register/resident.html">how to register</a> on the CRA's site.</p>
+<p style="margin:1rem 0 0">Once you're registered, our <a href="../spreadsheets/gst-hst-tracker/">GST/HST tracker</a> ($7.99) adds up the tax you charge and the tax you can claim back.</p></div>
+<p id="no" style="margin:1.25rem 0 0">Our <a href="../spreadsheets/t2125-self-employed/">T2125 bookkeeping spreadsheet</a> ($12.99) watches this limit for you as you add your sales.</p>
 </section>
 </div>
 
@@ -58,13 +60,13 @@
 <h2>Taxi, Uber and Lyft drivers</h2>
 <p>There is no $30,000 limit for driving passengers. You have to register and charge GST/HST from your first ride, however little you make. Other work, such as food delivery, follows the usual limit, with your rides counted in the total. The CRA covers rides in its <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-196/gst-hst-commercial-ride-sharing-services.html">guide for ride-sharing drivers</a>, and other work in <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/2-2/small-suppliers.html">Memorandum 2-2</a>.</p>
 <h2>Registering early</h2>
-<p>You can choose to register before you have to. You would then charge GST/HST on your sales, and you could claim back the tax you pay on business costs. Once you're registered, the <a href="../gst-hst-quick-method/">Quick Method calculator</a> shows which way of working out your GST/HST costs less.</p>
+<p>You can choose to register before you have to. You would then charge GST/HST on your sales, and you could claim back the tax you pay on business costs. Once you're registered, the <a href="../gst-hst-quick-method/">Quick Method calculator</a> shows which way of working out your GST/HST costs less, and the <a href="../tax-deadlines-2027/">2027 due dates</a> show when to file and pay.</p>
 <h2>What it leaves out</h2>
 <ul><li>Charities, public service bodies and businesses based outside Canada, which have other rules</li><li>Quebec, where you register with Revenu Québec</li><li>PST, which has its own rules in each province</li></ul>
 <p>The rules come from the CRA's page on <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html">when to register for and start charging the GST/HST</a> and <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/2-2/small-suppliers.html">Memorandum 2-2, Small Suppliers</a>, checked in December 2026. This is a guide, not tax advice.</p>
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
-<script src="../calc.js?v=5"></script>
+<script src="../calc.js?v=6"></script>
 <script src="../ui.js?v=4"></script>
 <script>
 (function(){
@@ -91,7 +93,7 @@ function go(){
   $('n').textContent='If your first sale is that day, register by '+day([f[0],f[1],f[2]+29])+'. If you sell more than $30,000 in the next quarter before '+day(f)+', it starts on the sale that takes you over.';
  }else{$('ans').textContent=sum?'Not yet. You\'re under the limit.':'Type in your sales to check the limit.';$('sub').textContent=sum?(sum<30000?'You have '+m(30000-sum)+' left over these four quarters.':'You\'re right at $30,000. One more dollar passes it.'):'';
   $('n').textContent=sum?'In '+quarter(last+1)+', you can sell up to '+m(r.room)+' and stay under the limit.':'';}
- $('n').hidden=!$('n').textContent;
+ $('n').hidden=!$('n').textContent;$('yes').hidden=!taxi&&!r.how;$('no').hidden=!$('yes').hidden;
 }
 UI.watch(go);
 })();

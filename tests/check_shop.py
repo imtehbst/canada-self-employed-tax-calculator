@@ -61,6 +61,15 @@ for s,(pid,price,calc) in SHOP.items():
     body=text(x)
     check('refund' not in x.lower() and 'ReturnPolicy' not in x,p,'no refund promise (owner, Dec 28, 2026)');check(o['shippingDetails']['shippingRate']['value']==0,p,'delivery details')
     for tab,cell,v,shown in EXAMPLE[s][1]:check(shown in body,p,tab,cell,'should show',shown)
+# A spreadsheet link inside an answer, or on the due dates page, has the right price straight after it.
+PRICE={k:v[1] for k,v in SHOP.items()}|{v[0]:v[1] for v in SHOP.values()};WANT={'':1,'rental-income/':1,'gst-hst-quick-method/':1,'gst-hst-registration/':2,'vehicle-expenses/':1,'cra-mileage-rate/':1,'home-office/':1,'reseller-profit/':1,'tax-deadlines-2027/':2}
+LINK=r'href="(?:https://payhip\.com/b/|(?:\.\./)?spreadsheets/)([\w-]+)/?">[^<]*</a>(.{0,9})'
+for p,n in WANT.items():
+    x=PAGES[p];part=re.search(r'(?s)<section class="out".*?</section>',x)[0] if 'class="out"' in x else x[x.find('<main'):x.find('</main>')]
+    got=re.findall(LINK,part);check(len(got)==n,p,'answer links',got)
+    for k,after in got:check(after.startswith(f' (${PRICE[k]})'),p,'price after link',k,after)
+x=PAGES['gst-hst-registration/'];a=x.find('id="yes"');check(-1<a<x.find('/how-register/')<x.find('tracker</a> ($')<x.find('id="no"')<x.find('($12.99)'),'registration: CRA link, then tracker, then T2125')
+q='spreadsheets/t2125-self-employed/example.pdf';b=open(q,'rb').read();check(b[:5]==b'%PDF-' and len(b)<500000 and not re.search(rb'/Author|/tmp/|/root|/home',b),q)
 for q in glob.glob('spreadsheets/**/*.jpg',recursive=True):check(os.path.getsize(q)<120000,q,'is too big')
 if len(sys.argv)>1:
     import openpyxl

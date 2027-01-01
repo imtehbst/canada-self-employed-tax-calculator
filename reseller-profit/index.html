@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reseller Profit Calculator Canada: eBay, Poshmark, Etsy Fees</title>
-<meta name="description" content="Free reseller profit calculator for Canada. See what you keep after eBay.ca, Poshmark Canada or Etsy fees, postage and costs, and the price you need to break even.">
+<meta name="description" content="Free reseller profit calculator for Canada. See what you keep on thrift and garage-sale finds after eBay.ca, Poshmark or Etsy fees, postage and costs.">
 <link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/">
 <meta property="og:title" content="Reseller Profit Calculator Canada: eBay, Poshmark, Etsy Fees">
-<meta property="og:description" content="Free reseller profit calculator for Canada. See what you keep after eBay.ca, Poshmark Canada or Etsy fees, postage and costs, and the price you need to break even.">
+<meta property="og:description" content="Free reseller profit calculator for Canada. See what you keep on thrift and garage-sale finds after eBay.ca, Poshmark or Etsy fees, postage and costs.">
 <meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller.jpg">
 <meta property="og:image:alt" content="Dashboard of the reseller tracker spreadsheet">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@ Facebook Marketplace: no official page could be read, so no fee is stated. Kijij
 <style>#cmp-t thead th{vertical-align:bottom;line-height:1.3}#cmp-t thead th+th{text-align:right}@media(max-width:480px){#cmp-t th,#cmp-t td{padding-right:.6rem}#cmp-t tr>:last-child{padding-right:0}}#ft-list td{text-align:left;white-space:normal}#ft-list th{vertical-align:top;white-space:nowrap}</style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/" aria-current="page">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Reseller profit calculator for Canada</h1><p>See what you keep from a sale after fees, postage and what you paid for the item.</p></div></header>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/" aria-current="page">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Reseller profit calculator for Canada</h1><p>See what you keep from thrift and garage-sale finds, or anything else you resell, after fees, postage and what you paid.</p></div></header>
 <main class="wrap">
 <div class="tool">
 <form id="f" autocomplete="off" onsubmit="return false">
@@ -42,7 +42,7 @@ Facebook Marketplace: no official page could be read, so no fee is stated. Kijij
 <div id="ship"><div class="f"><label for="pin">Postage the buyer pays you</label><div class="money">$<input id="pin" inputmode="decimal" value="12" aria-describedby="pinh"></div><p class="hint" id="pinh">Use 0 if you offer free shipping.</p></div>
 <div class="f"><label for="pout">Postage you pay</label><div class="money">$<input id="pout" inputmode="decimal" value="14"></div></div>
 </div>
-<div class="f"><label for="cost">What the item cost you</label><div class="money">$<input id="cost" inputmode="decimal" value="12"></div></div>
+<div class="f"><label for="cost">What the item cost you</label><div class="money">$<input id="cost" inputmode="decimal" value="12" aria-describedby="costh"></div><p class="hint" id="costh">For thrift and garage-sale finds, the price you paid there.</p></div>
 <div class="f"><label for="oth">Packing and other costs</label><div class="money">$<input id="oth" inputmode="decimal" value="1"></div></div>
 <div class="f"><label for="tar">Profit you want</label><div class="money">$<input id="tar" inputmode="decimal" value="20" aria-describedby="tarh"></div><p class="hint" id="tarh">Used to work out the price you need.</p></div>
 <fieldset class="f"><legend>Fees</legend><p class="hint" style="margin:0 0 1rem">Fees change, so check them and type over any that are different.</p><div id="fees"></div></fieldset>
@@ -65,7 +65,7 @@ Facebook Marketplace: no official page could be read, so no fee is stated. Kijij
 <tr><th scope="row" id="tl"></th><td id="tp"></td></tr>
 </tbody></table></div>
 <p class="note" id="n1" hidden></p>
-<p style="margin:1.25rem 0 0">To track this for every item you sell, you can use our <a href="../spreadsheets/reseller-tracker/">reseller tracker spreadsheet</a>. It's for sellers who aren't registered for GST/HST.</p>
+<p style="margin:1.25rem 0 0">To track this for every item you sell, you can use our <a href="../spreadsheets/reseller-tracker/">reseller tracker spreadsheet</a> ($9.99). It's for sellers who aren't registered for GST/HST.</p>
 </section>
 </div>
 
@@ -77,6 +77,11 @@ Facebook Marketplace: no official page could be read, so no fee is stated. Kijij
 <section class="shop"><div><h2>Track every item you buy and sell</h2><p>This spreadsheet works out the fees, profit and margin on each sale, shows what is still on the shelf, and adds everything up by T2125 line. Use it for 2026 or 2027. It's for sellers who aren't registered for GST/HST. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/hQ8gc">See the reseller tracker spreadsheet, $9.99</a></p><p><a href="../spreadsheets/reseller-tracker/">What's in it</a></p></div>
 <img src="../reseller.jpg" width="960" height="720" loading="lazy" alt="Dashboard of the reseller tracker spreadsheet, showing items sold, sales and profit by month"></section>
 
+<h2>An example: one sale on eBay.ca</h2>
+<!-- calc:answer -->
+<p>Say you and your buyer are both in Ontario. You buy a jacket at a thrift store for $12 and sell it on eBay.ca for $45. The buyer also pays you $12 for postage, so $57.00 comes in. eBay takes $9.16, plus $1.19 of HST on its fees. You spend $14 on postage and $1 on packing.</p>
+<p>After the $12 you paid for the jacket, you keep $19.65. To break even, you could go as low as $21.23.</p>
+<!-- /calc -->
 <h2>The fees it starts with</h2>
 <p>These are examples for sellers without a store, looked up in December 2026. Your category, account or listing may be charged differently.</p>
 <div class="wide" tabindex="0" role="region" aria-label="Fee table"><table class="rates" id="ft-list"><thead><tr><th scope="col">Where</th><th scope="col">Fee</th></tr></thead><tbody>
@@ -103,7 +108,7 @@ Facebook Marketplace: no official page could be read, so no fee is stated. Kijij
 <p>This is an estimate, not tax advice.</p>
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
-<script src="../calc.js?v=5"></script>
+<script src="../calc.js?v=6"></script>
 <script src="../ui.js?v=4"></script>
 <script>
 (function(){

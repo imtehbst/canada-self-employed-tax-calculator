@@ -18,14 +18,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CRA mileage rate calculator", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/cra-mileage-rate/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css?v=4">
-<style>#tb td{padding-left:.6rem}</style>
+<style>#tb td{padding-left:.6rem}.years label+label+label span{border-left:0}</style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/" aria-current="true">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>CRA mileage rate for 2027 and 2026</h1><p>For 2027 it is 77¢ a kilometre for the first 5,000 km, then 71¢. For 2026 it is 73¢, then 67¢. The territories get 4¢ more.</p></div></header>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/" aria-current="true">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>CRA mileage rate for 2027 and 2026</h1><p>For 2027 it is 77¢ a kilometre for the first 5,000 km, then 71¢. For 2026 it is 73¢, then 67¢. For 2025 it was 72¢, then 66¢. The territories get 4¢ more.</p></div></header>
 <main class="wrap">
 <div class="tool">
 <form id="f" autocomplete="off" onsubmit="return false">
-<fieldset class="f"><legend>Year you drove</legend><div class="years"><label><input type="radio" name="y" value="2026" checked><span>2026</span></label><label><input type="radio" name="y" value="2027"><span>2027</span></label></div></fieldset>
+<fieldset class="f"><legend>Year you drove</legend><div class="years"><label><input type="radio" name="y" value="2025"><span>2025</span></label><label><input type="radio" name="y" value="2026"><span>2026</span></label><label><input type="radio" name="y" value="2027" checked><span>2027</span></label></div></fieldset>
 <fieldset class="f"><legend>Where you drove</legend><div class="years"><label><input type="radio" name="t" value="ON" checked><span>Province</span></label><label><input type="radio" name="t" value="YT"><span>Territory</span></label></div></fieldset>
 <div class="f"><label for="km">Work kilometres on this claim</label><div class="money"><input id="km" inputmode="decimal" value="500"><span style="padding-right:.75rem">km</span></div></div>
 <div class="f"><label for="be">Work kilometres already claimed this year</label><div class="money"><input id="be" inputmode="decimal" value="0"><span style="padding-right:.75rem">km</span></div><p class="hint">The rate drops once you pass 5,000 km in the year.</p></div>
@@ -35,7 +35,7 @@
 <p class="answer" id="ans"></p><p id="sub"></p>
 <table><tbody id="tb"></tbody></table>
 <p class="note" id="n1" hidden></p>
-<p style="margin:1.25rem 0 0">Self-employed? You claim your real costs instead. Use the <a href="../vehicle-expenses/">vehicle expense calculator</a>.</p>
+<p style="margin:1.25rem 0 0">Self-employed? You claim your real costs instead. Use the <a href="../vehicle-expenses/">vehicle expense calculator</a>, and keep your trips in our <a href="../spreadsheets/mileage-log/">mileage log spreadsheet</a> ($1.00).</p>
 </section>
 </div>
 
@@ -60,7 +60,7 @@
 <ul><li>It is based only on the kilometres you drive for work.</li><li>The rate per kilometre is reasonable.</li><li>Your employer doesn't also pay you back for the same driving, such as your gas.</li></ul>
 <p>A flat amount, such as $400 a month for your car, is taxable. So is a flat amount combined with a per-kilometre rate for the same driving. Travel between home and your regular workplace is personal, so it doesn't count.</p>
 <h2>Does my employer have to pay the CRA rate?</h2>
-<p>No. The rate is a tax limit, not a minimum, so an employer can pay less. If the rate is much higher or lower, the CRA may not see it as reasonable, and then the allowance can be taxed as pay.</p>
+<p>No. The rate is a tax limit, not a minimum, so an employer can pay less mileage compensation than this. If the rate is much higher or lower, the CRA may not see it as reasonable, and then the allowance can be taxed as pay.</p>
 <h2>Can I use the CRA rate if I'm self-employed?</h2>
 <p>Generally not. You claim the business share of what the vehicle really cost you, on line 9281 of form T2125. The <a href="../vehicle-expenses/">vehicle expense calculator</a> works that out, and the <a href="../spreadsheets/t2125-self-employed/">T2125 bookkeeping spreadsheet</a> keeps it with the rest of your expenses.</p>
 <h2>CRA mileage rates by year</h2>
@@ -86,13 +86,12 @@
 <p>Rates come from the <a href="https://canada.ca/automotor-allowances">CRA</a> for 2015 to 2026 and the <a href="https://www.canada.ca/en/department-finance/news/2026/12/government-announces-the-2027-automobile-deduction-limits-and-expense-benefit-rates-for-businesses.html">Department of Finance</a> for 2027, checked on December 29, 2026. This is general information, not tax advice.</p>
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
-<script src="../calc.js?v=5"></script>
+<script src="../calc.js?v=6"></script>
 <script src="../ui.js?v=4"></script>
 <script>
 (function(){
 var $=UI.$,num=UI.num,k=function(n){return n.toLocaleString('en-CA',{maximumFractionDigits:1})+' km'},c=function(n){return Math.round(n*1000)/10+'¢'};
 var m=function(n){return '$'+n.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2})};
-if(new Date().getFullYear()>2026)document.querySelector('[name=y][value="2027"]').checked=true;
 function go(){
  var y=+UI.radio('y'),p=UI.radio('t'),km=num($('km')),be=num($('be')),a=TaxCalc.allowance(y,p,be+km),pay=a.max-TaxCalc.allowance(y,p,be).max,hi=Math.min(km,Math.max(0,5000-be)),lo=km-hi,rt=num($('rt'));if(rt<=2)rt*=100; // 0.77 means dollars
  var paid=km*rt/100;
