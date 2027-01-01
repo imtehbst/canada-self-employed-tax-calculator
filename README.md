@@ -12,9 +12,9 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 - [Reseller profit](https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/) after eBay.ca, Poshmark, Etsy or your own fees
 - [Spreadsheets](https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheets/): what is in each Tidy Loonie workbook, with a page for each one. Styles are in `spreadsheets/shop.css`.
 
-`calc.js` holds the rates and the maths, `ui.js` the shared page helpers and `site.css` the styles. The rates come from CRA guides T4127 and RC4058 and the Department of Finance, and need updating each year. The selling fees come from each platform's own pages, listed in a comment in `reseller-profit/index.html`, and can change at any time.
+`calc.js` holds the rates and the maths, `ui.js` the shared page helpers and `site.css` the styles. `phone.js` keeps typed numbers on a refresh, in that tab only, and shows the answer at the bottom of a phone screen. The rates come from CRA guides T4127 and RC4058 and the Department of Finance, and need updating each year. The selling fees come from each platform's own pages, listed in a comment in `reseller-profit/index.html`, and can change at any time.
 
-When you change `calc.js`, `ui.js` or `site.css`, raise the `?v=` number in every page so browsers fetch the new copy.
+When you change `calc.js`, `ui.js`, `phone.js` or `site.css`, raise the `?v=` number in every page so browsers fetch the new copy.
 
 - `python3 tests/check.py` compares the income tax and CPP with a second calculation that uses the constants CRA prints.
 - `python3 tests/check_pages.py` checks the rental, GST/HST, $30,000 limit, vehicle, home office and reseller maths.

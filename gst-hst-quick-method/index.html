@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GST/HST Quick Method calculator", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/gst-hst-quick-method/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/" aria-current="page">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>GST/HST Quick Method calculator</h1><p>See whether the Quick Method or the regular method costs your business less.</p></div></header>
@@ -85,7 +85,7 @@
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=5"></script>
-<script src="../ui.js?v=3"></script>
+<script src="../ui.js?v=4"></script>
 <script>
 (function(){
 var $=UI.$,m=UI.money,num=UI.num;
@@ -94,14 +94,15 @@ function go(){
  if(!o.collected){$('ans').textContent='Type in your sales to compare the two methods.';$('sub').textContent=''}
  else if(o.sales>4e5){$('ans').textContent='Your sales are over the Quick Method limit.';$('sub').textContent='You would use the regular method. The numbers below are only for comparison.'}
  else if(Math.abs(d)<1){$('ans').textContent='Both methods cost about the same.';$('sub').textContent='The Quick Method is less work, since you track less.'}
- else{$('ans').textContent=(d>0?'The Quick Method':'The regular method')+' costs you '+m(Math.abs(d))+' less a year.';$('sub').textContent='Before income tax, for a full year in '+name+'.'}
+ else{$('ans').textContent=(d>0?'The Quick Method':'The regular method')+' costs you '+m(Math.abs(d))+' less a year.';$('sub').textContent='Before income tax, for a full year in '+name+'.'+(UI.radio('k')==='g'&&Math.round(num($('c'))*100)*5<Math.round(num($('s'))*100)*2?' But your costs are under 40% of your sales, so the goods rate may not be for you. Check Services too.':'')}
  var top=Math.max(o.collected,o.quick,1);
  [['1',o.regular],['2',o.quick]].forEach(function(b){$('b'+b[0]).textContent=b[1]<0?m(-b[1])+' back':m(b[1]);$('w'+b[0]).style.width=Math.max(0,b[1]/top*100)+'%'});
  $('tax').textContent=m(o.collected);$('itc').textContent=m(-o.itc);$('reg').textContent=m(o.regular);$('ql').textContent='Quick: '+(o.rate*100).toFixed(1)+'% of '+m(o.sales);$('q').textContent=m(o.remit);$('cr').textContent=m(-o.credit);$('qk').textContent=m(o.quick);
  $('be').textContent=o.collected?'The Quick Method wins while the costs you pay GST/HST on stay under about '+m(o.breakeven)+' a year.':'';$('be').hidden=!o.collected||o.sales>4e5;
- $('lim').hidden=o.sales<=4e5&&(num($('s'))>3e4||!o.collected);$('lim').textContent=o.sales>4e5?'Your sales with tax are '+m(o.sales)+', which is over the $400,000 limit for the Quick Method.':'You may not need to register for GST/HST yet. You generally have to once your sales pass $30,000 in one quarter, or over four quarters in a row. The $30,000 limit page above shows when it starts.';
+ $('lim').hidden=o.sales<=4e5&&(num($('s'))>3e4||!o.collected);$('lim').innerHTML=o.sales>4e5?'Your sales with tax are '+m(o.sales)+', which is over the $400,000 limit for the Quick Method.':'You may not need to register for GST/HST yet. You generally have to once your sales pass $30,000 in one quarter, or over four quarters in a row. The <a href="../gst-hst-registration/">$30,000 limit calculator</a> shows when it starts.';
 }
 UI.watch(go);
 })();
 </script>
+<script src="../phone.js?v=1"></script>
 </body></html>

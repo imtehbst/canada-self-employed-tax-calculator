@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental income tax calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/rental-income/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 <style>@media(max-width:480px){.rates{font-size:.95rem}.rates td,.rates th{padding-right:.6rem}.rates tr>:last-child{padding-right:0}}</style>
 </head>
 <body>
@@ -88,23 +88,24 @@
 </main>
 <footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
 <script src="../calc.js?v=5"></script>
-<script src="../ui.js?v=3"></script>
+<script src="../ui.js?v=4"></script>
 <script>
 (function(){
 var $=UI.$,m=UI.money,num=UI.num;
 function go(){
- var y=+UI.radio('y'),p=$('p').value,s=Math.min(num($('own')),100)/100,r=num($('rent'))*s,e=(num($('mi'))+num($('exp')))*s,job=num($('job')),o=TaxCalc.rental(y,p,r-e,job);
+ var y=+UI.radio('y'),p=$('p').value,s=Math.min(num($('own')),100)/100,r=num($('rent'))*s,none=!$('rent').value.trim()||!s,e=none?0:(num($('mi'))+num($('exp')))*s,job=num($('job')),o=TaxCalc.rental(y,p,r-e,job);
  var C=[[o.fed,'#A8322A','federal tax'],[o.prov,'#2A7A9B','provincial or territorial tax'],[o.keep,'#E0B040','to keep']];
  if(o.net>0){var f=UI.coins(C,o.net);$('ans').textContent='Set aside about '+m(o.total)+', or $'+(100-f[2])+' of every $100 the rental makes.';
   $('sub').textContent=job?'That is on top of the tax your employer takes off your pay.':'That covers income tax for '+y+'.';
  }else{UI.coins([],0);
-  $('ans').textContent=o.net<0?(o.total<-.5?'This loss would lower your tax by about '+m(-o.total)+'.':'The rental lost '+m(-o.net)+', so there is no tax on it.'):'No net rental income, so no tax on it.';
+  $('ans').textContent=none?'Type in your rent and your share to see the tax.':o.net<0?(o.total<-.5?'This loss would lower your tax by about '+m(-o.total)+'.':'The rental lost '+m(-o.net)+', so there is no tax on it.'):'No net rental income, so no tax on it.';
   $('sub').textContent=o.net<0?(o.total<-.5?'It comes off your job pay before tax is worked out.':'With little or no other income to use it against, you can usually carry the loss to another year.'):'';}
  $('r').textContent=m(r);$('e').textContent=m(e);$('net').textContent=m(o.net);$('fed').textContent=m(o.fed);$('prov').textContent=m(o.prov);$('tot').textContent=m(o.total);$('keep').textContent=m(o.keep);
  $('pn').textContent=$('p').selectedOptions[0].text.trim()+' tax';
- $('due').textContent='For '+y+', your return and any payment are due April 30, '+(y+1)+'. '+(o.total>0?'Saving '+m(o.total/12)+' a month would cover it.':'');
+ $('due').textContent='For '+y+', your return and any payment are due April 30, '+(y+1)+'. '+(o.total>0?'Spread over 12 months, that is '+m(o.total/12)+' a month.':'');
 }
 UI.watch(go);
 })();
 </script>
+<script src="../phone.js?v=1"></script>
 </body></html>

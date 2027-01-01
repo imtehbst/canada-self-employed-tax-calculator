@@ -14,7 +14,7 @@ var UI = (function () {
     if (kept && /,/.test(e.value)) { var c = e.value.slice(0, e.selectionStart).replace(/,/g, '').length; e.value = e.value.replace(/,/g, ''); e.setSelectionRange(c, c); }
     kept = false;
   }, true);
-  var money = function (n) { n = Math.round(n) || 0; return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-CA'); };
+  var money = function (n) { n = (n < 0 ? -1 : 1) * Math.round(Math.abs(n)) || 0; return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-CA'); };
   // 100 loonies split by share. parts: [amount, colour, label]. Returns coins per part.
   function coins(parts, whole) {
     var svg = $('coins'), pts = [], s = '', i;
@@ -32,7 +32,7 @@ var UI = (function () {
   }
   function watch(go) {
     $('f').addEventListener('input', go);
-    $('f').querySelectorAll('input[inputmode]').forEach(function (e) { e.addEventListener('blur', function () { e.value = num(e).toLocaleString('en-CA'); }); });
+    $('f').querySelectorAll('input[inputmode]').forEach(function (e) { e.addEventListener('blur', function () { if (e.value.trim()) e.value = num(e).toLocaleString('en-CA'); }); });
     go();
   }
   return { $: $, num: num, money: money, coins: coins, watch: watch, radio: function (n) { return document.querySelector('[name=' + n + ']:checked').value; } };
