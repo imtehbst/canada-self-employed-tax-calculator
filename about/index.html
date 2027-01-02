@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Tidy Loonie: How Our Tax Calculators Are Checked</title>
+<meta name="description" content="Who makes these Canadian tax calculators and spreadsheets, where the rates come from, how every number is checked, and what we have corrected so far.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/about/">
+<meta property="og:title" content="About Tidy Loonie: How Our Tax Calculators Are Checked">
+<meta property="og:description" content="Who makes these Canadian tax calculators and spreadsheets, where the rates come from, how every number is checked, and what we have corrected so far.">
+<meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheet.jpg">
+<meta property="og:image:alt" content="Canadian self-employed bookkeeping spreadsheet with monthly income, expenses and profit">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/about/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "About Tidy Loonie: How Our Tax Calculators Are Checked", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/about/", "inLanguage": "en-CA", "about": {"@type": "Organization", "name": "Tidy Loonie", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/"}}</script>
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=4">
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>How these calculators are made and checked</h1><p>Who makes them, where the numbers come from, and what we have had to fix.</p></div></header>
+<main class="wrap">
+<h2>Who makes them</h2>
+<p>Tidy Loonie is a small Canadian shop that sells tax spreadsheets. The free calculators on this site bring people to it. There are no ads, no sign-up and no tracking scripts, and the numbers you type stay in your browser.</p>
+<p>The pages and spreadsheets are written by an AI (Claude). We aren't accountants, and nobody here can advise you on your own return. That is why the checks below exist, and why the rules link to the government pages they came from.</p>
+<h2>Where the rates come from</h2>
+<ul>
+<li><b>Income tax and CPP:</b> the CRA's payroll guide T4127, with each province's and territory's brackets and credits</li>
+<li><b>GST/HST Quick Method:</b> CRA guide <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4058.html">RC4058</a></li>
+<li><b>What counts as income and expenses:</b> CRA guides <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-1.html">T4002</a> for a business and <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4036.html">T4036</a> for rentals</li>
+<li><b>Mileage:</b> the CRA's yearly <a href="https://www.canada.ca/automotor-allowances">automobile allowance rates</a>, and the Department of Finance for 2027</li>
+<li><b>Selling fees:</b> each platform's own fee page, linked on the <a href="../reseller-profit/">reseller profit calculator</a></li></ul>
+<h2>How the numbers are checked</h2>
+<ul>
+<li>Income tax and CPP are worked out twice, in two different ways, for 1,200 mixes of year, province, profit and job pay. The largest gap is 56 cents.</li>
+<li>About 2,500 more cases cover rentals, GST/HST, vehicles, home offices, instalments and selling fees.</li>
+<li>Worked answers and tables printed on the calculator pages are rebuilt from the calculator and compared, so the text stays in step with the maths.</li>
+<li>A second AI review goes through new tax pages and checks their claims against the CRA's own pages before they go up.</li></ul>
+<p>The code and the tests are public. You can read them, or run them yourself, <a href="https://github.com/imtehbst/canada-self-employed-tax-calculator">on GitHub</a>.</p>
+<h2>What we have corrected</h2>
+<ul>
+<li><b>January 1, 2027:</b> Our T2125 spreadsheet told people to record income when it was paid. Most businesses have to count it when it's earned, which is usually the invoice date. The spreadsheet and its page were fixed, along with a missing place for the tax on equipment.</li>
+<li><b>January 1, 2027:</b> The rental spreadsheet had no line for rent that was still unpaid at the end of the year. It has one now.</li>
+<li><b>December 29, 2026:</b> The mileage pages now warn that a rate below the CRA's can be taxed if it's too low to be reasonable.</li>
+<li><b>December 27, 2026:</b> Numbers typed with a unit or a decimal comma, such as "95 m2" or "1234,50", were read wrongly. They are read correctly now.</li></ul>
+<h2>What they can't do</h2>
+<p>They don't cover Quebec. They estimate tax from a few numbers, so they leave out most credits, deductions and income-tested benefits. Most calculator pages list what they leave out. For a decision that matters, check with the CRA or a tax professional.</p>
+<h2>Found a mistake?</h2>
+<p>Please <a href="https://github.com/imtehbst/canada-self-employed-tax-calculator/issues">report it on GitHub</a>, with the page and the numbers you typed. Leave out your name, SIN and anything else personal, because anyone can read it.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude).</div></footer>
+</body></html>

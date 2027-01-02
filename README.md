@@ -14,6 +14,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 - [Uber and delivery drivers](https://imtehbst.github.io/canada-self-employed-tax-calculator/driver-tax/): profit, tax and GST/HST, with the different rules for rides and deliveries
 - [2027 due dates](https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-deadlines-2027/): income tax and GST/HST, for sole proprietors
 - [Tax instalments](https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-instalments/) for 2027: whether you have to pay them, and how much on each date
+- [About](https://imtehbst.github.io/canada-self-employed-tax-calculator/about/): who makes the pages, sources, checks and corrections. Add real corrections to its list.
 - [Spreadsheets](https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheets/): what is in each Tidy Loonie workbook, with a page for each one. Styles are in `spreadsheets/shop.css`.
 
 `calc.js` holds the rates and the maths, `ui.js` the shared page helpers and `site.css` the styles. `phone.js` keeps typed numbers on a refresh, in that tab only, and shows the answer at the bottom of a phone screen. The rates come from CRA guides T4127 and RC4058 and the Department of Finance, and need updating each year. The selling fees come from each platform's own pages, listed in a comment in `reseller-profit/index.html`, and can change at any time.
