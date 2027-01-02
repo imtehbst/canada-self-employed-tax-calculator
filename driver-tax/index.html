@@ -34,10 +34,10 @@
 <h2>Your car, for the year</h2>
 <div class="f"><label for="wk">Kilometres you drove for work</label><div class="money"><input id="wk" inputmode="decimal" value="30,000"><span style="padding-right:.75rem">km</span></div></div>
 <div class="f"><label for="tk">Kilometres you drove in total</label><div class="money"><input id="tk" inputmode="decimal" value="38,000"><span style="padding-right:.75rem">km</span></div></div>
-<div class="f"><label for="cc">Gas, insurance, repairs and licence</label><div class="money">$<input id="cc" inputmode="decimal" value="11,000" aria-describedby="cch"></div><p class="hint" id="cch">For the whole car, work and personal. The calculator takes the work share.</p></div>
+<div class="f"><label for="cc">Gas, insurance, repairs and licence</label><div class="money">$<input id="cc" inputmode="decimal" value="11,000" aria-describedby="cch"></div><p class="hint" id="cch">For the whole car, work and personal. The calculator takes the work share. Leave out any GST/HST you claim back.</p></div>
 <h2>The rest</h2>
-<div class="f"><label for="ot">Other work costs</label><div class="money">$<input id="ot" inputmode="decimal" value="400" aria-describedby="oth"></div><p class="hint" id="oth">Such as the work share of your phone, bags or a car wash.</p></div>
-<div class="f"><label for="it">GST/HST you paid on work costs</label><div class="money">$<input id="it" inputmode="decimal" value="2,100" aria-describedby="ith"></div><p class="hint" id="ith">On app fees and the work share of gas and repairs. Insurance has none.</p></div>
+<div class="f"><label for="ot">Other work costs</label><div class="money">$<input id="ot" inputmode="decimal" value="400" aria-describedby="oth"></div><p class="hint" id="oth">Such as the work share of your phone, bags or a car wash. Leave out any GST/HST you claim back.</p></div>
+<div class="f"><label for="it">GST/HST you paid on work costs</label><div class="money">$<input id="it" inputmode="decimal" value="2,100" aria-describedby="ith"></div><p class="hint" id="ith">On app fees and the work share of gas and repairs. Insurance has none. If you're registered only for rides, leave out tax on delivery costs.</p></div>
 <div class="f"><label for="job">Pay from a job, if you have one</label><div class="money">$<input id="job" inputmode="decimal" value="0" aria-describedby="jobh"></div><p class="hint" id="jobh">Before deductions. It raises the tax rate on your profit.</p></div>
 <div class="f" style="margin:0"><label for="p">Where you live and drive</label><select id="p" aria-describedby="ph"><option value="AB">Alberta<option value="BC">British Columbia<option value="MB">Manitoba<option value="NB">New Brunswick<option value="NL">Newfoundland and Labrador<option value="NT">Northwest Territories<option value="NS">Nova Scotia<option value="NU">Nunavut<option value="ON" selected>Ontario<option value="PE">Prince Edward Island<option value="SK">Saskatchewan<option value="YT">Yukon</select><p class="hint" id="ph">Quebec isn't covered here.</p></div>
 </form>
@@ -72,7 +72,7 @@
 
 <h2>How much tax does an Uber driver pay?</h2>
 <!-- calc:answer -->
-<p>Say you drive in Ontario, with $42,000 of fares and $2,500 of tips in 2026. Uber keeps $10,500. Your car costs $11,000 for the year, and 79% of your driving is for work, so $8,684 counts. With $400 of other costs, your profit is $24,916. Set aside about $3,930: $1,381 of income tax and $2,549 of CPP.</p>
+<p>Say you drive in Ontario, with $42,000 of fares and $2,500 of tips in 2026. Say the app keeps $10,500. Your car costs $11,000 for the year, and 79% of your driving is for work, so $8,684 counts. With $400 of other costs, your profit is $24,916. Set aside about $3,930: $1,381 of income tax and $2,549 of CPP.</p>
 <p>You also collected $5,460 of HST on the fares. After the $2,100 you paid on your own costs, you send the CRA $3,360.</p>
 <!-- /calc -->
 <p>What you owe depends on profit, not on what the app pays out. This is the income tax and CPP for 2026, by profit, if driving is your only income, and if you also have a $50,000 job:</p>
@@ -136,7 +136,7 @@ function go(){
  [['inc',inc],['fe',fe],['car',car],['ot',ot],['net',net],['tax',tax],['cpp',cpp],['keep',net-total]].forEach(function(x){$('t-'+x[0]).textContent=off?'-':m(x[1])});
  var per=wk?(net-total)/wk:0;$('t-km').textContent=off||!wk?'-':(per<0?'-$':'$')+Math.abs(per).toFixed(2);
  $('gt').hidden=!base;
- $('g').textContent=!fares?'Type in your fares to see it.':!base?'Deliveries of '+m(dl)+" don't pass $30,000, so you generally don't have to register yet.":'You need to be registered, and the rate for '+$('p').selectedOptions[0].text+' is '+pct+'%.'+(rd&&dl&&!(fares>30000)?' Only your rides count here, because rides and deliveries together are $30,000 or less.':'');
+ $('g').textContent=!fares?'Type in your fares to see it.':!base?'Deliveries of '+m(dl)+" don't pass $30,000, so you generally don't have to register yet.":'You need to be registered, and the rate for '+$('p').selectedOptions[0].text+' is '+pct+'%.'+(rd&&dl&&!(fares>30000)?' Only your rides count here, because rides and deliveries together are $30,000 or less.':'')+(dl&&fares>30000?' This counts a full year of deliveries. In the year you first pass $30,000, you only charge on deliveries from when you have to register for them.':'');
  $('g-c').textContent=m(c);$('g-i').textContent=m(it);$('g-l').textContent=due<0?'The CRA owes you':'To send the CRA';$('g-r').textContent=m(Math.abs(due));$('g-q').textContent=m(quick);
 }
 UI.watch(go);
