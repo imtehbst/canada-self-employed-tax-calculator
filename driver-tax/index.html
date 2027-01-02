@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uber and Delivery Driver Tax Calculator Canada, 2026</title>
+<meta name="description" content="Free tax calculator for Uber, Lyft, DoorDash and Skip drivers in Canada. See your profit after fees and car costs, the tax and CPP, and the GST/HST you owe.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/driver-tax/">
+<meta property="og:title" content="Uber and Delivery Driver Tax Calculator Canada, 2026">
+<meta property="og:description" content="Free tax calculator for Uber, Lyft, DoorDash and Skip drivers in Canada. See your profit after fees and car costs, the tax and CPP, and the GST/HST you owe.">
+<meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheet.jpg">
+<meta property="og:image:alt" content="Canadian self-employed bookkeeping spreadsheet with monthly income, expenses and profit">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/driver-tax/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Uber and delivery driver tax calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/driver-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=4">
+<style>form h2{font-size:1.2rem;margin:1.75rem 0 .75rem}@media(max-width:480px){.rates td,.rates th{padding-right:.6rem}.rates tr>:last-child{padding-right:0}}#who td{text-align:left;white-space:normal}</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Uber and delivery driver tax calculator for Canada</h1><p>For Uber, Lyft, DoorDash, Skip and other app drivers. See what you really made, the tax on it, and the GST/HST to send in.</p></div></header>
+<main class="wrap">
+<div class="tool">
+<form id="f" autocomplete="off" onsubmit="return false">
+<fieldset class="f"><legend>Tax year</legend><div class="years"><label><input type="radio" name="y" value="2026" checked><span>2026</span></label><label><input type="radio" name="y" value="2027"><span>2027</span></label></div></fieldset>
+<h2>What the apps show</h2>
+<div class="f"><label for="rd">Fares from rides</label><div class="money">$<input id="rd" inputmode="decimal" value="42,000" aria-describedby="rdh"></div><p class="hint" id="rdh">Before the app takes its fees. Leave out GST/HST.</p></div>
+<div class="f"><label for="dl">Pay from deliveries</label><div class="money">$<input id="dl" inputmode="decimal" value="0" aria-describedby="dlh"></div><p class="hint" id="dlh">Before fees. Leave out GST/HST and tips.</p></div>
+<div class="f"><label for="tp">Tips</label><div class="money">$<input id="tp" inputmode="decimal" value="2,500"></div></div>
+<div class="f"><label for="fe">App fees</label><div class="money">$<input id="fe" inputmode="decimal" value="10,500" aria-describedby="feh"></div><p class="hint" id="feh">Service, booking and other fees. If you claim back the GST/HST on them, leave it out.</p></div>
+<h2>Your car, for the year</h2>
+<div class="f"><label for="wk">Kilometres you drove for work</label><div class="money"><input id="wk" inputmode="decimal" value="30,000"><span style="padding-right:.75rem">km</span></div></div>
+<div class="f"><label for="tk">Kilometres you drove in total</label><div class="money"><input id="tk" inputmode="decimal" value="38,000"><span style="padding-right:.75rem">km</span></div></div>
+<div class="f"><label for="cc">Gas, insurance, repairs and licence</label><div class="money">$<input id="cc" inputmode="decimal" value="11,000" aria-describedby="cch"></div><p class="hint" id="cch">For the whole car, work and personal. The calculator takes the work share.</p></div>
+<h2>The rest</h2>
+<div class="f"><label for="ot">Other work costs</label><div class="money">$<input id="ot" inputmode="decimal" value="400" aria-describedby="oth"></div><p class="hint" id="oth">Such as the work share of your phone, bags or a car wash.</p></div>
+<div class="f"><label for="it">GST/HST you paid on work costs</label><div class="money">$<input id="it" inputmode="decimal" value="2,100" aria-describedby="ith"></div><p class="hint" id="ith">On app fees and the work share of gas and repairs. Insurance has none.</p></div>
+<div class="f"><label for="job">Pay from a job, if you have one</label><div class="money">$<input id="job" inputmode="decimal" value="0" aria-describedby="jobh"></div><p class="hint" id="jobh">Before deductions. It raises the tax rate on your profit.</p></div>
+<div class="f" style="margin:0"><label for="p">Where you live and drive</label><select id="p" aria-describedby="ph"><option value="AB">Alberta<option value="BC">British Columbia<option value="MB">Manitoba<option value="NB">New Brunswick<option value="NL">Newfoundland and Labrador<option value="NT">Northwest Territories<option value="NS">Nova Scotia<option value="NU">Nunavut<option value="ON" selected>Ontario<option value="PE">Prince Edward Island<option value="SK">Saskatchewan<option value="YT">Yukon</select><p class="hint" id="ph">Quebec isn't covered here.</p></div>
+</form>
+<section class="out" aria-live="polite">
+<p class="answer" id="ans"></p><p id="sub"></p>
+<div class="split"><svg class="coins" id="coins" viewBox="0 0 240 240" role="img"></svg>
+<table><tbody>
+<tr><th scope="row">Fares, deliveries and tips</th><td id="t-inc"></td></tr>
+<tr><th scope="row">App fees</th><td id="t-fe"></td></tr>
+<tr><th scope="row" id="l-car"></th><td id="t-car"></td></tr>
+<tr><th scope="row">Other work costs</th><td id="t-ot"></td></tr>
+<tr class="sum"><th scope="row">Profit to report</th><td id="t-net"></td></tr>
+<tr><th scope="row"><i style="background:var(--fed)"></i>Income tax</th><td id="t-tax"></td></tr>
+<tr><th scope="row"><i style="background:var(--cpp)"></i>CPP, both halves</th><td id="t-cpp"></td></tr>
+<tr><th scope="row"><i style="background:var(--coin)"></i>Yours to keep</th><td id="t-keep"></td></tr>
+<tr><th scope="row">Kept for each work km</th><td id="t-km"></td></tr>
+</tbody></table></div>
+<h2 style="font-size:1.25rem;margin-top:1.75rem">GST/HST</h2>
+<p id="g" style="margin:0"></p>
+<table id="gt" style="max-width:30rem"><tbody>
+<tr><th scope="row">Collected on your fares</th><td id="g-c"></td></tr>
+<tr><th scope="row">Less what you paid on costs</th><td id="g-i"></td></tr>
+<tr class="sum"><th scope="row" id="g-l"></th><td id="g-r"></td></tr>
+<tr><th scope="row">With the Quick Method instead</th><td id="g-q"></td></tr>
+</tbody></table>
+<p style="margin:1.25rem 0 0">To add up these costs through the year, you can use our <a href="../spreadsheets/t2125-self-employed/">T2125 bookkeeping spreadsheet</a> ($12.99). For trips alone, there is a <a href="../spreadsheets/mileage-log/">mileage log</a> ($1.00).</p>
+</section>
+</div>
+
+<section class="shop"><div><h2>Keep the numbers behind this all year</h2><p>This spreadsheet adds up your income and expenses by T2125 line, works out the work share of your car, and tracks GST/HST by quarter. Use it for 2026 or 2027. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p><p><a href="../spreadsheets/t2125-self-employed/">What's in it</a></p></div>
+<img src="../spreadsheet.jpg" width="960" height="720" loading="lazy" alt="Canadian self-employed bookkeeping spreadsheet: income, expenses and profit by month, expenses by type, and a check on the $30,000 GST/HST limit"></section>
+
+<h2>How much tax does an Uber driver pay?</h2>
+<!-- calc:answer -->
+<p>Say you drive in Ontario, with $42,000 of fares and $2,500 of tips in 2026. Uber keeps $10,500. Your car costs $11,000 for the year, and 79% of your driving is for work, so $8,684 counts. With $400 of other costs, your profit is $24,916. Set aside about $3,930: $1,381 of income tax and $2,549 of CPP.</p>
+<p>You also collected $5,460 of HST on the fares. After the $2,100 you paid on your own costs, you send the CRA $3,360.</p>
+<!-- /calc -->
+<p>What you owe depends on profit, not on what the app pays out. This is the income tax and CPP for 2026, by profit, if driving is your only income, and if you also have a $50,000 job:</p>
+<!-- calc:table -->
+<div class="wide"><table class="rates"><thead><tr><th>2026 profit</th><td>$10,000</td><td>$20,000</td><td>$30,000</td><td>$10,000 and a job</td></tr></thead><tbody>
+<tr><th scope="row">Alberta</th><td>$774</td><td>$2,185</td><td>$4,935</td><td>$3,149</td></tr>
+<tr><th scope="row">British Columbia</th><td>$774</td><td>$2,185</td><td>$4,774</td><td>$3,115</td></tr>
+<tr><th scope="row">Manitoba</th><td>$774</td><td>$2,429</td><td>$5,804</td><td>$3,577</td></tr>
+<tr><th scope="row">New Brunswick</th><td>$774</td><td>$2,596</td><td>$5,848</td><td>$3,571</td></tr>
+<tr><th scope="row">Newfoundland and Labrador</th><td>$774</td><td>$2,615</td><td>$5,805</td><td>$3,750</td></tr>
+<tr><th scope="row">Northwest Territories</th><td>$774</td><td>$2,185</td><td>$5,119</td><td>$3,121</td></tr>
+<tr><th scope="row">Nova Scotia</th><td>$774</td><td>$2,722</td><td>$5,920</td><td>$3,792</td></tr>
+<tr><th scope="row">Nunavut</th><td>$774</td><td>$2,185</td><td>$4,896</td><td>$2,888</td></tr>
+<tr><th scope="row">Ontario</th><td>$774</td><td>$2,185</td><td>$5,609</td><td>$3,092</td></tr>
+<tr><th scope="row">Prince Edward Island</th><td>$774</td><td>$2,474</td><td>$5,734</td><td>$3,650</td></tr>
+<tr><th scope="row">Saskatchewan</th><td>$774</td><td>$2,185</td><td>$5,288</td><td>$3,455</td></tr>
+<tr><th scope="row">Yukon</th><td>$774</td><td>$2,287</td><td>$5,274</td><td>$3,016</td></tr></tbody></table></div>
+<!-- /calc -->
+
+<h2>Rides and deliveries have different GST/HST rules</h2>
+<p>This is the part that catches new drivers out. It comes from the CRA's <a href="https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2024/revised-tax-obligations-for-commercial-ridesharing-and-delivery-services.html">page for ridesharing and delivery drivers</a>.</p>
+<div class="wide" tabindex="0" role="region" aria-label="GST/HST rules for rides and deliveries"><table class="rates" id="who"><thead><tr><th scope="col">You do</th><th scope="col">When you register</th></tr></thead><tbody>
+<tr><th scope="row">Rides</th><td>From your first fare, whatever you earn. You have to <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-196/gst-hst-commercial-ride-sharing-services.html">apply</a> within 29 days of it.</td></tr>
+<tr><th scope="row">Deliveries only</th><td>Generally once your sales pass $30,000 over four calendar quarters. Below that, you can register if you want to.</td></tr>
+<tr><th scope="row">Both</th><td>From your first fare, for the rides. Your registration can cover only rides until rides and deliveries together pass $30,000. After that you charge on both.</td></tr></tbody></table></div>
+<p style="margin-top:1rem">Passengers usually pay a price with the tax in it. Uber says it <a href="https://www.uber.com/ca/en/drive/tax-information">passes the GST/HST on to you</a> with your weekly earnings, and that you send it to the CRA. It isn't income, so keep it apart.</p>
+<p>The tax you paid on gas, repairs and app fees comes off what you send. Insurance and loan interest have no GST/HST in them. If your registration covers only rides, you can't claim back the tax on costs for deliveries.</p>
+<p>With the <a href="../gst-hst-quick-method/">Quick Method</a>, you send a smaller share of your fares and don't claim the tax on most costs. You have to sign up for it first, and what you save counts as income. The figure above includes the 1% credit on your first $30,000.</p>
+
+<h2>Report the full fares, then take off the fees</h2>
+<p>Your bank deposits are what's left after the app's cut. On form T2125, start with the full fares, deliveries and tips, then list the app's fees as an expense. Uber's yearly tax summary shows both. The CRA says to report all income, including tips, even if it's a side job.</p>
+
+<h2>What drivers can deduct</h2>
+<ul><li>App fees and commissions</li><li>The work share of gas, insurance, repairs, oil changes and licence fees</li><li>Parking while you work, but not fines</li><li>The work share of your phone plan</li><li>Delivery bags and phone mounts</li></ul>
+<p>The work share is your work kilometres divided by all the kilometres you drove in the year, so you need a log. The <a href="../vehicle-expenses/">vehicle expense calculator</a> explains the log, loan interest and the car itself.</p>
+
+<h2>When it's due</h2>
+<p>For 2026, pay by April 30, 2027 and file your return by June 15, 2027. Your GST/HST return has its own dates, which are on our <a href="../tax-deadlines-2027/">2027 due dates</a> page. If your income tax, not counting CPP, is over $3,000 this year and was in either of the last two years, you may have to pay in <a href="../tax-instalments/">instalments</a>.</p>
+
+<h2>What it leaves out</h2>
+<ul><li>The price of the car (CCA), loan interest and lease payments, which have yearly limits</li><li>Rides that start in another province, where the GST/HST rate can be different</li><li>Driving as an employee of a company</li><li>Other income, deductions, credits and income-tested benefits</li></ul>
+<p>The GST/HST rules are from the CRA's <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-196/gst-hst-commercial-ride-sharing-services.html">info sheet GI-196</a> and its <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-specific-situations/taxi-ride-sharing-drivers.html">page for taxi and ride-sharing drivers</a>, checked in January 2027. Tax and CPP use the same rates as our <a href="../">self-employed tax calculator</a>. We aren't connected to Uber or any other app. This is an estimate, not tax advice.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
+<script src="../calc.js?v=7"></script>
+<script src="../ui.js?v=4"></script>
+<script>
+(function(){
+var $=UI.$,m=UI.money,R=Math.round;
+function n(i){return R(UI.num($(i)))}
+function go(){
+ var y=+UI.radio('y'),p=$('p').value,rd=n('rd'),dl=n('dl'),fares=rd+dl,inc=fares+n('tp'),fe=n('fe'),wk=UI.num($('wk')),tk=UI.num($('tk')),ot=n('ot'),it=n('it'),job=n('job');
+ var v=TaxCalc.vehicle(wk,tk,n('cc'),0,0),car=R(v.claim),net=inc-fe-car-ot,o=TaxCalc.estimate(y,p,Math.max(net,0),0,job),tax=R(o.fed+o.prov),cpp=R(o.cpp),total=tax+cpp;
+ var bad=wk>tk&&tk>0||wk>0&&!tk;
+ $('ans').textContent=!inc?'Type in your fares to see the tax.':bad?'Check your kilometres.':net>0?'Set aside about '+m(total)+' of your '+m(net)+' profit.':net<0?'You lost '+m(-net)+', so there is no income tax on it.':'You broke even, so there is no income tax.';
+ // Rides are taxed from the first fare. Deliveries join in once both together pass $30,000.
+ var base=rd+(fares>30000?dl:0),q=TaxCalc.quick(p,false,base,0),c=R(q.collected),due=c-it,quick=R(q.quick),pct=R(q.collected/base*100),off=!inc||bad;
+ $('sub').textContent=off?(bad&&inc?"Work kilometres can't be more than the total.":''):(total?'That is '+R(total/net*100)+'% of the profit, for '+y+'.':net>0?'At this income, there is no income tax or CPP for '+y+'.':'You still report it.')+(base&&due>0?' Keep another '+m(due)+' for GST/HST.':'');
+ UI.coins(!off&&net>0?[[tax,'#A8322A','income tax'],[cpp,'#5B4E9C','CPP'],[net-total,'#E0B040','to keep']]:[],net);
+ $('l-car').textContent='Car, '+(tk&&!bad?R(v.share*100):0)+'% for work';
+ [['inc',inc],['fe',fe],['car',car],['ot',ot],['net',net],['tax',tax],['cpp',cpp],['keep',net-total]].forEach(function(x){$('t-'+x[0]).textContent=off?'-':m(x[1])});
+ var per=wk?(net-total)/wk:0;$('t-km').textContent=off||!wk?'-':(per<0?'-$':'$')+Math.abs(per).toFixed(2);
+ $('gt').hidden=!base;
+ $('g').textContent=!fares?'Type in your fares to see it.':!base?'Deliveries of '+m(dl)+" don't pass $30,000, so you generally don't have to register yet.":'You need to be registered, and the rate for '+$('p').selectedOptions[0].text+' is '+pct+'%.'+(rd&&dl&&!(fares>30000)?' Only your rides count here, because rides and deliveries together are $30,000 or less.':'');
+ $('g-c').textContent=m(c);$('g-i').textContent=m(it);$('g-l').textContent=due<0?'The CRA owes you':'To send the CRA';$('g-r').textContent=m(Math.abs(due));$('g-q').textContent=m(quick);
+}
+UI.watch(go);
+})();
+</script>
+<script src="../phone.js?v=1"></script>
+</body></html>

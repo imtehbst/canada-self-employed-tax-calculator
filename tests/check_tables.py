@@ -63,6 +63,10 @@ G['reseller-profit/index.html','most']=table(['It sells for','eBay.ca','Poshmark
 net=12000-(600+4000-900)-(1600+1500+400);o=js('estimate',2026,'ON',net,0,50000);it=r(o['fed']+o['prov'])
 G['reselling-tax/index.html','answer']='<p>Say you live in Ontario, have a $50,000 job, and sold $12,000 of finds in 2026. What you sold cost you $3,700, and fees, postage and other costs came to $3,500. Your profit is %s, and it adds about %s: %s of income tax and %s of CPP. That is %s of the profit.</p>'%(d(net),d(it+r(o['cpp'])),d(it),d(o['cpp']),pc((it+r(o['cpp']))/net))
 G['reselling-tax/index.html','table']=table(['2026 profit']+[d(n) for n in(1000,5000,10000)],[[n]+[d(js('estimate',2026,p,x,0,50000)['total']) for x in(1000,5000,10000)] for n,p in PR])
+# Uber and delivery drivers. The same numbers as the calculator's sample
+car=r(js('vehicle',30000,38000,11000,0,0)['claim']);net=44500-10500-car-400;o=js('estimate',2026,'ON',net,0,0);it=r(o['fed']+o['prov']);h=r(js('quick','ON',False,42000,0)['collected'])
+G['driver-tax/index.html','answer']='<p>Say you drive in Ontario, with $42,000 of fares and $2,500 of tips in 2026. Uber keeps $10,500. Your car costs $11,000 for the year, and 79%% of your driving is for work, so %s counts. With $400 of other costs, your profit is %s. Set aside about %s: %s of income tax and %s of CPP.</p>\n<p>You also collected %s of HST on the fares. After the $2,100 you paid on your own costs, you send the CRA %s.</p>'%(d(car),d(net),d(it+r(o['cpp'])),d(it),d(o['cpp']),d(h),d(h-2100))
+G['driver-tax/index.html','table']=table(['2026 profit']+[d(n) for n in(10000,20000,30000)]+['$10,000 and a job'],[[n]+[d(js('estimate',2026,p,x,0,j)['total']) for x,j in((10000,0),(20000,0),(30000,0),(10000,50000))] for n,p in PR])
 # Tax instalments. The same numbers as the calculator's sample, then the lowest profit where net tax owing passes $3,000, to the nearest $100
 A,B=[js('estimate',y,'ON',n,0,0) for y,n in((2026,65000),(2027,50000))];tax=lambda o:r(o['fed']+o['prov'])
 i=js('instalments',tax(A),r(A['cpp']),tax(B),r(B['cpp']),False,0);assert i['need']
