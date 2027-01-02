@@ -56,6 +56,13 @@ G['home-office/index.html','table']=table(['The same room and costs','Claim now'
 e=js('resale','ebay',dict(price=45,postIn=12,cost=12,postOut=14,other=1,buyerTax=13,feeTax=13));be=js('priceFor','ebay',dict(price=45,postIn=12,cost=12,postOut=14,other=1,buyerTax=13,feeTax=13),0)
 c2=lambda n:'${:,.2f}'.format(n)
 G['reseller-profit/index.html','answer']='<p>Say you and your buyer are both in Ontario. You buy a jacket at a thrift store for $12 and sell it on eBay.ca for $45. The buyer also pays you $12 for postage, so %s comes in. eBay takes %s, plus %s of HST on its fees. You spend $14 on postage and $1 on packing.</p>\n<p>After the $12 you paid for the jacket, you keep %s. To break even, you could sell it for as little as %s, with the same $12 postage.</p>'%(c2(e['sale']),c2(e['fee']),c2(e['feeTax']),c2(e['profit']),c2(be))
+def most(pl,price):
+    o=js('resale',pl,dict(price=price,postIn=12,cost=0,postOut=14,other=1,buyerTax=13,feeTax=13));return c2(o['profit']-20) if o['profit']>=20 else 'Skip it'
+G['reseller-profit/index.html','most']=table(['It sells for','eBay.ca','Poshmark','Local pickup'],[[d(n)]+[most(pl,n) for pl in('ebay','poshmark','local')] for n in(20,30,45,60,80,100)])
+# A year of reselling. The same numbers as the calculator's sample
+net=12000-(600+4000-900)-(1600+1500+400);o=js('estimate',2026,'ON',net,0,50000);it=r(o['fed']+o['prov'])
+G['reselling-tax/index.html','answer']='<p>Say you live in Ontario, have a $50,000 job, and sold $12,000 of finds in 2026. What you sold cost you $3,700, and fees, postage and other costs came to $3,500. Your profit is %s, and it adds about %s: %s of income tax and %s of CPP. That is %s of the profit.</p>'%(d(net),d(it+r(o['cpp'])),d(it),d(o['cpp']),pc((it+r(o['cpp']))/net))
+G['reselling-tax/index.html','table']=table(['2026 profit']+[d(n) for n in(1000,5000,10000)],[[n]+[d(js('estimate',2026,p,x,0,50000)['total']) for x in(1000,5000,10000)] for n,p in PR])
 # Tax instalments. The same numbers as the calculator's sample, then the lowest profit where net tax owing passes $3,000, to the nearest $100
 A,B=[js('estimate',y,'ON',n,0,0) for y,n in((2026,65000),(2027,50000))];tax=lambda o:r(o['fed']+o['prov'])
 i=js('instalments',tax(A),r(A['cpp']),tax(B),r(B['cpp']),False,0);assert i['need']
