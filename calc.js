@@ -134,6 +134,12 @@
     var hi = KM[year] + (/NT|NU|YT/.test(prov) ? .04 : 0), lo = hi - .06;
     return { hi: hi, lo: lo, max: Math.min(km, 5000) * hi + pos(km - 5000) * lo };
   }
+  // Income tax instalments, four a year, outside Quebec and not for farming or fishing. a and b: net tax owing last year and this year, cA and cB: CPP on the business.
+  // `before` is true if net tax owing was over $3,000 two years back. CPP isn't in the $3,000 test but is in the payments (CRA calculation chart, lines 21 to 24).
+  // `first` is the March amount on a reminder. September and December then split what is left of last year's total: Income Tax Act 156(1)(b).
+  function instalments(a, cA, b, cB, before, first) {
+    return { need: b > 3000 && (a > 3000 || !!before), prior: (a + cA) / 4, current: (b + cB) / 4, rest: pos(a + cA - 2 * first) / 2 };
+  }
   // One resale. Each place is a list of fees: pct of the price, the sale (price and postage) or the total (with the buyer's sales tax),
   // or a flat amount. `low` and `high` are the order sizes a fee applies to, and `tax` means GST/HST is added on top.
   // Fees checked December 27, 2026. Sources are listed in reseller-profit/index.html.
@@ -174,6 +180,6 @@
     }
     return null;
   }
-  var api = { estimate: estimate, total: total, rental: rental, quick: quick, gstStart: gstStart, vehicle: vehicle, homeOffice: homeOffice, allowance: allowance, resale: resale, priceFor: priceFor, places: PLACES, years: Y };
+  var api = { estimate: estimate, total: total, rental: rental, quick: quick, gstStart: gstStart, vehicle: vehicle, homeOffice: homeOffice, allowance: allowance, instalments: instalments, resale: resale, priceFor: priceFor, places: PLACES, years: Y };
   if (typeof module !== 'undefined') module.exports = api; else root.TaxCalc = api;
 })(this);

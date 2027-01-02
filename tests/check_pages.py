@@ -79,4 +79,9 @@ def start(s,y,q):
 W=[([5000,7000,9000,12000],2026,4),([0,0,0,30000],2026,4),([0,0,0,30000.01],2026,4),([7500]*4,2027,1),([10000,10000,10000,.01],2027,2),([30001,0,0,0],2027,3),([20000,20000,31000,0],2026,3)]+[([random.choice([0,2500,7500,10000,29999,30000,random.randint(0,40000)]) for _ in range(4)],random.choice([2025,2026,2027]),random.randint(1,4)) for _ in range(300)]
 for (s,y,q),o in zip(W,js('c.gstStart(x[0],x[1])',[[s,[y,q]] for s,y,q in W])):
     if [o['how'],o.get('q'),o.get('from')]!=start(s,y,q) or abs(o['room']-max(0,30000-sum(s[1:])))>.001:bad+=1;print('LIMIT',s,y,q,o,start(s,y,q))
-print(len(C)+len(Q)+len(W)+len(A)+len(V)+len(H)+len(R)+len(S)+2,'cases, wrong:',bad)
+# Instalments: the Act's words in exact fractions. 156(1)(a) is a quarter of a year's total. 156(1)(b) is half of what last year's total has over half the total two years back.
+N=[[3000,0,3001,0,False,0],[3001,0,3000,9000,True,0],[3000.01,0,3000.01,0,False,0],[0,0,9000,4000,True,100],[9000,4000,9000,4000,False,9000]]+[[random.choice([0,2999,3000,random.randint(0,40000)]),random.randint(0,9700),random.choice([0,3000,3001,random.randint(0,40000)]),random.randint(0,9700),random.choice([True,False]),random.choice([0,random.randint(1,12000)])] for _ in range(300)]
+for (a,ca,b,cb,z,first),o in zip(N,js('c.instalments(...x)',N)):
+    last,this,two=F(a)+ca,F(b)+cb,F(first)*4;rest=max(F(0),last-two/2)/2;over=[y for y,t in(('now',b),('last',a)) if t>3000]+(['before'] if z else [])
+    if o['need']!=('now' in over and len(over)>1) or any(abs(o[k]-w)>.001 for k,w in(('prior',last/4),('current',this/4),('rest',rest))):bad+=1;print('INSTALMENT',a,ca,b,cb,z,first,o)
+print(len(N)+len(C)+len(Q)+len(W)+len(A)+len(V)+len(H)+len(R)+len(S)+2,'cases, wrong:',bad)

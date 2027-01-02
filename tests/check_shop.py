@@ -62,7 +62,7 @@ for s,(pid,price,calc) in SHOP.items():
     check('refund' not in x.lower() and 'ReturnPolicy' not in x,p,'no refund promise (owner, Dec 28, 2026)');check(o['shippingDetails']['shippingRate']['value']==0,p,'delivery details')
     for tab,cell,v,shown in EXAMPLE[s][1]:check(shown in body,p,tab,cell,'should show',shown)
 # A spreadsheet link inside an answer, or on the due dates page, has the right price straight after it.
-PRICE={k:v[1] for k,v in SHOP.items()}|{v[0]:v[1] for v in SHOP.values()};WANT={'':1,'rental-income/':1,'gst-hst-quick-method/':1,'gst-hst-registration/':2,'vehicle-expenses/':1,'cra-mileage-rate/':1,'home-office/':1,'reseller-profit/':1,'tax-deadlines-2027/':2}
+PRICE={k:v[1] for k,v in SHOP.items()}|{v[0]:v[1] for v in SHOP.values()};WANT={'':1,'rental-income/':1,'gst-hst-quick-method/':1,'gst-hst-registration/':2,'vehicle-expenses/':1,'cra-mileage-rate/':1,'home-office/':1,'reseller-profit/':1,'tax-deadlines-2027/':2,'tax-instalments/':1}
 LINK=r'href="(?:https://payhip\.com/b/|(?:\.\./)?spreadsheets/)([\w-]+)/?">[^<]*</a>(.{0,9})'
 for p,n in WANT.items():
     x=PAGES[p];part=re.search(r'(?s)<section class="out".*?</section>',x)[0] if 'class="out"' in x else x[x.find('<main'):x.find('</main>')]

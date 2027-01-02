@@ -56,6 +56,15 @@ G['home-office/index.html','table']=table(['The same room and costs','Claim now'
 e=js('resale','ebay',dict(price=45,postIn=12,cost=12,postOut=14,other=1,buyerTax=13,feeTax=13));be=js('priceFor','ebay',dict(price=45,postIn=12,cost=12,postOut=14,other=1,buyerTax=13,feeTax=13),0)
 c2=lambda n:'${:,.2f}'.format(n)
 G['reseller-profit/index.html','answer']='<p>Say you and your buyer are both in Ontario. You buy a jacket at a thrift store for $12 and sell it on eBay.ca for $45. The buyer also pays you $12 for postage, so %s comes in. eBay takes %s, plus %s of HST on its fees. You spend $14 on postage and $1 on packing.</p>\n<p>After the $12 you paid for the jacket, you keep %s. To break even, you could sell it for as little as %s, with the same $12 postage.</p>'%(c2(e['sale']),c2(e['fee']),c2(e['feeTax']),c2(e['profit']),c2(be))
+# Tax instalments. The same numbers as the calculator's sample, then the lowest profit where net tax owing passes $3,000, to the nearest $100
+A,B=[js('estimate',y,'ON',n,0,0) for y,n in((2026,65000),(2027,50000))];tax=lambda o:r(o['fed']+o['prov'])
+i=js('instalments',tax(A),r(A['cpp']),tax(B),r(B['cpp']),False,0);assert i['need']
+G['tax-instalments/index.html','answer']='<p>Say you live in Ontario, and the business is your only income. Your profit was $65,000 for 2026 and you expect $50,000 for 2027. Your net tax owing is about %s for 2026 and %s for 2027. Both are over $3,000, so you may have to pay instalments.</p>\n<p>With CPP, the 2026 total is about %s, or %s on each date. The 2027 total is about %s, or %s on each date.</p>'%tuple(map(d,(tax(A),tax(B),4*i['prior'],i['prior'],4*i['current'],i['current'])))
+def over(p,job):
+    s="const c=require('./calc.js'),[p,j]=JSON.parse(process.argv[1]);let n=0,o;do{n++;o=c.estimate(2027,p,n,0,j)}while(o.fed+o.prov<=3000);console.log(n)"
+    return round(int(subprocess.run(['node','-e',s,json.dumps([p,job])],capture_output=True,text=True,check=True).stdout),-2)
+G['tax-instalments/index.html','table']=table(['Where you live','2027 profit'],[[n,d(over(p,0))] for n,p in PR])
+G['tax-instalments/index.html','side']='<p>With a job as well, it takes much less. In Ontario, on top of a $60,000 job, it is about %s of profit.</p>'%d(over('ON',60000))
 bad=0
 for (f,k),want in G.items():
     text=open(f,encoding='utf-8').read();a,b='<!-- calc:%s -->\n'%k,'\n<!-- /calc -->'
