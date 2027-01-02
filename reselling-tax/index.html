@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reselling Tax Calculator Canada: eBay, Poshmark, Thrift Flips</title>
+<meta name="description" content="Free reselling tax calculator for Canada. Put in a year of sales, fees and stock to see your profit, the tax and CPP on it, and what to report to the CRA.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/reselling-tax/">
+<meta property="og:title" content="Reselling Tax Calculator Canada: eBay, Poshmark, Thrift Flips">
+<meta property="og:description" content="Free reselling tax calculator for Canada. Put in a year of sales, fees and stock to see your profit, the tax and CPP on it, and what to report to the CRA.">
+<meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller.jpg">
+<meta property="og:image:alt" content="Dashboard of the reseller tracker spreadsheet">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/reselling-tax/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Reselling tax calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/reselling-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=4">
+<style>form h2{font-size:1.2rem;margin:1.75rem 0 .75rem}</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Reselling tax calculator for Canada</h1><p>Add up a year of thrift flips, eBay or Poshmark sales, and see the profit you report and the tax on it.</p></div></header>
+<main class="wrap">
+<div class="tool">
+<form id="f" autocomplete="off" onsubmit="return false">
+<fieldset class="f"><legend>Tax year</legend><div class="years"><label><input type="radio" name="y" value="2026" checked><span>2026</span></label><label><input type="radio" name="y" value="2027"><span>2027</span></label></div></fieldset>
+<div class="f"><label for="inc">Sales for the year</label><div class="money">$<input id="inc" inputmode="decimal" value="12,000" aria-describedby="inch"></div><p class="hint" id="inch">What buyers paid, before fees, including postage they paid you. Leave out sales tax the platform collected.</p></div>
+<h2>What you bought to sell</h2>
+<div class="f"><label for="st">Unsold stock on January 1</label><div class="money">$<input id="st" inputmode="decimal" value="600" aria-describedby="sth"></div><p class="hint" id="sth">What those items cost you. Use 0 in your first year.</p></div>
+<div class="f"><label for="buy">Stock you bought this year</label><div class="money">$<input id="buy" inputmode="decimal" value="4,000"></div></div>
+<div class="f"><label for="end">Unsold stock on December 31</label><div class="money">$<input id="end" inputmode="decimal" value="900" aria-describedby="endh"></div><p class="hint" id="endh">What the items you still have cost you.</p></div>
+<h2>Other costs</h2>
+<div class="f"><label for="fee">Selling fees</label><div class="money">$<input id="fee" inputmode="decimal" value="1,600" aria-describedby="feeh"></div><p class="hint" id="feeh">Platform and payment fees.</p></div>
+<div class="f"><label for="pst">Postage and packing</label><div class="money">$<input id="pst" inputmode="decimal" value="1,500"></div></div>
+<div class="f"><label for="oth">Everything else</label><div class="money">$<input id="oth" inputmode="decimal" value="400" aria-describedby="othh"></div><p class="hint" id="othh">Such as ads, a market table, or the business share of your vehicle costs.</p></div>
+<h2>You</h2>
+<div class="f"><label for="job">Pay from a job, if you have one</label><div class="money">$<input id="job" inputmode="decimal" value="50,000" aria-describedby="jobh"></div><p class="hint" id="jobh">Before deductions. It sets the tax rate on your profit.</p></div>
+<div class="f" style="margin:0"><label for="p">Where you live on December 31</label><select id="p" aria-describedby="ph"><option value="AB">Alberta<option value="BC">British Columbia<option value="MB">Manitoba<option value="NB">New Brunswick<option value="NL">Newfoundland and Labrador<option value="NT">Northwest Territories<option value="NS">Nova Scotia<option value="NU">Nunavut<option value="ON" selected>Ontario<option value="PE">Prince Edward Island<option value="SK">Saskatchewan<option value="YT">Yukon</select><p class="hint" id="ph">Quebec isn't covered here.</p></div>
+</form>
+<section class="out" aria-live="polite">
+<p class="answer" id="ans"></p><p id="sub"></p>
+<div class="split"><svg class="coins" id="coins" viewBox="0 0 240 240" role="img"></svg>
+<table><tbody>
+<tr><th scope="row">Sales</th><td id="t-inc"></td></tr>
+<tr><th scope="row">Cost of what you sold</th><td id="t-cost"></td></tr>
+<tr><th scope="row">Fees, postage and other costs</th><td id="t-oth"></td></tr>
+<tr class="sum"><th scope="row">Profit to report</th><td id="t-net"></td></tr>
+<tr><th scope="row"><i style="background:var(--fed)"></i>Income tax</th><td id="t-tax"></td></tr>
+<tr><th scope="row"><i style="background:var(--cpp)"></i>CPP, both halves</th><td id="t-cpp"></td></tr>
+<tr><th scope="row"><i style="background:var(--coin)"></i>Yours to keep</th><td id="t-keep"></td></tr>
+</tbody></table></div>
+<p class="note" id="n1" hidden></p>
+<p class="note" id="n2" hidden>Your sales are over $30,000. You generally have to register for GST/HST once they pass that in one quarter, or over four quarters in a row. The <a href="../gst-hst-registration/">$30,000 limit calculator</a> shows when it starts.</p>
+<p style="margin:1.25rem 0 0">To get these totals without adding them up by hand, you can use our <a href="../spreadsheets/reseller-tracker/">reseller tracker spreadsheet</a> ($9.99). It's for sellers who aren't registered for GST/HST.</p>
+</section>
+</div>
+
+<section class="shop"><div><h2>Keep these numbers as you go</h2><p>In this spreadsheet, each item gets one line with what you paid and what it sold for. It works out your unsold stock at each end of the year and adds everything up by T2125 line. Use it for 2026 or 2027. It's for sellers who aren't registered for GST/HST. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/hQ8gc">See the reseller tracker spreadsheet, $9.99</a></p><p><a href="../spreadsheets/reseller-tracker/">What's in it</a></p></div>
+<img src="../reseller.jpg" width="960" height="720" loading="lazy" alt="Dashboard of the reseller tracker spreadsheet, showing items sold, sales and profit by month"></section>
+
+<h2>Do you pay tax on things you resell?</h2>
+<p><b>Yes, if you buy things to sell for a profit.</b> The CRA says to report <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/platform-economy/peer-to-peer.html">peer-to-peer sales as self-employment income</a> on form T2125, which goes in with your personal tax return. There is no minimum. In a <a href="https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/podcasts/taxology-episode-3-platform-economy-and-you.html">CRA podcast</a>, the guest says to report it even if it's a dollar.</p>
+<p><b>Usually no, if you're clearing out your own things.</b> The same podcast says selling used clothes or furniture from home to get rid of it isn't a business, and you wouldn't have to report it. If you sell one of your own things for more than $1,000, check the <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4037/capital-gains.html">personal-use property</a> rules. A gain can be taxable even then. When you paid $1,000 or less and sold it for $1,000 or less, there is nothing to report.</p>
+<p>If you do both, keep them apart. Only the things you bought to sell go in the calculator.</p>
+
+<h2>How much tax is it?</h2>
+<!-- calc:answer -->
+<p>Say you live in Ontario, have a $50,000 job, and sold $12,000 of finds in 2026. What you sold cost you $3,700, and fees, postage and other costs came to $3,500. Your profit is $4,800, and it adds about $1,381: $810 of income tax and $571 of CPP. That is 29% of the profit.</p>
+<!-- /calc -->
+<p>This is the extra income tax and CPP for 2026 on top of a $50,000 job, by how much profit you made:</p>
+<!-- calc:table -->
+<div class="wide"><table class="rates"><thead><tr><th>2026 profit</th><td>$1,000</td><td>$5,000</td><td>$10,000</td></tr></thead><tbody>
+<tr><th scope="row">Alberta</th><td>$313</td><td>$1,564</td><td>$3,149</td></tr>
+<tr><th scope="row">British Columbia</th><td>$294</td><td>$1,539</td><td>$3,115</td></tr>
+<tr><th scope="row">Manitoba</th><td>$356</td><td>$1,778</td><td>$3,577</td></tr>
+<tr><th scope="row">New Brunswick</th><td>$325</td><td>$1,711</td><td>$3,571</td></tr>
+<tr><th scope="row">Newfoundland and Labrador</th><td>$373</td><td>$1,865</td><td>$3,750</td></tr>
+<tr><th scope="row">Northwest Territories</th><td>$294</td><td>$1,504</td><td>$3,121</td></tr>
+<tr><th scope="row">Nova Scotia</th><td>$377</td><td>$1,885</td><td>$3,792</td></tr>
+<tr><th scope="row">Nunavut</th><td>$278</td><td>$1,388</td><td>$2,888</td></tr>
+<tr><th scope="row">Ontario</th><td>$287</td><td>$1,446</td><td>$3,092</td></tr>
+<tr><th scope="row">Prince Edward Island</th><td>$363</td><td>$1,815</td><td>$3,650</td></tr>
+<tr><th scope="row">Saskatchewan</th><td>$335</td><td>$1,674</td><td>$3,455</td></tr>
+<tr><th scope="row">Yukon</th><td>$299</td><td>$1,494</td><td>$3,016</td></tr></tbody></table></div>
+<!-- /calc -->
+<p style="margin-top:1rem">Reselling also adds to your net income, so it can lower benefits such as the Canada Child Benefit. That isn't counted here.</p>
+
+<h2>You can only deduct what you sold</h2>
+<p>A closet full of unsold finds isn't an expense yet. Each item's cost counts in the year it sells. On T2125, you get there with three numbers:</p>
+<div class="wide" tabindex="0" role="region" aria-label="Cost of goods sold, worked example"><table class="rates"><thead><tr><th scope="col">Line</th><th scope="col">What it is</th><td>Example</td></tr></thead><tbody>
+<tr><th scope="row">8300</th><th>Unsold stock at the start of the year</th><td>$600</td></tr>
+<tr><th scope="row">8320</th><th>Plus what you bought during the year</th><td>$4,000</td></tr>
+<tr><th scope="row">8500</th><th>Less unsold stock at the end of the year</th><td>$900</td></tr>
+<tr class="sum"><th scope="row"></th><th>Cost of what you sold</th><td>$3,700</td></tr></tbody></table></div>
+<p style="margin-top:1rem">The CRA's <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-4.html">guide T4002</a> says to count your stock at the end of the year. This year's ending number is next year's starting number. If you keep something for yourself, take its cost out of what you bought.</p>
+<p>This page values stock at what you paid. If some of it is now worth less than that, the CRA also allows <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/inventory-cost-goods-sold.html">the lower of cost or fair market value</a> for each item. Once you pick a method, you have to keep using it.</p>
+
+<h2>What else you can deduct</h2>
+<ul><li>Selling, payment and ad fees</li><li>Postage, boxes, tape and labels</li><li>The business share of your vehicle, for sourcing and post office trips. The <a href="../vehicle-expenses/">vehicle expense calculator</a> works it out.</li><li>A workspace at home, if it meets the CRA's rules. The <a href="../home-office/">home office calculator</a> shows the claim and its limit.</li></ul>
+<p>To check one item before you buy it, use the <a href="../reseller-profit/">reseller profit calculator</a>. It has the eBay.ca, Poshmark and Etsy fees.</p>
+
+<h2>Keeping records without receipts</h2>
+<p>Online sales leave a trail. Garage sales and thrift bins often don't. The CRA can <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-3.html">turn down purchases you can't back up</a>, so get a receipt when you can. If a receipt doesn't say what the item was, the CRA says to write it on the receipt or in your records.</p>
+<p>When there is no receipt, our suggestion is to note the date, place, item and price the same day, and take a photo of it. That is better than nothing, but we didn't find a CRA page that promises to accept it.</p>
+<p>Keep your records for six years after the end of the tax year they belong to.</p>
+
+<h2>Does eBay or Poshmark tell the CRA?</h2>
+<p>Platforms covered by the reporting rules send the CRA <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/reporting-rules-digital-platforms/guidance-on-reporting-rules.html">your name, address, tax number, sales and fees</a> by January 31 of the next year, and give you a copy.</p>
+<p>They <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/reporting-rules-digital-platforms/who-is-affected.html">can leave you out</a> if you made fewer than 30 sales and no more than $2,800 on that platform in the year. That limit is for the platform, not for you. Business income below it still goes on your return.</p>
+
+<h2>When it's due</h2>
+<p>If you're self-employed, your 2026 return is due June 15, 2027, but any tax you owe is due April 30, 2027. The <a href="../tax-deadlines-2027/">2027 due dates</a> page has the rest. If you owe more than $3,000 in more than one year, you may have to pay in <a href="../tax-instalments/">instalments</a>.</p>
+
+<h2>What it leaves out</h2>
+<ul><li>GST/HST you charge or claim back if you're registered</li><li>Equipment you claim over several years (CCA), such as a camera or shelving</li><li>Other income, deductions, credits and income-tested benefits</li><li>US dollars. Use Canadian amounts.</li></ul>
+<p>Tax and CPP come from the same rates as our <a href="../">self-employed tax calculator</a>. CRA pages were checked in January 2027. This is an estimate, not tax advice.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
+<script src="../calc.js?v=7"></script>
+<script src="../ui.js?v=4"></script>
+<script>
+(function(){
+var $=UI.$,m=UI.money,num=UI.num;
+function go(){
+ var y=+UI.radio('y'),inc=num($('inc')),have=num($('st'))+num($('buy')),end=num($('end')),cost=have-end,rest=num($('fee'))+num($('pst'))+num($('oth')),job=num($('job')),net=inc-cost-rest;
+ var over=end>have,empty=!inc&&!have&&!rest,o=TaxCalc.estimate(y,$('p').value,Math.max(net,0),0,job),tax=o.fed+o.prov,r=Math.round;
+ var total=r(tax)+r(o.cpp),off=over||empty;
+ $('ans').textContent=empty?'Type in your sales to see the tax.':over?'Check your unsold stock.':net>=.5?'Set aside about '+m(total)+' of your '+m(net)+' profit.':net<=-.5?'You lost '+m(-net)+', so there is no tax on it.':'You broke even, so there is no tax.';
+ $('sub').textContent=empty?'':over?"You can't have more left than you started with and bought.":net>=.5?(total?'That is '+r(total/net*100)+'% of the profit, for '+y+'.':'At this income, there is no extra tax or CPP for '+y+'.'):net<=-.5?'You still report it. A business loss can lower the tax on your other income.':'You still report it.';
+ UI.coins(!off&&net>=.5?[[tax,'#A8322A','income tax'],[o.cpp,'#5B4E9C','CPP'],[net-tax-o.cpp,'#E0B040','to keep']]:[],net);
+ [['inc',inc],['cost',cost],['oth',rest],['net',net],['tax',tax],['cpp',o.cpp],['keep',net-total]].forEach(function(x){$('t-'+x[0]).textContent=off?'-':m(x[1])});
+ $('n1').hidden=off||!end;$('n1').textContent='Your '+m(end)+' of unsold stock isn\'t deducted yet. It becomes next year\'s starting stock, and counts when it sells.';
+ $('n2').hidden=inc<=30000;
+}
+UI.watch(go);
+})();
+</script>
+<script src="../phone.js?v=1"></script>
+</body></html>
