@@ -144,7 +144,7 @@ function go(e){
  if(s.price&&o.profit<0)$('coins').setAttribute('aria-label','Your costs are more than the sale brings in');
  $('sl').textContent=ship?'Price and postage':'Sale price';$('sale').textContent=cash(o.sale);$('fee').textContent=cash(o.fee);$('fx').textContent=cash(o.feeTax);$('ic').textContent=cash(o.cost);$('po').textContent=cash(rest);$('pro').textContent=s.price?cash(o.profit):'-';
  $('mar').textContent=s.price?pc(o.margin):'-';$('roi').textContent=s.price&&o.roi!=null?pc(o.roi):'-';$('be').textContent=be==null?'None':cash(be);$('tl').textContent='Price to make '+cash(want);$('tp').textContent=tp==null?'None':cash(tp);
- var most=o.profit+o.cost-want;$('ml').textContent='Most to pay for it to make '+cash(want);$('mp').textContent=!s.price?'-':most<0?'None':cash(most);
+ var most=Math.round((o.profit+o.cost-want)*100)/100;$('ml').textContent='Most to pay for it to make '+cash(want);$('mp').textContent=!s.price?'-':most<0?'None':cash(most);
  var big=p==='ebay'&&o.sale*(1+s.buyerTax/100)>7500;$('n1').hidden=!big;$('n1').textContent=big?'eBay charges a lower rate on the part of a sale over $7,500. That isn\'t included, so your fee may be lower than this.':'';
  $('cmp').innerHTML=Object.keys(NAMES).filter(function(k){return k!=='other'||k===p||mine.other}).map(function(k){var c=TaxCalc.resale(k,s,mine[k]),b=TaxCalc.priceFor(k,s,0,mine[k]);return '<tr'+(k===p?' style="font-weight:700"':'')+'><th scope="row" style="font-weight:inherit">'+NAMES[k]+'</th><td>'+cash(c.fees)+'</td><td>'+(s.price?cash(c.profit):'-')+'</td><td>'+(b==null?'None':cash(b))+'</td></tr>'}).join('');
 }
