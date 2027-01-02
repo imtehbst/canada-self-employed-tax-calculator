@@ -11,6 +11,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 - [Home office](https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/): the business-use-of-home claim, T2125 line 9945
 - [Reseller profit](https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/) after eBay.ca, Poshmark, Etsy or your own fees
 - [2027 due dates](https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-deadlines-2027/): income tax and GST/HST, for sole proprietors
+- [Tax instalments](https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-instalments/) for 2027: whether you have to pay them, and how much on each date
 - [Spreadsheets](https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheets/): what is in each Tidy Loonie workbook, with a page for each one. Styles are in `spreadsheets/shop.css`.
 
 `calc.js` holds the rates and the maths, `ui.js` the shared page helpers and `site.css` the styles. `phone.js` keeps typed numbers on a refresh, in that tab only, and shows the answer at the bottom of a phone screen. The rates come from CRA guides T4127 and RC4058 and the Department of Finance, and need updating each year. The selling fees come from each platform's own pages, listed in a comment in `reseller-profit/index.html`, and can change at any time.
@@ -18,7 +19,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 When you change `calc.js`, `ui.js`, `phone.js` or `site.css`, raise the `?v=` number in every page so browsers fetch the new copy.
 
 - `python3 tests/check.py` compares the income tax and CPP with a second calculation that uses the constants CRA prints.
-- `python3 tests/check_pages.py` checks the rental, GST/HST, $30,000 limit, vehicle, home office and reseller maths.
+- `python3 tests/check_pages.py` checks the rental, GST/HST, $30,000 limit, vehicle, home office, instalment and reseller maths.
 - `python3 tests/check_tables.py` checks the worked answers printed in the pages against `calc.js`. Add `--write` to update them after a rate change.
 - `python3 tests/check_shop.py` checks spreadsheet prices, links, titles, example numbers, internal links and the sitemap. Add the folder of EXAMPLE workbooks to check the numbers against the files too.
 - `python3 tests/check_dates.py` checks the dates, weekdays and next business days on the 2027 due dates page. Make a new page each year from the CRA's own.

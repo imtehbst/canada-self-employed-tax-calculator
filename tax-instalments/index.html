@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tax Instalment Calculator 2027 for Self-Employed Canadians</title>
+<meta name="description" content="Do you have to pay tax instalments in 2027 if you're self-employed? See the $3,000 test, what CPP adds, and how much to pay by March 15, June 15 and later.">
+<link rel="canonical" href="https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-instalments/">
+<meta property="og:title" content="Tax Instalment Calculator 2027 for Self-Employed Canadians">
+<meta property="og:description" content="Do you have to pay tax instalments in 2027 if you're self-employed? See the $3,000 test, what CPP adds, and how much to pay by March 15, June 15 and later.">
+<meta property="og:image" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheet.jpg">
+<meta property="og:image:alt" content="Canadian self-employed bookkeeping spreadsheet with monthly income, expenses and profit">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-instalments/">
+<meta name="theme-color" content="#16425B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cpath fill='%23D9A62E' d='M0-10 5.4-8.4 9.1-4.2 9.9 1.4 7.6 6.5 2.8 9.6-2.8 9.6-7.6 6.5-9.9 1.4-9.1-4.2-5.4-8.4z'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tax instalment calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-instalments/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tax calculators", "item": "https://imtehbst.github.io/canada-self-employed-tax-calculator/"}, {"@type": "ListItem", "position": 2, "name": "Tax instalments", "item": "https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-instalments/"}]}</script>
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=4">
+<style>.out .wide+.wide{margin-top:1.5rem}.out thead th,.out thead td{font-weight:700;white-space:normal;vertical-align:bottom}.out td{padding-left:.6rem}@media(max-width:480px){.out .wide{font-size:.95rem}.out td{padding-left:.45rem}}</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Tax instalment calculator for 2027</h1><p>See if you have to pay income tax instalments when you're self-employed, and about how much to pay on each date.</p></div></header>
+<main class="wrap">
+<div class="tool">
+<form id="f" autocomplete="off" onsubmit="return false">
+<div class="f"><label for="a">Business profit for 2026</label><div class="money">$<input id="a" inputmode="decimal" value="65,000" aria-describedby="ah"></div><p class="hint" id="ah">After expenses. If you had a loss, enter 0.</p></div>
+<div class="f"><label for="b">Business profit you expect for 2027</label><div class="money">$<input id="b" inputmode="decimal" value="50,000" aria-describedby="bh"></div><p class="hint" id="bh">Your best guess.</p></div>
+<fieldset class="f" id="q" hidden><legend>Was your 2025 net tax owing more than $3,000?</legend><div class="years"><label><input type="radio" name="z" value="n" checked><span>No</span></label><label><input type="radio" name="z" value="y"><span>Yes</span></label></div><p class="hint">Your income tax for 2025, minus tax taken off your pay. Leave out CPP.</p></fieldset>
+<div class="f"><label for="p">Where you live on December 31</label><select id="p"><option value="AB">Alberta<option value="BC">British Columbia<option value="MB">Manitoba<option value="NB">New Brunswick<option value="NL">Newfoundland and Labrador<option value="NT">Northwest Territories<option value="NS">Nova Scotia<option value="NU">Nunavut<option value="ON" selected>Ontario<option value="PE">Prince Edward Island<option value="SK">Saskatchewan<option value="YT">Yukon</select><p class="hint">Quebec has a lower limit and its own tax return, so it isn't covered here.</p></div>
+<div class="f"><label for="ja">Pay from a job in 2026, if any</label><div class="money">$<input id="ja" inputmode="decimal" value="0"></div></div>
+<div class="f"><label for="jb">Pay from a job in 2027, if any</label><div class="money">$<input id="jb" inputmode="decimal" value="0" aria-describedby="jbh"></div><p class="hint" id="jbh">Before deductions.</p></div>
+<div class="f" style="margin:0"><label for="r">March amount on your CRA reminder</label><div class="money">$<input id="r" inputmode="decimal" value="" aria-describedby="rh"></div><p class="hint" id="rh">Leave this empty if you don't have one. Reminders for March and June come in February.</p></div>
+</form>
+<section class="out" aria-live="polite">
+<p class="answer" id="ans"></p><p id="sub"></p>
+<div class="wide"><table id="t1"><thead><tr><th scope="col">What you'd owe</th><td>2026</td><td>2027</td></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="wide"><table id="t2"><thead><tr><th scope="col">What to pay</th><td>Based on 2026</td><td>Based on 2027</td><td id="rc">Reminder</td></tr></thead><tbody id="tp"></tbody></table></div>
+<p class="note" id="n1"></p>
+<p style="margin:1.25rem 0 0">To keep track of your 2027 profit as you go, you can use our <a href="https://payhip.com/b/jgWbQ">T2125 bookkeeping spreadsheet</a> ($12.99).</p>
+</section>
+</div>
+
+<h2>Do I have to pay tax instalments if I'm self-employed?</h2>
+<p>Only if you pass <a href="https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments/who-pays-instalments.html">the CRA's test</a>. For 2027, both of these have to be true:</p>
+<ul><li>Your net tax owing is more than $3,000 for 2027.</li><li>It was also more than $3,000 for 2026 or for 2025.</li></ul>
+<p>Net tax owing is roughly your federal and provincial income tax, minus the tax already taken off your pay. So your first year of owing more than $3,000 doesn't bring instalments, but a second one can.</p>
+<h2>Does CPP count toward the $3,000?</h2>
+<p>No, but it does make each payment bigger. On <a href="https://www.canada.ca/content/dam/cra-arc/migration/cra-arc/tx/ndvdls/tpcs/ncm-tx/pymnts/nstlmnts/Instalment-chart-fill-26e.pdf">the CRA's calculation chart</a>, the $3,000 test uses income tax only. The CPP you owe on your business is added after that, and the total is split into payments.</p>
+<!-- calc:answer -->
+<p>Say you live in Ontario, and the business is your only income. Your profit was $65,000 for 2026 and you expect $50,000 for 2027. Your net tax owing is about $9,053 for 2026 and $5,924 for 2027. Both are over $3,000, so you may have to pay instalments.</p>
+<p>With CPP, the 2026 total is about $16,372, or $4,093 on each date. The 2027 total is about $11,272, or $2,818 on each date.</p>
+<!-- /calc -->
+<section class="shop"><div><h2>Know your 2027 profit before each date</h2><p>If you pay from your 2027 estimate, it helps to know how the year is going. This spreadsheet adds up your income, expenses and profit by month and by T2125 line. Use it for 2026 or 2027. It comes with a filled-in example, and works in Excel and Google Sheets.</p><p><a class="btn" href="https://payhip.com/b/jgWbQ">See the bookkeeping spreadsheet, $12.99</a></p><p><a href="../spreadsheets/t2125-self-employed/">What's in it</a></p></div>
+<img src="../spreadsheet.jpg" width="960" height="720" loading="lazy" alt="Canadian self-employed bookkeeping spreadsheet: income, expenses and profit by month, expenses by type, and a check on the $30,000 GST/HST limit"></section>
+<h2>How much profit means instalments?</h2>
+<p>This is about where net tax owing passes $3,000 for 2027, if the business is your only income:</p>
+<!-- calc:table -->
+<div class="wide"><table class="rates"><thead><tr><th>Where you live</th><td>2027 profit</td></tr></thead><tbody>
+<tr><th scope="row">Alberta</th><td>$36,600</td></tr>
+<tr><th scope="row">British Columbia</th><td>$36,900</td></tr>
+<tr><th scope="row">Manitoba</th><td>$31,700</td></tr>
+<tr><th scope="row">New Brunswick</th><td>$31,800</td></tr>
+<tr><th scope="row">Newfoundland and Labrador</th><td>$33,000</td></tr>
+<tr><th scope="row">Northwest Territories</th><td>$36,300</td></tr>
+<tr><th scope="row">Nova Scotia</th><td>$31,500</td></tr>
+<tr><th scope="row">Nunavut</th><td>$38,300</td></tr>
+<tr><th scope="row">Ontario</th><td>$33,500</td></tr>
+<tr><th scope="row">Prince Edward Island</th><td>$32,200</td></tr>
+<tr><th scope="row">Saskatchewan</th><td>$34,600</td></tr>
+<tr><th scope="row">Yukon</th><td>$35,200</td></tr></tbody></table></div>
+<!-- /calc -->
+<p style="margin-top:1rem">These levels don't count low-income help, such as the Canada workers benefit, which the CRA takes off your net tax owing. If you get it, the real level can be a few thousand dollars higher. For a single person in Ontario with no children, it's around $37,000. Some provinces have their own low-income reductions too.</p>
+<!-- calc:side -->
+<p>With a job as well, it takes much less. In Ontario, on top of a $60,000 job, it is about $11,400 of profit.</p>
+<!-- /calc -->
+<h2>Three ways to work out your instalments</h2>
+<ul><li><b>From your reminder.</b> The CRA does the math and you pay what it says. It calls this the no-calculation option.</li><li><b>From last year.</b> Add your 2026 net tax owing and CPP, then pay a quarter on each date. This is the prior-year option.</li><li><b>From this year.</b> Do the same with your best guess for 2027. This is the current-year option. It can help if your profit is going down.</li></ul>
+<p>The February reminder usually comes before you've filed for 2026. So its March and June amounts are each a quarter of what you owed for 2025. The September and December amounts then bring <a href="https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-156.html">the year's total up to what you owed for 2026</a>.</p>
+<h2>Do I have to pay the amount on the CRA reminder?</h2>
+<p>Not always. You can <a href="https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments/options-calculate.html">use one of the other options</a> if it gives you less. If your net tax owing for 2027 will be $3,000 or less, you don't have to pay instalments at all.</p>
+<p>The risk is in guessing too low. If you pay from your 2027 estimate and your profit turns out higher, the CRA can charge interest.</p>
+<h2>What if you get only an August reminder?</h2>
+<p>If the CRA didn't ask you for March and June, there are two payments instead of four. Using your 2026 or 2027 total, pay 75% of it by September 15 and 25% by December 15. Or pay the amounts on the reminder.</p>
+<h2>What if you miss a payment?</h2>
+<p>The CRA can charge <a href="https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments/interest-penalty-charges.html">instalment interest</a>, compounded daily, if it sent you a reminder with an amount due and you paid late or too little. It works out the interest with the option that gives the least, and doesn't charge $25 or less. There can be a penalty too, but only if that interest is more than $1,000.</p>
+<p>Paying the next instalment early, or paying extra, can make up for some or all of it.</p>
+<h2>When are instalments due in 2027?</h2>
+<p>March 15, June 15, September 15 and December 15. All four are weekdays. See <a href="../tax-deadlines-2027/">all the 2027 due dates</a>, with GST/HST instalments, which are separate.</p>
+<p>To see what to set aside from each $100, use the <a href="../">self-employed tax calculator</a>.</p>
+<h2>What it leaves out</h2>
+<ul><li>Farming and fishing, if that is your main income. You have one date, December 31, and different rules.</li><li>RRSP contributions, tuition, donations and other claims that would lower your tax</li><li>Rent, investments, pensions and other income. They can bring instalments too.</li><li>Voluntary EI for self-employed people, which is added to the payments like CPP</li><li>The Canada workers benefit and provincial low-income reductions, which can bring your net tax owing under $3,000</li><li>CPP rules for people under 18, over 65 or already collecting CPP</li></ul>
+<p>It assumes your employer takes the right amount of tax off your pay. The best figure for 2026 is the one on your own tax return.</p>
+<p>The rules come from the CRA pages linked above, checked on January 2, 2027. They still showed 2026 as the year then. Tax rates come from the CRA's <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas.html">payroll deductions formulas</a>, checked in December 2026. This is an estimate, not tax advice.</p>
+</main>
+<footer><div class="wrap">Made by <a href="https://payhip.com/TidyLoonie">Tidy Loonie</a> with the help of AI (Claude). The numbers you type stay in your browser and aren't sent anywhere.</div></footer>
+<script src="../calc.js?v=7"></script>
+<script src="../ui.js?v=4"></script>
+<script>
+(function(){
+var $=UI.$,m=UI.money,num=UI.num;
+// A loss typed with a minus sign counts as no profit.
+function net(i){return /^\s*[-\u2212(]/.test($(i).value)?0:num($(i))}
+['a','b'].forEach(function(i){$(i).addEventListener('blur',function(){if($(i).value.trim())$(i).value=net(i)})});
+function row(x){return '<tr'+(x[0]==='Total'?' class="sum"':'')+'><th scope="row">'+x[0]+'</th>'+x.slice(1).map(function(n){return '<td>'+m(n)+'</td>'}).join('')+'</tr>'}
+function go(){
+ var p=$('p').value,A=TaxCalc.estimate(2026,p,net('a'),0,num($('ja'))),B=TaxCalc.estimate(2027,p,net('b'),0,num($('jb'))),R=Math.round,a=R(A.fed+A.prov),b=R(B.fed+B.prov),ca=R(A.cpp),cb=R(B.cpp); // whole dollars, so the rows add up
+ var ask=b>3000&&a<=3000,r=num($('r')),o=TaxCalc.instalments(a,ca,b,cb,ask&&UI.radio('z')==='y',r);
+ var empty=!/\d/.test($('a').value)||!/\d/.test($('b').value);
+ $('q').hidden=!ask||empty;$('t1').hidden=empty;$('t2').hidden=empty||!o.need;
+ if(empty){$('ans').textContent='Type in your profit for both years.';$('sub').textContent='If you had none, enter 0.';$('n1').hidden=true;return}
+ var low=o.current<o.prior-.5,n=[];
+ if(o.need&&Math.min(o.prior,o.current)<.5){
+  $('ans').textContent='Your instalments for 2027 can likely be $0.';
+  $('sub').textContent='You owed no income tax or CPP for 2026, and you can base the payments on that year.';
+  n.push('You would still owe about '+m(4*o.current)+' of income tax and CPP for 2027, so set it aside. A reminder based on 2025 may ask for more.');
+ }else if(o.need){
+  $('ans').textContent='You may have to pay about '+m(low?o.current:o.prior)+' on each of 4 dates.';
+  $('sub').textContent=low?'That is based on your 2027 estimate. Based on 2026, it would be '+m(o.prior)+'.':'That is based on your 2026 tax and CPP.';
+  if(low)n.push('Your 2027 estimate gives the lower amount. If your profit ends up higher than that, the CRA can charge interest. Paying from 2026 means less guessing.');
+ else if(o.current-o.prior>=.5)n.push('These payments add up to less than the '+m(4*o.current)+' you would owe for 2027. Set aside the other '+m(4*(o.current-o.prior))+' too.');
+  if(r&&2*r>4*o.prior+.5)n.push('The March and June amounts on your reminder already add up to more than your 2026 total.');
+ }else{
+  $('ans').textContent="You likely don't have to pay instalments for 2027.";
+  $('sub').textContent=b<=3000?'Your net tax owing for 2027 would be about '+m(b)+'. The limit is $3,000.':'Your net tax owing was $3,000 or less for both 2026 and 2025.';
+  if(r)n.push(b<=3000?"You don't have to pay the amount on your reminder if your net tax owing for 2027 stays at $3,000 or less.":'You have a reminder, so you may have owed more than $3,000 for 2025. Check your 2025 return, then answer the question about 2025.');
+  if(4*o.current>=.5)n.push('You would still owe about '+m(4*o.current)+' of income tax and CPP for 2027, so set it aside.');
+ }
+ if([a,b].some(function(x){return Math.abs(x-3000)<300}))n.push("You're close to the $3,000 limit, so check it against your own tax return.");
+ $('tb').innerHTML=[['Net tax owing (the $3,000 test)',a,b],['CPP on your business',ca,cb],['Total',a+ca,b+cb]].map(row).join('');
+ $('rc').hidden=!r;
+ $('tp').innerHTML=['March 15','June 15','September 15','December 15','Total'].map(function(d,i){var x=i===4?[d,4*o.prior,4*o.current,2*r+2*o.rest]:[d,o.prior,o.current,i<2?r:o.rest];return row(r?x:x.slice(0,3))}).join('');
+ $('n1').hidden=!n.length;$('n1').textContent=n.join(' ');
+}
+UI.watch(go);
+})();
+</script>
+<script src="../phone.js?v=1"></script>
+</body></html>
