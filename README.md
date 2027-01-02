@@ -11,6 +11,7 @@ Free pages for self-employed people and small landlords, for 2026 and 2027. Queb
 - [Home office](https://imtehbst.github.io/canada-self-employed-tax-calculator/home-office/): the business-use-of-home claim, T2125 line 9945
 - [Reseller profit](https://imtehbst.github.io/canada-self-employed-tax-calculator/reseller-profit/) after eBay.ca, Poshmark, Etsy or your own fees
 - [Reselling tax](https://imtehbst.github.io/canada-self-employed-tax-calculator/reselling-tax/): profit and tax on a year of reselling, with unsold stock left out
+- [Uber and delivery drivers](https://imtehbst.github.io/canada-self-employed-tax-calculator/driver-tax/): profit, tax and GST/HST, with the different rules for rides and deliveries
 - [2027 due dates](https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-deadlines-2027/): income tax and GST/HST, for sole proprietors
 - [Tax instalments](https://imtehbst.github.io/canada-self-employed-tax-calculator/tax-instalments/) for 2027: whether you have to pay them, and how much on each date
 - [Spreadsheets](https://imtehbst.github.io/canada-self-employed-tax-calculator/spreadsheets/): what is in each Tidy Loonie workbook, with a page for each one. Styles are in `spreadsheets/shop.css`.
