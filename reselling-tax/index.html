@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Reselling tax calculator for Canada", "url": "https://imtehbst.github.io/canada-self-employed-tax-calculator/reselling-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-CA"}</script>
 <link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css?v=4">
-<style>form h2{font-size:1.2rem;margin:1.75rem 0 .75rem}</style>
+<style>form h2{font-size:1.2rem;margin:1.75rem 0 .75rem}@media(max-width:480px){.rates td,.rates th{padding-right:.6rem}.rates tr>:last-child{padding-right:0}}</style>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Calculators"><a href="../">Self-employed tax</a><a href="../rental-income/">Rental income tax</a><a href="../gst-hst-quick-method/">GST/HST Quick Method</a><a href="../gst-hst-registration/">GST/HST $30,000 limit</a><a href="../vehicle-expenses/">Vehicle and mileage</a><a href="../home-office/">Home office</a><a href="../reseller-profit/">Reseller profit</a><a href="../spreadsheets/">Spreadsheets</a></nav><h1>Reselling tax calculator for Canada</h1><p>Add up a year of thrift flips, eBay or Poshmark sales, and see the profit you report and the tax on it.</p></div></header>
@@ -29,7 +29,7 @@
 <div class="f"><label for="inc">Sales for the year</label><div class="money">$<input id="inc" inputmode="decimal" value="12,000" aria-describedby="inch"></div><p class="hint" id="inch">What buyers paid, before fees, including postage they paid you. Leave out sales tax the platform collected.</p></div>
 <h2>What you bought to sell</h2>
 <div class="f"><label for="st">Unsold stock on January 1</label><div class="money">$<input id="st" inputmode="decimal" value="600" aria-describedby="sth"></div><p class="hint" id="sth">What those items cost you. Use 0 in your first year.</p></div>
-<div class="f"><label for="buy">Stock you bought this year</label><div class="money">$<input id="buy" inputmode="decimal" value="4,000"></div></div>
+<div class="f"><label for="buy">Stock you bought this year</label><div class="money">$<input id="buy" inputmode="decimal" value="4,000" aria-describedby="buyh"></div><p class="hint" id="buyh">Include what you paid to have it delivered to you.</p></div>
 <div class="f"><label for="end">Unsold stock on December 31</label><div class="money">$<input id="end" inputmode="decimal" value="900" aria-describedby="endh"></div><p class="hint" id="endh">What the items you still have cost you.</p></div>
 <h2>Other costs</h2>
 <div class="f"><label for="fee">Selling fees</label><div class="money">$<input id="fee" inputmode="decimal" value="1,600" aria-describedby="feeh"></div><p class="hint" id="feeh">Platform and payment fees.</p></div>
@@ -95,7 +95,7 @@
 <tr><th scope="row">8500</th><th>Less unsold stock at the end of the year</th><td>$900</td></tr>
 <tr class="sum"><th scope="row"></th><th>Cost of what you sold</th><td>$3,700</td></tr></tbody></table></div>
 <p style="margin-top:1rem">The CRA's <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-4.html">guide T4002</a> says to count your stock at the end of the year. This year's ending number is next year's starting number. If you keep something for yourself, take its cost out of what you bought.</p>
-<p>This page values stock at what you paid. If some of it is now worth less than that, the CRA also allows <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/inventory-cost-goods-sold.html">the lower of cost or fair market value</a> for each item. Once you pick a method, you have to keep using it.</p>
+<p>This page values stock at what you paid. If an item is now worth less than that, use the lower number: one of the CRA's two methods is <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/small-businesses-self-employed-income/business-income-tax-reporting/inventory-cost-goods-sold.html">the lower of cost or fair market value</a> for each item. The other values all your stock at fair market value. Once you pick a method, you have to keep using it. A one-off deal that isn't an ongoing business has to use cost.</p>
 
 <h2>What else you can deduct</h2>
 <ul><li>Selling, payment and ad fees</li><li>Postage, boxes, tape and labels</li><li>The business share of your vehicle, for sourcing and post office trips. The <a href="../vehicle-expenses/">vehicle expense calculator</a> works it out.</li><li>A workspace at home, if it meets the CRA's rules. The <a href="../home-office/">home office calculator</a> shows the claim and its limit.</li></ul>
@@ -104,14 +104,14 @@
 <h2>Keeping records without receipts</h2>
 <p>Online sales leave a trail. Garage sales and thrift bins often don't. The CRA can <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4002/t4002-3.html">turn down purchases you can't back up</a>, so get a receipt when you can. If a receipt doesn't say what the item was, the CRA says to write it on the receipt or in your records.</p>
 <p>When there is no receipt, our suggestion is to note the date, place, item and price the same day, and take a photo of it. That is better than nothing, but we didn't find a CRA page that promises to accept it.</p>
-<p>Keep your records for six years after the end of the tax year they belong to.</p>
+<p>Keep your records for six years after the end of the last tax year they relate to.</p>
 
 <h2>Does eBay or Poshmark tell the CRA?</h2>
 <p>Platforms covered by the reporting rules send the CRA <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/reporting-rules-digital-platforms/guidance-on-reporting-rules.html">your name, address, tax number, sales and fees</a> by January 31 of the next year, and give you a copy.</p>
 <p>They <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/compliance/reporting-rules-digital-platforms/who-is-affected.html">can leave you out</a> if you made fewer than 30 sales and no more than $2,800 on that platform in the year. That limit is for the platform, not for you. Business income below it still goes on your return.</p>
 
 <h2>When it's due</h2>
-<p>If you're self-employed, your 2026 return is due June 15, 2027, but any tax you owe is due April 30, 2027. The <a href="../tax-deadlines-2027/">2027 due dates</a> page has the rest. If you owe more than $3,000 in more than one year, you may have to pay in <a href="../tax-instalments/">instalments</a>.</p>
+<p>If you're self-employed, your 2026 return is due June 15, 2027, but any tax you owe is due April 30, 2027. The <a href="../tax-deadlines-2027/">2027 due dates</a> page has the rest. If your income tax, after tax taken off your pay and not counting CPP, is over $3,000 this year and was in either of the last two years, you may have to pay in <a href="../tax-instalments/">instalments</a>.</p>
 
 <h2>What it leaves out</h2>
 <ul><li>GST/HST you charge or claim back if you're registered</li><li>Equipment you claim over several years (CCA), such as a camera or shelving</li><li>Other income, deductions, credits and income-tested benefits</li><li>US dollars. Use Canadian amounts.</li></ul>
@@ -122,7 +122,7 @@
 <script src="../ui.js?v=4"></script>
 <script>
 (function(){
-var $=UI.$,m=UI.money,num=UI.num;
+var $=UI.$,m=UI.money,num=function(e){return Math.round(UI.num(e))};
 function go(){
  var y=+UI.radio('y'),inc=num($('inc')),have=num($('st'))+num($('buy')),end=num($('end')),cost=have-end,rest=num($('fee'))+num($('pst'))+num($('oth')),job=num($('job')),net=inc-cost-rest;
  var over=end>have,empty=!inc&&!have&&!rest,o=TaxCalc.estimate(y,$('p').value,Math.max(net,0),0,job),tax=o.fed+o.prov,r=Math.round;
