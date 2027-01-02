@@ -24,6 +24,7 @@ When you change `calc.js`, `ui.js`, `phone.js` or `site.css`, raise the `?v=` nu
 - `python3 tests/check_tables.py` checks the worked answers printed in the pages against `calc.js`. Add `--write` to update them after a rate change.
 - `python3 tests/check_shop.py` checks spreadsheet prices, links, titles, example numbers, internal links and the sitemap. Add the folder of EXAMPLE workbooks to check the numbers against the files too.
 - `python3 tests/check_dates.py` checks the dates, weekdays and next business days on the 2027 due dates page. Make a new page each year from the CRA's own.
+- `python3 tests/check_demo.py` checks `demos/painting-quote/`, a sample quote calculator that isn't part of the tax pages and isn't in the sitemap. Its prices are made up.
 - `python3 tests/check_inputs.py` checks how typed numbers are read, then odd input in a real browser if Playwright for Node is installed.
 
 `17dc6121c8879d4fcad8782b8d150a1a.txt` is the site's public [IndexNow](https://www.indexnow.org/documentation) key, which lets Bing and others know when a page changes. Leave it where it is.

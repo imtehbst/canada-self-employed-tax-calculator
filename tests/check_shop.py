@@ -26,7 +26,7 @@ def check(ok,*why):
     global bad
     if not ok:bad+=1;print('WRONG',*why)
 def text(x):return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',re.sub(r'(?s)<(script|style).*?</\1>','',x[x.find('<body'):]))))
-PAGES={os.path.relpath(f,'.').replace(os.sep,'/')[:-len('index.html')]:open(f,encoding='utf-8').read() for f in glob.glob('**/index.html',recursive=True)}
+PAGES={os.path.relpath(f,'.').replace(os.sep,'/')[:-len('index.html')]:open(f,encoding='utf-8').read() for f in glob.glob('**/index.html',recursive=True) if not f.startswith('demos')}
 titles={}
 for p,x in PAGES.items():
     t=html.unescape(re.search('<title>(.*?)</title>',x)[1]);d=html.unescape(re.search('<meta name="description" content="(.*?)"',x)[1])

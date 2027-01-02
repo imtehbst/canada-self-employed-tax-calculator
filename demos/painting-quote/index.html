@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painting quote calculator: a working sample</title>
+<meta name="description" content="A working sample of a quote calculator for a house painter's website. Add rooms, pick what gets painted, change the price list and see the quote update.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3F6E8C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%233F6E8C' d='M3 1h14v13H3z'/%3E%3Cpath fill='%23fff' stroke='%2322302F' d='M3.5 14h13v5h-13z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--paint:#3F6E8C;--on:#fff;--ink:#22302F;--soft:#53625F;--line:#C9D1CE;--primer:#E9EDEB}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.5 Gabarito,"Trebuchet MS",sans-serif;color:var(--ink);background:#fff}
+.in{max-width:1120px;margin:auto;padding:0 1.25rem}
+.top{padding:1rem 0;color:var(--soft);font-size:1rem}
+h1{font-size:clamp(2.2rem,5.4vw,4rem);line-height:1;font-weight:800;letter-spacing:-.02em;margin:1rem 0 1.75rem;max-width:15ch;text-wrap:balance}
+h2{font-size:1.5rem;line-height:1.15;font-weight:700;margin:0 0 .4rem}
+p{margin:0 0 1rem;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:2.5rem;align-items:start}
+.room{display:block;width:100%;height:auto;background:var(--primer)}
+.room path,.room rect{transition:fill .25s}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 2.25rem;border:0;padding:0}
+.chips legend{font-weight:600;margin-bottom:.5rem;padding:0}
+.chips label{position:relative;cursor:pointer;font-size:.95rem;line-height:1.2;width:5.6rem}
+.chips input{position:absolute;opacity:0}
+.chips i{display:block;height:3rem;border:1px solid rgba(34,48,47,.25)}
+.chips span{display:block;padding:.35rem 0}
+.chips :checked~i{outline:3px solid var(--ink);outline-offset:2px}
+.chips :checked~span{font-weight:700}
+.chips :focus-visible~i{outline:3px dashed var(--ink);outline-offset:4px}
+fieldset{min-width:0;margin:0;border:0;padding:0}
+.rm{border-top:2px solid var(--ink);padding:1rem 0 1.25rem}
+.rm:last-of-type{border-bottom:2px solid var(--ink)}
+.rh{display:flex;gap:.75rem;align-items:center;margin-bottom:.9rem}
+.rh select{flex:1;min-width:0;font-weight:700;font-size:1.15rem}
+select,input[type=text]{font:inherit;color:inherit;height:2.9rem;border:1.5px solid #72827E;border-radius:0;background:#fff;padding:0 .7rem;width:100%}
+.link{font:inherit;color:inherit;background:none;border:0;padding:.7rem .2rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;white-space:nowrap}
+.sz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-bottom:.9rem}
+.sz label,.lab{font-size:1rem;font-weight:600;display:block}.sz input{margin-top:.25rem;font-weight:400}
+.do{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+.do label{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;cursor:pointer}
+.do input,.opts input{width:1.3rem;height:1.3rem;accent-color:var(--ink);margin:0;flex:none}
+.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:.7rem 1.2rem;cursor:pointer;margin:1rem 0 0}
+.btn:hover{background:var(--primer)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.25rem 0 0}
+.opts label{display:flex;gap:.55rem;align-items:center;min-height:2.6rem;cursor:pointer}
+.opts legend{font-weight:600;padding:0;margin-bottom:.2rem}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.card{position:sticky;top:1rem;border:1px solid var(--line);background:#fff;box-shadow:0 10px 28px rgba(34,48,47,.16)}
+.band{background:var(--paint);color:var(--on);padding:6.5rem 1.25rem 1rem;transition:background .25s}
+.band b{display:block;font-size:3.6rem;line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.band span{font-size:1.1rem}
+.lab2{padding:1rem 1.25rem 1.25rem}
+table{width:100%;border-collapse:collapse}
+th,td{font-weight:400;text-align:left;padding:.4rem 0;vertical-align:top}
+td{text-align:right;font-variant-numeric:tabular-nums;padding-left:1rem}
+.card tr.t>*{font-weight:700;border-top:2px solid var(--ink)}
+.card .btn{width:100%;background:var(--ink);color:#fff}.card .btn:hover{background:#000}
+.say{min-height:1.5em;margin:.6rem 0 0;font-size:1rem;color:var(--soft)}
+.rates{background:var(--primer);margin-top:4rem;padding:3rem 0}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem 1.5rem;margin-top:1.5rem}
+.rg label{font-weight:600;font-size:1rem}.rg span{display:flex;align-items:center;background:#fff;border:1.5px solid #72827E;margin-top:.25rem;padding:0 .7rem}
+.rg span:focus-within{outline:3px solid var(--ink);outline-offset:2px}.rg input{border:0;outline:0;padding:0 .3rem;background:none}.rg em{font-style:normal;font-weight:400;color:var(--soft);white-space:nowrap}
+.how{padding:3rem 0 4rem}
+.how li{margin:.4rem 0;max-width:62ch}.how ul{padding-left:1.2rem;margin:0 0 1rem}
+.bar{display:none}[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.card{position:static;box-shadow:none}.band{padding-top:3.5rem}
+.bar{display:flex;justify-content:space-between;align-items:center;position:fixed;left:0;right:0;bottom:0;background:var(--paint);color:var(--on);padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom));text-decoration:none;font-weight:700;font-size:1.25rem;border-top:2px solid #fff}
+html{scroll-padding-bottom:5rem}.chips label{width:calc((100% - 1.2rem)/3)}}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.room,.chips,.rates,.how,.btn,.bar,.say{display:none}}
+</style>
+</head>
+<body>
+<div class="in">
+<p class="top">This is a sample for a painting company's website. The prices are made up, and you can change them below.</p>
+<h1>What will it cost to paint your home?</h1>
+<form class="grid" id="f" autocomplete="off" onsubmit="return false">
+<div>
+<svg class="room" id="room" viewBox="0 0 720 400" role="img" aria-label="Drawing of the room you are editing"></svg>
+<fieldset class="chips" id="chips"><legend>Pick a wall color. The calculator takes it too.</legend></fieldset>
+<h2>Your rooms</h2>
+<p>Sizes are in feet. A rough guess is fine.</p>
+<div id="rooms"></div>
+<button type="button" class="btn" id="add">Add a room</button>
+<div class="opts">
+<fieldset><legend>Coats of paint</legend><label><input type="radio" name="coats" value="2" checked>Two coats</label><label><input type="radio" name="coats" value="1">One coat, same color as now</label></fieldset>
+<fieldset><legend>Your walls now</legend><label><input type="radio" name="prep" value="0" checked>In good shape</label><label><input type="radio" name="prep" value="1">Some nail holes and cracks</label><label><input type="radio" name="prep" value="2">A lot to repair</label></fieldset>
+</div>
+</div>
+<section class="card" id="card" aria-labelledby="qh">
+<div class="band"><h2 id="qh" style="font-size:1.1rem;font-weight:600;margin:0">Your estimate</h2><b id="total" aria-live="polite"></b><span id="sum"></span></div>
+<div class="lab2"><table><tbody id="lines"></tbody></table>
+<button type="button" class="btn" id="copy">Copy the estimate</button><p class="say" id="say" role="status"></p></div>
+</section>
+</form>
+</div>
+<section class="rates"><div class="in"><h2>Try it with your own prices</h2><p>If you run a painting business, type your rates here. The estimate above changes as you go.</p><div class="rg" id="rg"></div><button type="button" class="btn" id="reset">Put the sample prices back</button></div></section>
+<section class="how"><div class="in"><h2>How it works out the price</h2>
+<ul><li>Wall area is the distance around the room times the ceiling height, less 20 square feet for a door and 15 for a window.</li><li>Ceilings are length times width. Baseboards are the distance around the room, less 3 feet for the door.</li><li>Repairs are added to the wall price only. Small jobs are raised to the minimum.</li></ul>
+<p>Nothing you type leaves this page.</p></div></section>
+<a class="bar" id="bar" href="#card"><span>Your estimate</span><span id="btotal"></span></a>
+<script>
+(function(){
+// ---- The price list. This is the part a business changes. ----
+var RATES={wall:1.45,coat:.95,ceiling:1.1,base:1.6,door:65,move:45,fix1:10,fix2:30,min:350};
+var NAMES={wall:['Walls, two coats','$','per sq ft'],coat:['Walls, one coat','$','per sq ft'],ceiling:['Ceiling','$','per sq ft'],base:['Baseboards','$','per foot'],door:['Door and frame','$','each'],move:['Moving furniture','$','per room'],fix1:['Holes and cracks','','% of walls'],fix2:['A lot to repair','','% of walls'],min:['Smallest job','$','minimum']};
+var KINDS={'Bedroom':[12,12,8],'Living room':[18,14,8],'Kitchen':[12,10,8],'Bathroom':[8,5,8],'Dining room':[14,12,8],'Hallway':[15,4,8],'Office':[10,10,8]};
+var PAINT=[['Lake','#3F6E8C'],['Fern','#56784A'],['Brick','#A8482F'],['Mustard','#DDAA3B'],['Plum','#6B4A6E'],['Fog','#C4CFCC']];
+// ---------------------------------------------------------------
+var $=function(i){return document.getElementById(i)},rate={},paint=0,now=0,rooms=[make('Living room'),make('Bedroom')];
+Object.keys(RATES).forEach(function(k){rate[k]=RATES[k]});
+function make(k){var d=KINDS[k];return {kind:k,l:d[0],w:d[1],h:d[2],walls:true,ceiling:k==='Bathroom',base:k==='Living room',door:false,move:k==='Living room'}}
+function num(v,max){var m=String(v).replace(/,/g,'').match(/\d*\.?\d+/);return m?Math.min(+m[0],max):0}
+function usd(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function area(r){
+ var round=2*(r.l+r.w),ok=r.l>0&&r.w>0;
+ return {wall:ok?Math.max(round*r.h-35,0):0,ceiling:r.l*r.w,base:ok?Math.max(round-3,0):0};
+}
+function quote(rooms,rate,coats,prep){
+ var s={walls:0,fix:0,ceiling:0,base:0,door:0,move:0},R=Math.round;
+ rooms.forEach(function(r){var a=area(r),ok=r.l>0&&r.w>0;
+  if(r.walls)s.walls+=a.wall*(coats===1?rate.coat:rate.wall);
+  if(r.ceiling)s.ceiling+=a.ceiling*rate.ceiling;
+  if(r.base)s.base+=a.base*rate.base;
+  if(ok&&r.door)s.door+=rate.door;
+  if(ok&&r.move)s.move+=rate.move;});
+ s.fix=s.walls*(prep===1?rate.fix1:prep===2?rate.fix2:0)/100;
+ var L=[['Walls, '+(coats===1?'one coat':'two coats'),R(s.walls)],['Wall repairs',R(s.fix)],['Ceilings',R(s.ceiling)],['Baseboards',R(s.base)],['Doors and frames',R(s.door)],['Moving furniture',R(s.move)]].filter(function(x){return x[1]>0});
+ var t=L.reduce(function(n,x){return n+x[1]},0),m=R(rate.min);
+ if(t>0&&t<m){L.push(['Up to the minimum',m-t]);t=m}
+ return {lines:L,total:t};
+}
+window.quote=quote; // for the tests
+function esc(s){return s.replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function label(i){var k=rooms[i].kind,same=rooms.filter(function(r){return r.kind===k});return same.length>1?k+' '+(same.indexOf(rooms[i])+1):k}
+function drawRooms(){
+ $('rooms').innerHTML=rooms.map(function(r,i){
+  var box=function(k,t){return '<label><input type="checkbox" data-k="'+k+'"'+(r[k]?' checked':'')+'>'+t+'</label>'},size=function(k,t){return '<label>'+t+'<input type="text" inputmode="decimal" data-k="'+k+'" value="'+r[k]+'"></label>'};
+  return '<fieldset class="rm" data-i="'+i+'" aria-label="Room '+(i+1)+'"><div class="rh"><select data-k="kind" aria-label="Type of room">'+Object.keys(KINDS).map(function(k){return '<option'+(k===r.kind?' selected':'')+'>'+k}).join('')+'</select>'+(rooms.length>1?'<button type="button" class="link" data-del aria-label="Remove '+esc(label(i))+'">Remove</button>':'')+'</div><div class="sz">'+size('l','Length')+size('w','Width')+size('h','Ceiling height')+'</div><div class="do">'+box('walls','Walls')+box('ceiling','Ceiling')+box('base','Baseboards')+box('door','Door and frame')+box('move','Move the furniture')+'</div></fieldset>'}).join('');
+ $('add').hidden=rooms.length>=10;
+}
+// The drawing: a room seen from the front. Anything you aren't painting stays primer white.
+function drawRoom(){
+ var r=rooms[now],c=PAINT[paint][1],off='#F7F9F8',k=Math.max(.45,Math.min(1,(r.l||10)/18)),h=Math.max(.7,Math.min(1,(r.h||8)/10)),bw=300*k+60,x0=360-bw/2,x1=360+bw/2,y1=318,y0=y1-215*h,W=r.walls?c:off;
+ var P=function(d,f,x){return '<path d="'+d+'" fill="'+f+'" '+(x||'stroke="#22302F" stroke-opacity=".28"')+'/>'},base=r.base?c:'#FFFFFF',dr=r.door?c:'#FFFFFF',shade='fill="#22302F" ',sx=x0-250,ex=x1+250;
+ var s=P('M'+sx+' -60L'+x0+' '+y0+'L'+x1+' '+y0+'L'+ex+' -60z',r.ceiling?c:off)+(r.ceiling?P('M'+sx+' -60L'+x0+' '+y0+'L'+x1+' '+y0+'L'+ex+' -60z','#fff','fill-opacity=".35"'):'');
+ s+=P('M'+sx+' -60L'+x0+' '+y0+'L'+x0+' '+y1+'L'+sx+' 470z',W)+P('M'+sx+' -60L'+x0+' '+y0+'L'+x0+' '+y1+'L'+sx+' 470z','#22302F','fill-opacity=".16"');
+ s+=P('M'+ex+' -60L'+x1+' '+y0+'L'+x1+' '+y1+'L'+ex+' 470z',W)+P('M'+ex+' -60L'+x1+' '+y0+'L'+x1+' '+y1+'L'+ex+' 470z','#22302F','fill-opacity=".08"');
+ s+=P('M'+x0+' '+y0+'H'+x1+'V'+y1+'H'+x0+'z',W);
+ s+=P('M'+sx+' 470L'+x0+' '+y1+'H'+x1+'L'+ex+' 470z','#CDB89B');
+ // baseboards
+ s+=P('M'+x0+' '+(y1-12)+'H'+x1+'V'+y1+'H'+x0+'z',base)+P('M'+sx+' 440L'+x0+' '+(y1-12)+'V'+y1+'L'+sx+' 470z',base)+P('M'+ex+' 440L'+x1+' '+(y1-12)+'V'+y1+'L'+ex+' 470z',base);
+ // door and window on the back wall
+ var dw=bw*.2,dx=x0+bw*.13,dt=y1-152*Math.min(h,1);
+ s+=P('M'+dx+' '+y1+'V'+dt+'H'+(dx+dw)+'V'+y1+'z',dr,'stroke="#22302F" stroke-opacity=".55" stroke-width="3"')+'<circle cx="'+(dx+dw-9)+'" cy="'+(y1-70)+'" r="3.5" fill="#22302F"/>';
+ var wx=x0+bw*.5,ww=bw*.34,wt=y0+45*h,wh=82*h;
+ s+=P('M'+wx+' '+wt+'h'+ww+'v'+wh+'h-'+ww+'z','#D9EAF2','stroke="#fff" stroke-width="7"')+P('M'+(wx+ww/2)+' '+wt+'v'+wh+'M'+wx+' '+(wt+wh/2)+'h'+ww,'none','stroke="#fff" stroke-width="4"');
+ // the furniture to move
+ if(r.move)s+='<g fill="#EEF2F0" stroke="#22302F" stroke-opacity=".5"><path d="M'+(wx-22)+' 338v-46q0-12 12-12h'+(ww+20)+'q12 0 12 12v46z"/><path d="M'+(wx-36)+' 352v-34q0-9 11-9t11 9v10h'+(ww+22)+'v-10q0-9 11-9t11 9v34z"/></g>';
+ $('room').innerHTML=s;
+ $('room').setAttribute('aria-label',label(now)+', '+r.l+' by '+r.w+' feet, '+(r.walls?'walls in '+PAINT[paint][0]:'walls not painted'));
+}
+function dark(hex){var v=[1,3,5].map(function(i){var x=parseInt(hex.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]<.3}
+var last;
+function go(){
+ var pick=function(n){return +document.querySelector('[name='+n+']:checked').value},q=last=quote(rooms,rate,pick('coats'),pick('prep')),n=rooms.length,c=PAINT[paint][1];
+ document.documentElement.style.setProperty('--paint',c);document.documentElement.style.setProperty('--on',dark(c)?'#fff':'#22302F');
+ $('total').textContent=$('btotal').textContent=usd(q.total);
+ $('sum').textContent=q.total?n+(n===1?' room':' rooms'):'Pick something to paint and type its size.';
+ $('lines').innerHTML=q.lines.map(function(x){return '<tr><th scope="row">'+x[0]+'</th><td>'+usd(x[1])+'</td></tr>'}).join('')+'<tr class="t"><th scope="row">Total</th><td>'+usd(q.total)+'</td></tr>';
+ $('copy').hidden=!q.total;$('say').textContent='';
+ drawRoom();
+}
+$('rooms').addEventListener('input',function(e){
+ var i=+e.target.closest('.rm').dataset.i,k=e.target.dataset.k,r=rooms[i];now=i;
+ if(k==='kind'){var d=KINDS[e.target.value];r.kind=e.target.value;r.l=d[0];r.w=d[1];r.h=d[2];drawRooms();document.querySelector('.rm[data-i="'+i+'"] select').focus()}
+ else r[k]=e.target.type==='checkbox'?e.target.checked:num(e.target.value,k==='h'?30:200);
+ go();
+});
+$('rooms').addEventListener('focusin',function(e){var i=+e.target.closest('.rm').dataset.i;if(i!==now){now=i;drawRoom()}});
+$('rooms').addEventListener('focusout',function(e){var k=e.target.dataset.k;if(e.target.type==='text')e.target.value=rooms[+e.target.closest('.rm').dataset.i][k]});
+$('rooms').addEventListener('click',function(e){if(!e.target.hasAttribute('data-del'))return;rooms.splice(+e.target.closest('.rm').dataset.i,1);now=0;drawRooms();go();$('add').focus()});
+$('add').addEventListener('click',function(){rooms.push(make('Bedroom'));now=rooms.length-1;drawRooms();go();document.querySelector('.rm:last-of-type select').focus()});
+document.querySelector('.opts').addEventListener('input',go);
+$('chips').insertAdjacentHTML('beforeend',PAINT.map(function(p,i){return '<label><input type="radio" name="paint" value="'+i+'"'+(i?'':' checked')+'><i style="background:'+p[1]+'"></i><span>'+p[0]+'</span></label>'}).join(''));
+$('chips').addEventListener('input',function(e){paint=+e.target.value;go()});
+function show(k){var v=rate[k];return NAMES[k][1]&&v%1?v.toFixed(Math.max(2,(String(v).split('.')[1]||'').length)):v}
+function drawRates(){$('rg').innerHTML=Object.keys(NAMES).map(function(k){var n=NAMES[k];return '<label>'+n[0]+'<span>'+n[1]+'<input type="text" inputmode="decimal" data-r="'+k+'" value="'+show(k)+'"><em>'+n[2]+'</em></span></label>'}).join('')}
+$('rg').addEventListener('input',function(e){rate[e.target.dataset.r]=num(e.target.value,1e5);go()});
+$('rg').addEventListener('focusout',function(e){e.target.value=show(e.target.dataset.r)});
+$('reset').addEventListener('click',function(){Object.keys(RATES).forEach(function(k){rate[k]=RATES[k]});drawRates();go()});
+$('copy').addEventListener('click',function(){
+ var t=rooms.map(function(r,i){return label(i)+', '+r.l+' x '+r.w+' ft'}).join('\n')+'\n\n'+last.lines.map(function(x){return x[0]+': '+usd(x[1])}).join('\n')+'\nTotal estimate: '+usd(last.total);
+ var ok=function(){$('say').textContent='Copied. Paste it into an email or a text.'},no=function(){$('say').textContent='Your browser blocked copying. Select the lines above instead.'};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,no);else no();
+});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('bar').hidden=e[0].isIntersecting}).observe($('card'));
+drawRooms();drawRates();go();
+})();
+</script>
+</body></html>
