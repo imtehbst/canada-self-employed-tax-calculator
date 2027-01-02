@@ -65,13 +65,13 @@ td{text-align:right;font-variant-numeric:tabular-nums;padding-left:1rem}
 .rg span:focus-within{outline:3px solid var(--ink);outline-offset:2px}.rg input{border:0;outline:0;padding:0 .3rem;background:none}.rg em{font-style:normal;font-weight:400;color:var(--soft);white-space:nowrap}
 .how{padding:3rem 0 4rem}
 .how li{margin:.4rem 0;max-width:62ch}.how ul{padding-left:1.2rem;margin:0 0 1rem}
-.bar{display:none}[hidden]{display:none!important}
+.bar{display:flex;justify-content:space-between;align-items:center;position:fixed;left:0;right:0;bottom:0;background:var(--paint);color:var(--on);padding:.7rem max(1.25rem,calc((100% - 1080px)/2)) calc(.7rem + env(safe-area-inset-bottom));text-decoration:none;font-weight:700;font-size:1.25rem;border-top:2px solid #fff}html{scroll-padding-bottom:6rem}
+[hidden]{display:none!important}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.card{position:static;box-shadow:none}.band{padding-top:3.5rem}
-.bar{display:flex;justify-content:space-between;align-items:center;position:fixed;left:0;right:0;bottom:0;background:var(--paint);color:var(--on);padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom));text-decoration:none;font-weight:700;font-size:1.25rem;border-top:2px solid #fff}
-html{scroll-padding-bottom:5rem}.chips label{width:calc((100% - 1.2rem)/3)}}
+.chips label{width:calc((100% - 1.2rem)/3)}}
 @media(max-width:480px){.opts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.room,.chips,.rates,.how,.btn,.bar,.say{display:none}}
+@media print{.room,.chips,.rates,.how,.btn,.bar,.say,.link{display:none}.band{padding-top:1rem;background:none;color:var(--ink)}.card{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -81,7 +81,7 @@ html{scroll-padding-bottom:5rem}.chips label{width:calc((100% - 1.2rem)/3)}}
 <form class="grid" id="f" autocomplete="off" onsubmit="return false">
 <div>
 <svg class="room" id="room" viewBox="0 0 720 400" role="img" aria-label="Drawing of the room you are editing"></svg>
-<fieldset class="chips" id="chips"><legend>Pick a wall color. The calculator takes it too.</legend></fieldset>
+<fieldset class="chips" id="chips"><legend>Pick a wall color. It doesn't change the price.</legend></fieldset>
 <h2>Your rooms</h2>
 <p>Sizes are in feet. A rough guess is fine.</p>
 <div id="rooms"></div>
@@ -114,7 +114,8 @@ var PAINT=[['Lake','#3F6E8C'],['Fern','#56784A'],['Brick','#A8482F'],['Mustard',
 var $=function(i){return document.getElementById(i)},rate={},paint=0,now=0,rooms=[make('Living room'),make('Bedroom')];
 Object.keys(RATES).forEach(function(k){rate[k]=RATES[k]});
 function make(k){var d=KINDS[k];return {kind:k,l:d[0],w:d[1],h:d[2],walls:true,ceiling:k==='Bathroom',base:k==='Living room',door:false,move:k==='Living room'}}
-function num(v,max){var m=String(v).replace(/,/g,'').match(/\d*\.?\d+/);return m?Math.min(+m[0],max):0}
+function num(v,max){var f=String(v).match(/^\s*(\d+)\s*(?:'|\u2019|ft|feet)\s*(\d+(?:\.\d+)?)/);if(f)return Math.min(Math.round((+f[1]+f[2]/12)*100)/100,max); // 12'6
+ var m=String(v).replace(/,/g,'').match(/\d*\.?\d+/);return m?Math.min(+m[0],max):0}
 function usd(n){return '$'+Math.round(n).toLocaleString('en-US')}
 function area(r){
  var round=2*(r.l+r.w),ok=r.l>0&&r.w>0;
@@ -170,7 +171,7 @@ function go(){
  var pick=function(n){return +document.querySelector('[name='+n+']:checked').value},q=last=quote(rooms,rate,pick('coats'),pick('prep')),n=rooms.length,c=PAINT[paint][1];
  document.documentElement.style.setProperty('--paint',c);document.documentElement.style.setProperty('--on',dark(c)?'#fff':'#22302F');
  $('total').textContent=$('btotal').textContent=usd(q.total);
- $('sum').textContent=q.total?n+(n===1?' room':' rooms'):'Pick something to paint and type its size.';
+ $('sum').textContent=q.total?n+(n===1?' room':' rooms')+(rooms.some(function(r){return !(r.l&&r.w&&r.h)})?'. A room is missing a size.':''):'Pick something to paint and type its size.';
  $('lines').innerHTML=q.lines.map(function(x){return '<tr><th scope="row">'+x[0]+'</th><td>'+usd(x[1])+'</td></tr>'}).join('')+'<tr class="t"><th scope="row">Total</th><td>'+usd(q.total)+'</td></tr>';
  $('copy').hidden=!q.total;$('say').textContent='';
  drawRoom();
@@ -198,7 +199,7 @@ $('copy').addEventListener('click',function(){
  var ok=function(){$('say').textContent='Copied. Paste it into an email or a text.'},no=function(){$('say').textContent='Your browser blocked copying. Select the lines above instead.'};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,no);else no();
 });
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('bar').hidden=e[0].isIntersecting}).observe($('card'));
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){$('bar').hidden=e[0].isIntersecting}).observe($('total'));
 drawRooms();drawRates();go();
 })();
 </script>
